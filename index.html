@@ -109,6 +109,17 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* iPhone: ruimte voor notch en thuisbalk, en een compactere les */
+    body > header { padding-top: env(safe-area-inset-top); }
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+      body > nav { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+      .lesson-next-wrap { bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
+      body.in-lesson #dashboard, body.in-lesson #current-surah-desc, body.in-lesson #surah-progress-wrap { display: none; }
+      button, select, input { touch-action: manipulation; }
+      input, select { font-size: 16px !important; } /* voorkomt inzoomen op iPhone */
+    }
+
     /* Woord dat nu gereciteerd wordt */
     .ar-word { border-radius: 10px; padding: 0 3px; transition: color 0.12s, background-color 0.12s; }
     .ar-word.now { color: #B07D1E; background-color: rgba(200, 155, 60, 0.18); }
@@ -209,7 +220,7 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
 
     <!-- COMPACT MOTIVATIE & MICRO-DOEL DASHBOARD -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 shadow-soft border border-stone-200/80 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <section id="dashboard" class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 shadow-soft border border-stone-200/80 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <!-- Links: Dagelijks micro-doel -->
       <div class="flex-1 space-y-1.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -322,7 +333,7 @@
         </div>
 
         <!-- Voortgang soera -->
-        <div class="space-y-1">
+        <div id="surah-progress-wrap" class="space-y-1">
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold text-inkMuted dark:text-slate-400">Voortgang in deze soera</span>
             <span id="surah-progress-text" class="font-bold text-emeraldDeep dark:text-emerald-400">0 / 9 beheerst</span>
@@ -610,7 +621,7 @@
       </section>
 
       <!-- Vaste les-knop: altijd één duidelijke volgende stap -->
-      <div class="sticky bottom-[68px] md:bottom-3 z-20">
+      <div class="lesson-next-wrap sticky bottom-[68px] md:bottom-3 z-20">
         <button id="lesson-next" type="button" class="w-full py-3.5 rounded-2xl bg-emeraldDeep hover:bg-emeraldHover text-white font-extrabold text-sm shadow-lg border-b-4 border-emerald-950 active:border-b-0 active:translate-y-1 transition"></button>
       </div>
     </div>
@@ -1987,7 +1998,7 @@
         if (!v) return;
         const mastered = isMastered(v.key);
         const done = state.stepsDone[v.key] || {};
-        document.getElementById('lesson-now').textContent = `${mod.name} • ${v.label} van ${mod.verses.length}`;
+        document.getElementById('lesson-now').textContent = `${mod.name} • ${v.label}/${mod.verses.length}`;
 
         const chk = document.getElementById('lesson-check');
         chk.setAttribute('aria-pressed', mastered ? 'true' : 'false');
@@ -2549,6 +2560,7 @@
       function switchMainTab(tab) {
         pausePlayback();
         state.mainTab = tab;
+        document.body.classList.toggle('in-lesson', tab === 'surahs');
         document.getElementById('module-path').classList.toggle('hidden', tab !== 'path');
         document.getElementById('module-surahs').classList.toggle('hidden', tab !== 'surahs');
         document.getElementById('module-words').classList.toggle('hidden', tab !== 'words');
