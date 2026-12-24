@@ -1098,7 +1098,7 @@
 
       // Een lijn voor alle soera's: Arabische naam in Nederlandse spelling + Nederlandse betekenis
       const SURAH_NAMES_NL = "Al-Faatiha|Al-Baqara|Aal-Imraan|An-Nisaa|Al-Maa'ida|Al-An'aam|Al-A'raaf|Al-Anfaal|At-Tawba|Joenoes|Hoed|Joesoef|Ar-Ra'd|Ibraahiem|Al-Hidjr|An-Nahl|Al-Israa|Al-Kahf|Marjam|Taa-Haa|Al-Anbijaa|Al-Haddj|Al-Moe'minoen|An-Noer|Al-Foerqaan|Asj-Sjoe'araa|An-Naml|Al-Qasas|Al-Ankaboet|Ar-Roem|Loeqmaan|As-Sadjda|Al-Ahzaab|Saba|Faatir|Jaa-Sien|As-Saaffaat|Saad|Az-Zoemar|Ghaafir|Foessilat|Asj-Sjoeraa|Az-Zoechroef|Ad-Doechaan|Al-Djaathija|Al-Ahqaaf|Moehammad|Al-Fath|Al-Hoedjoeraat|Qaaf|Adh-Dhaarijaat|At-Toer|An-Nadjm|Al-Qamar|Ar-Rahmaan|Al-Waaqi'a|Al-Hadied|Al-Moedjaadala|Al-Hasjr|Al-Moemtahana|As-Saff|Al-Djoemoe'a|Al-Moenaafiqoen|At-Taghaaboen|At-Talaaq|At-Tahriem|Al-Moelk|Al-Qalam|Al-Haaqqa|Al-Ma'aaridj|Noeh|Al-Djinn|Al-Moezzammil|Al-Moeddaththir|Al-Qijaama|Al-Insaan|Al-Moersalaat|An-Naba|An-Naazi'aat|Abasa|At-Takwier|Al-Infitaar|Al-Moetaffifien|Al-Insjiqaaq|Al-Boeroedj|At-Taariq|Al-A'laa|Al-Ghaasjija|Al-Fadjr|Al-Balad|Asj-Sjams|Al-Lajl|Ad-Doehaa|Asj-Sjarh|At-Tien|Al-Alaq|Al-Qadr|Al-Bajjina|Az-Zalzala|Al-Aadijaat|Al-Qaari'a|At-Takaathoer|Al-Asr|Al-Hoemaza|Al-Fiel|Qoeraisj|Al-Maa'oen|Al-Kauthar|Al-Kaafiroen|An-Nasr|Al-Masad|Al-Ichlaas|Al-Falaq|An-Naas".split('|');
-      const DUTCH_SURAH_MEANINGS = Object.fromEntries("De Opening|De Koe|De Familie van Imraan|De Vrouwen|De Tafel|Het Vee|De Verheven Plaatsen|De Oorlogsbuit|Het Berouw|Jona|Hoed|Jozef|De Donder|Abraham|Al-Hidjr (de Rotsvallei)|De Bijen|De Nachtreis|De Grot|Maria|Taa-Haa|De Profeten|De Bedevaart|De Gelovigen|Het Licht|Het Onderscheid|De Dichters|De Mieren|De Verhalen|De Spin|De Romeinen|Loeqmaan|De Knieling|De Bondgenoten|Saba|De Schepper|Jaa-Sien|Zij die in rijen staan|Saad|De Groepen|De Vergever|Uiteengezet|De Beraadslaging|De Gouden Sieraden|De Rook|De Geknielde|De Zandduinen|Mohammed|De Overwinning|De Kamers|Qaaf|De Verspreiders|De Berg|De Ster|De Maan|De Erbarmer|De Onvermijdelijke Gebeurtenis|Het IJzer|De Pleitende Vrouw|De Verzameling|De Ondervraagde Vrouw|De Gelederen|Het Vrijdaggebed|De Huichelaars|De Wederzijdse Teleurstelling|De Echtscheiding|Het Verbod|De Heerschappij|De Pen|De Onvermijdelijke Waarheid|De Opstijgingswegen|Noach|De Djinns|De Omwikkelde|De Ommantelde|De Opstanding|De Mens|De Gezondenen|Het Grote Nieuws|Zij die wegrukken|Hij fronste|Het Oprollen|Het Splijten|De Bedriegers in Maat|De Scheuring|De Sterrenbeelden|De Nachtelijke Bezoeker|De Allerhoogste|De Overweldigende|Het Ochtendgloren|De Stad|De Zon|De Nacht|De Ochtendglans|De Verruiming|De Vijg|De Bloedklonter|De Waardevolle Nacht|Het Duidelijke Bewijs|De Aardbeving|De Rennende Paarden|De Daverende Slag|Het Wedijveren in Meer|De Tijd|De Lasteraar|De Olifant|De Qoeraisj|De Kleine Hulp|De Overvloed|De Ongelovigen|De Hulp|De Palmvezel|De Zuiverheid|De Dageraad|De Mensen".split('|').map((b, i) => [i + 1, b]));
+      const DUTCH_SURAH_MEANINGS = Object.fromEntries("De Opening|De Koe|De Familie van Imraan|De Vrouwen|De Tafel|Het Vee|De Verheven Plaatsen|De Oorlogsbuit|Het Berouw|Jona|Hoed|Jozef|De Donder|Abraham|Al-Hidjr (de Rotsvallei)|De Bijen|De Nachtreis|De Grot|Maria|Taa-Haa|De Profeten|De Bedevaart|De Gelovigen|Het Licht|Het Onderscheid|De Dichters|De Mieren|De Verhalen|De Spin|De Romeinen|Loeqmaan|De Knieling|De Bondgenoten|Saba|De Schepper|Jaa-Sien|Zij die in rijen staan|Saad|De Groepen|De Vergever|Uiteengezet|De Beraadslaging|De Gouden Sieraden|De Rook|De Geknielde|De Zandduinen|Mohammed|De Overwinning|De Kamers|Qaaf|De Verspreiders|De Berg|De Ster|De Maan|De Erbarmer|De Onvermijdelijke Gebeurtenis|Het IJzer|De Pleitende Vrouw|De Verzameling|De Ondervraagde Vrouw|De Gelederen|Het Vrijdaggebed|De Huichelaars|De Wederzijdse Teleurstelling|De Echtscheiding|Het Verbod|De Heerschappij|De Pen|De Onvermijdelijke Waarheid|De Opstijgingswegen|Noach|De Djinns|De Omwikkelde|De Ommantelde|De Opstanding|De Mens|De Gezondenen|Het Grote Nieuws|Zij die wegrukken|Hij fronste|Het Oprollen|Het Splijten|De Bedriegers in Maat|De Scheuring|De Sterrenbeelden|De Nachtelijke Bezoeker|De Allerhoogste|De Overweldigende|Het Ochtendgloren|De Stad|De Zon|De Nacht|De Ochtendglans|De Verruiming|De Vijg|De Bloedklonter|De Waardevolle Nacht|Het Duidelijke Bewijs|De Aardbeving|De Rennende Paarden|De Daverende|Het Wedijveren in Meer|De Tijd|De Lasteraar|De Olifant|De Qoeraisj|De Kleine Hulp|De Overvloed|De Ongelovigen|De Hulp|De Palmvezel|De Zuiverheid|De Dageraad|De Mensen".split('|').map((b, i) => [i + 1, b]));
       // De bron (alquran.cloud) levert Engelse namen; altName blijft alleen om op te kunnen zoeken
       const toDutchMeta = (s) => ({ ...s, altName: s.altName || s.englishName, englishName: SURAH_NAMES_NL[s.number - 1], englishNameTranslation: DUTCH_SURAH_MEANINGS[s.number] });
       const RECOMMENDED_SURAH_NUMBERS = [1, 112, 113, 114, 108, 103, 109, 110, 97, 94, 67, 36];
@@ -1623,91 +1623,91 @@ Leid ons|op het Pad|het rechte
 Het Pad|van degenen die|U gunsten hebt geschonken|aan hen|niet van|degenen op wie de toorn rust|op hen|en niet|van de dwalenden`,
         93: `Bij de ochtendglans
 En bij de nacht|wanneer|hij stil en donker wordt
-Niet|heeft jou verlaten|jouw Heer|en niet|is Hij misnoegd
+Niet|heeft jou verlaten|jouw Heer|en niet|is Hij kwaad
 En zeker het Hiernamaals|is beter|voor jou|dan|het eerste (leven)
 En spoedig zal|jou geven|jouw Heer|zodat jij tevreden zult zijn
 Heeft Hij niet|jou gevonden|als wees|en onderdak gegeven
-En Hij vond jou|dolend|en leidde
-En Hij vond jou|behoeftig|en maakte (jou) onbehoeftig
+En Hij vond jou|dwalend|en leidde
+En Hij vond jou|behoeftig|en maakte (jou) rijk
 Dus wat betreft|de wees|dus niet|onderdruk (hem)
-En wat betreft|de bedelaar/vrager|dus niet|wijs (hem) af
+En wat betreft|de bedelaar|dus niet|wijs (hem) af
 En wat betreft|de gunst|van jouw Heer|vertel erover`,
         94: `Hebben Wij niet|verruimd|voor jou|jouw borst
 En Wij namen weg|van jou|jouw last
 Die|zwaar drukte op|jouw rug
-En Wij verhieven|voor jou|jouw vermelding (aanzien)
-Voorwaar, dus|met|de moeilijkheid|is gemak
-Voorwaar|met|de moeilijkheid|is gemak
+En Wij verhieven|voor jou|jouw roem
+Voorwaar, dus|met|de moeilijkheid|is verlichting
+Voorwaar|met|de moeilijkheid|is verlichting
 Dus wanneer|jij klaar bent|span je dan in
 En tot|jouw Heer|richt dan je verlangen`,
         95: `Bij de vijg|en de olijf
 En bij de berg|Sinaï
 En deze|stad|de veilige
-Voorzeker|Wij schiepen|de mens|in|de beste|gestalte
+Voorzeker|Wij schiepen|de mens|in|de beste|vorm
 Daarna|brachten Wij hem terug|tot de laagste|van de lagen
-Behalve|degenen die|geloven|en doen|goede daden|voor hen dus|is een beloning|niet|ophoudend
+Behalve|degenen die|geloven|en doen|goede daden|voor hen dus|is een beloning|niet|onderbroken
 Wat dan|doet jou loochenen|hierna|het Oordeel
 Is niet|Allah|de Rechtvaardigste|van de rechters`,
         96: `Lees|in de naam|van jouw Heer|Degene Die|schiep
 Hij schiep|de mens|uit|een bloedklonter
-Lees|en jouw Heer|is de Edelmoedigste
+Lees|en jouw Heer|is de Meest Edele
 Degene Die|onderwees|met de pen
 Hij onderwees|de mens|wat|niet|hij wist
 Nee!|Voorwaar|de mens|overschrijdt zeker de grenzen
-Omdat|hij zichzelf ziet|als onafhankelijk
+Omdat|hij zichzelf ziet|als behoefteloos
 Voorwaar|tot|jouw Heer|is de terugkeer
-Heb jij gezien|degene die|verhindert
+Heb jij gezien|degene die|verbiedt
 Een dienaar|wanneer|hij bidt
 Heb jij gezien|of|hij is|op|de Leiding
-Of|opdraagt|tot godsvrucht
+Of|oproept|tot godsvrucht
 Heb jij gezien|of|hij loochent|en zich afwendt
 Niet|weet hij|dat|Allah|ziet
-Nee!|Als|niet|hij ophoudt|dan zullen Wij zeker grijpen|bij de voorlok
-Een voorlok|leugenachtig|zondig
-Laat hem dan roepen|zijn metgezellen
-Wij zullen roepen|de wachters van de Hel
+Nee!|Als|niet|hij ophoudt|dan zullen Wij zeker grijpen|bij de voorhoofdslok
+Een voorhoofdslok|leugenachtig|zondig
+Laat hem dan roepen|zijn bondgenoten
+Wij zullen roepen|de Zabaanija (wachters van de Hel)
 Nee!|Niet|gehoorzaam hem|maar kniel neer|en kom nader`,
         97: `Voorwaar, Wij|zonden hem neer|in|de Nacht|van de Waardevolle Beschikking
 En wat|doet jou weten|wat|de Nacht is|van de Waardevolle Beschikking
 De Nacht|van de Waardevolle Beschikking|is beter|dan|duizend|maanden
-Neerdalen|de engelen|en de Geest|daarin|met toestemming|van hun Heer|voor|elke|zaak
+Neerdalen|de Engelen|en de Geest|daarin|met toestemming|van hun Heer|voor|elke|beschikking
 Vrede|is zij|tot|het aanbreken|van de dageraad`,
-        98: `Niet|waren|degenen die|ongelovig waren|van|de Mensen|van het Boek|en de veelgodenaanbidders|loslatend (hun ongeloof)|totdat|tot hen kwam|het duidelijke bewijs
+        98: `Niet|waren|degenen die|ongelovig waren|van|de Lieden|van het Boek|en de veelgodenaanbidders|ophoudend (met ongeloof)|totdat|tot hen kwam|het duidelijke bewijs
 Een Boodschapper|van|Allah|die voordraagt|bladen|gereinigde
-Daarin|zijn geschriften|rechte (juiste)
+Daarin|zijn geschriften|rechtzinnige
 En niet|raakten verdeeld|degenen die|gegeven waren|het Boek|behalve|van|na|wat|tot hen kwam|het duidelijke bewijs
 En niet|werd hun bevolen|behalve|om te aanbidden|Allah|zuiver toewijdend|aan Hem|de godsdienst|als oprechten|en te onderhouden|het gebed|en te geven|de zakaat|en dat|is de godsdienst|de rechte
-Voorwaar|degenen die|ongelovig zijn|van|de Mensen|van het Boek|en de veelgodenaanbidders|zijn in|het Vuur|van de Hel|eeuwig levend|daarin|zij|zijn het|de slechtsten|van de schepselen
+Voorwaar|degenen die|ongelovig zijn|van|de Lieden|van het Boek|en de veelgodenaanbidders|zijn in|het Vuur|van de Hel|eeuwig levend|daarin|zij|zijn het|de slechtsten|van de schepselen
 Voorwaar|degenen die|geloven|en doen|goede daden|zij|zijn het|de besten|van de schepselen
-Hun beloning|is bij|hun Heer|Tuinen|van Eeuwigheid ('Adn)|stromen|van|onder hen|de rivieren|eeuwig levend|daarin|voor altijd|welbehagen heeft|Allah|in hen|en zij hebben welbehagen|in Hem|dat|is voor wie|vreest|zijn Heer`,
+Hun beloning|is bij|hun Heer|Tuinen|van 'Adn (Eeuwigheid)|stromen|van|onder hen|de rivieren|eeuwig levend|daarin|voor altijd|welbehagen heeft|Allah|in hen|en zij hebben welbehagen|in Hem|dat|is voor wie|vreest|zijn Heer`,
         99: `Wanneer|geschud wordt|de aarde|met haar beving
 En naar buiten brengt|de aarde|haar lasten
 En zegt|de mens|wat|is er met haar
 Op die Dag|zal zij vertellen|haar berichten
 Omdat|jouw Heer|openbaarde|aan haar
-Op die Dag|komen naar voren|de mensen|in verspreide groepen|om te worden getoond|hun daden
+Op die Dag|komen naar voren|de mensen|in verschillende groepen|om te worden getoond|hun daden
 Dus wie|doet|het gewicht|van een stofdeeltje|aan goeds|zal het zien
 En wie|doet|het gewicht|van een stofdeeltje|aan kwaad|zal het zien`,
         100: `Bij de rennende paarden|snuivend
 En de vonkenslaanden|(met hun hoeven) slaand
 En de aanvallers|in de ochtend
-Dan doen zij opwaaien|daarmee|stof
+Dan werpen zij op|daarmee|stof
 Dan dringen zij door in het midden|daarmee|van een menigte
 Voorwaar|de mens|jegens zijn Heer|is zeker ondankbaar
 En voorwaar, hij|over|dat|is zeker getuige
 En voorwaar, hij|in de liefde|voor bezit|is zeker hevig
 Niet dan|weet hij|wanneer|eruit gehaald wordt|wat|in|de graven is
-En openbaar gemaakt wordt|wat|in|de harten (borsten) is
+En onthuld wordt|wat|in|de harten is
 Voorwaar|hun Heer|over hen|op die Dag|is zeker Alwetend`,
-        101: `De Daverende Slag
-Wat|is de Daverende Slag
-En wat|doet jou weten|wat|de Daverende Slag is
-De Dag|dat zijn|de mensen|als motten|verspreide
+        101: `De Daverende
+Wat|is de Daverende
+En wat|doet jou weten|wat|de Daverende is
+De Dag|dat zijn|de mensen|als motten|verstrooide
 En zijn|de bergen|als wol|uitgeplozen
 Wat dan betreft|degene van wie|zwaar zijn|zijn weegschalen
-Hij dan|is in|een leven|tevredenstellend
+Hij dan|is in|een leven|behaaglijk
 En wat betreft|degene van wie|licht zijn|zijn weegschalen
-Zijn verblijf dan|is de Afgrond (Haawiyah)
+Zijn verblijf dan|is Haawija (de Hel)
 En wat|doet jou weten|wat|dat is
 Een Vuur|gloeiend heet`,
         102: `Houdt jullie bezig|het wedijveren in meer
@@ -1724,29 +1724,29 @@ Behalve|degenen die|geloven|en doen|goede daden|en elkaar aansporen|tot de Waarh
         104: `Wee|elke|lasteraar|roddelaar
 Degene die|verzamelt|bezit|en het telt
 Hij denkt|dat|zijn bezit|hem eeuwig doet leven
-Nee!|Hij zal zeker geworpen worden|in|de Verbrijzelaar
-En wat|doet jou weten|wat|de Verbrijzelaar is
+Nee!|Hij zal zeker geworpen worden|in|de Vernietiger
+En wat|doet jou weten|wat|de Vernietiger is
 Het Vuur|van Allah|aangestoken
 Dat|opstijgt|tot over|de harten
 Voorwaar, het|is boven hen|gesloten
-In|zuilen|uitgestrekte`,
+In|zuilen|langgerekte`,
         105: `Heb niet|jij gezien|hoe|handelde|jouw Heer|met de mensen|van de Olifant
-Niet|maakte Hij|hun list|tot|een mislukking
+Niet|maakte Hij|hun plan|tot|een mislukking
 En Hij zond|op hen af|vogels|in zwermen
 Zij bekogelden hen|met stenen|van|gebakken klei
-En Hij maakte hen|als stoppels|afgevreten`,
+En Hij maakte hen|als bladeren|aangevreten`,
         106: `Voor de vertrouwdheid|van de Qoeraisj
 Hun vertrouwdheid|met de reis|van de winter|en de zomer
 Laat hen dan aanbidden|de Heer|van dit|Huis
 Degene Die|hen voedde|tegen|honger|en hun veiligheid gaf|tegen|angst`,
         107: `Heb jij gezien|degene die|loochent|het Oordeel
 Dat dan|is degene die|wegduwt|de wees
-En niet|spoort hij aan|tot|het voeden|van de arme
+En niet|spoort hij aan|tot|het voeden|van de behoeftige
 Wee dan|de biddenden
 Degenen die|zij|met|hun gebed|achteloos zijn
-Degenen die|zij|willen opvallen
-En zij weigeren|de kleine hulp`,
-        108: `Voorwaar, Wij|gaven jou|al-Kawthar (de Overvloed)
+Degenen die|zij|er een vertoning van maken
+En zij weigeren|de levensbenodigdheden (kleine hulp)`,
+        108: `Voorwaar, Wij|gaven jou|de Overvloed (al-Kauthar)
 Bid dus|tot jouw Heer|en offer
 Voorwaar|jouw hater|hij|is de afgesnedene`,
         109: `Zeg|o|ongelovigen
@@ -1775,8 +1775,8 @@ En tegen|het kwaad|van een afgunstige|wanneer|hij afgunstig is`,
         114: `Zeg|ik zoek toevlucht|bij de Heer|van de mensen
 De Koning|van de mensen
 De God|van de mensen
-Tegen|het kwaad|van de influisteraar|die zich terugtrekt
-Degene die|influistert|in|de harten (borsten)|van de mensen
+Tegen|het kwaad|van de influisteraar|die wegsluipt
+Degene die|influistert|in|de harten|van de mensen
 Van|de djinns|en de mensen`,
         kursi: `Allah|er is geen|god|behalve|Hij|de Levende|de Zelfstandige|niet|treft Hem|sluimer|en geen|slaap|aan Hem behoort|wat|in|de hemelen is|en wat|op|de aarde is|wie|is het|die|voorspraak doet|bij Hem|behalve|met Zijn verlof|Hij kent|wat|vóór|hen is|en wat|achter hen is|en niet|omvatten zij|iets|van|Zijn kennis|behalve|van wat|Hij wil|omvat|Zijn Zetel|de hemelen|en de aarde|en niet|vermoeit Hem|het waken over beide|en Hij|is de Verhevene|de Geweldige`
       };
