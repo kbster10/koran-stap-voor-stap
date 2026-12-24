@@ -120,6 +120,8 @@
       input, select { font-size: 16px !important; } /* voorkomt inzoomen op iPhone */
     }
 
+    .wl-hidden { filter: blur(7px); user-select: none; }
+
     /* Woord dat nu gereciteerd wordt */
     .ar-word { border-radius: 10px; padding: 0 3px; transition: color 0.12s, background-color 0.12s; }
     .ar-word.now { color: #B07D1E; background-color: rgba(200, 155, 60, 0.18); }
@@ -294,6 +296,7 @@
           <button id="lesson-check" type="button" aria-pressed="false" class="shrink-0 px-2.5 py-2 rounded-xl text-xs font-extrabold border-2 transition flex items-center gap-1.5"></button>
         </div>
         <div id="lesson-steps" class="grid grid-cols-4 gap-1.5"></div>
+        <button id="btn-open-wordlist" type="button" class="w-full py-2.5 rounded-xl bg-goldSoft dark:bg-amber-900/30 border border-goldWarm/40 text-amber-900 dark:text-amber-300 text-xs font-extrabold">📝 Woordenlijst</button>
       </section>
 
       <!-- Laad / Fout melding -->
@@ -847,6 +850,29 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: WOORDENLIJST PER SOERA ==================== -->
+  <div id="modal-wordlist" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-5">
+    <div class="bg-parchment dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl max-w-xl w-full flex flex-col shadow-2xl overflow-hidden" style="height:88vh;height:88dvh">
+      <div class="bg-white dark:bg-slate-900 p-4 border-b border-stone-200 dark:border-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 id="wl-title" class="text-base font-extrabold text-emeraldDeep dark:text-emerald-400 truncate"></h2>
+            <p id="wl-count" class="text-xs text-inkMuted dark:text-slate-400"></p>
+          </div>
+          <button id="btn-close-wordlist" type="button" class="w-11 h-11 rounded-xl hover:bg-stone-100 dark:hover:bg-slate-800 font-bold shrink-0" aria-label="Sluiten">✕</button>
+        </div>
+        <div class="w-full h-2 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden"><div id="wl-bar" class="h-full bg-goldWarm rounded-full transition-all" style="width:0%"></div></div>
+        <div class="flex flex-wrap gap-1.5">
+          <button id="wl-all" type="button">Hele soera</button>
+          <button id="wl-verse" type="button">Vers 1</button>
+          <button id="wl-hide" type="button">🙈 Test jezelf</button>
+        </div>
+        <p id="wl-note" class="hidden text-[11px] text-inkMuted dark:text-slate-400">Woorden met EN hebben nog geen Nederlandse betekenis; je ziet dan de Engelse.</p>
+      </div>
+      <div id="wl-list" class="flex-1 overflow-y-auto p-3 space-y-2" style="padding-bottom:calc(0.75rem + env(safe-area-inset-bottom))"></div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: SOERA VOLTOOID ==================== -->
   <div id="modal-complete" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-goldWarm/50 space-y-4 text-center">
@@ -1295,6 +1321,7 @@
         verseStatus: {}, wordStatus: {}, // 'mastered' | 'learning' | 'hard'
         lastReviewed: {}, // { 'surah-1': '2026-12-20' }
         reciter: 'ar.husary', arabicSize: 'large', showTranslation: true,
+        vocab: {}, // gekende woorden uit de woordenlijst per soera
         xpGiven: {}, // verzen waarvoor de afvink-XP al is gegeven (voorkomt dubbele XP)
         darkMode: false, lastSurahId: 'surah-1', lastVerseIndex: 0
       };
@@ -1340,6 +1367,7 @@
             verseStatus: { ...(parsed.verseStatus || {}) },
             wordStatus: { ...(parsed.wordStatus || {}) },
             lastReviewed: { ...(parsed.lastReviewed || {}) },
+            vocab: { ...(parsed.vocab || {}) },
             xpGiven: { ...(parsed.xpGiven || {}) }
           };
           Object.keys(merged.verseStatus).forEach((k) => { if (merged.verseStatus[k] === 'mastered') merged.xpGiven[k] = 1; });
@@ -1573,6 +1601,323 @@
         state.isPlaying = false;
         updatePlayButtonUI(false);
         document.getElementById('audio-status-text').textContent = 'Gepauzeerd';
+      }
+
+      /* =====================================================================
+         WOORDENLIJST PER SOERA
+         Arabisch, uitspraak, Engels en audio per woord: quran.com.
+         Nederlands: eigen woord-voor-woord-vertaling, één regel per vers, woorden gescheiden door |
+         ===================================================================== */
+      const WORDS_NL = {
+        1: `In de naam van|Allah|de Erbarmer|de Meest Barmhartige
+Alle lof|zij Allah|de Heer|van de werelden
+De Erbarmer|de Meest Barmhartige
+Heerser|van de Dag|van het Oordeel
+U alleen|aanbidden wij|en U alleen|vragen wij om hulp
+Leid ons|op het Pad|het rechte
+Het Pad|van degenen die|U gunsten hebt geschonken|aan hen|niet van|degenen op wie de toorn rust|op hen|en niet|van de dwalenden`,
+        93: `Bij de ochtendglans
+En bij de nacht|wanneer|hij stil en donker wordt
+Niet|heeft jou verlaten|jouw Heer|en niet|is Hij misnoegd
+En zeker het Hiernamaals|is beter|voor jou|dan|het eerste (leven)
+En spoedig zal|jou geven|jouw Heer|zodat jij tevreden zult zijn
+Heeft Hij niet|jou gevonden|als wees|en onderdak gegeven
+En Hij vond jou|dolend|en leidde
+En Hij vond jou|behoeftig|en maakte (jou) onbehoeftig
+Dus wat betreft|de wees|dus niet|onderdruk (hem)
+En wat betreft|de bedelaar/vrager|dus niet|wijs (hem) af
+En wat betreft|de gunst|van jouw Heer|vertel erover`,
+        94: `Hebben Wij niet|verruimd|voor jou|jouw borst
+En Wij namen weg|van jou|jouw last
+Die|zwaar drukte op|jouw rug
+En Wij verhieven|voor jou|jouw vermelding (aanzien)
+Voorwaar, dus|met|de moeilijkheid|is gemak
+Voorwaar|met|de moeilijkheid|is gemak
+Dus wanneer|jij klaar bent|span je dan in
+En tot|jouw Heer|richt dan je verlangen`,
+        95: `Bij de vijg|en de olijf
+En bij de berg|Sinaï
+En deze|stad|de veilige
+Voorzeker|Wij schiepen|de mens|in|de beste|gestalte
+Daarna|brachten Wij hem terug|tot de laagste|van de lagen
+Behalve|degenen die|geloven|en doen|goede daden|voor hen dus|is een beloning|niet|ophoudend
+Wat dan|doet jou loochenen|hierna|het Oordeel
+Is niet|Allah|de Rechtvaardigste|van de rechters`,
+        96: `Lees|in de naam|van jouw Heer|Degene Die|schiep
+Hij schiep|de mens|uit|een bloedklonter
+Lees|en jouw Heer|is de Edelmoedigste
+Degene Die|onderwees|met de pen
+Hij onderwees|de mens|wat|niet|hij wist
+Nee!|Voorwaar|de mens|overschrijdt zeker de grenzen
+Omdat|hij zichzelf ziet|als onafhankelijk
+Voorwaar|tot|jouw Heer|is de terugkeer
+Heb jij gezien|degene die|verhindert
+Een dienaar|wanneer|hij bidt
+Heb jij gezien|of|hij is|op|de Leiding
+Of|opdraagt|tot godsvrucht
+Heb jij gezien|of|hij loochent|en zich afwendt
+Niet|weet hij|dat|Allah|ziet
+Nee!|Als|niet|hij ophoudt|dan zullen Wij zeker grijpen|bij de voorlok
+Een voorlok|leugenachtig|zondig
+Laat hem dan roepen|zijn metgezellen
+Wij zullen roepen|de wachters van de Hel
+Nee!|Niet|gehoorzaam hem|maar kniel neer|en kom nader`,
+        97: `Voorwaar, Wij|zonden hem neer|in|de Nacht|van de Waardevolle Beschikking
+En wat|doet jou weten|wat|de Nacht is|van de Waardevolle Beschikking
+De Nacht|van de Waardevolle Beschikking|is beter|dan|duizend|maanden
+Neerdalen|de engelen|en de Geest|daarin|met toestemming|van hun Heer|voor|elke|zaak
+Vrede|is zij|tot|het aanbreken|van de dageraad`,
+        98: `Niet|waren|degenen die|ongelovig waren|van|de Mensen|van het Boek|en de veelgodenaanbidders|loslatend (hun ongeloof)|totdat|tot hen kwam|het duidelijke bewijs
+Een Boodschapper|van|Allah|die voordraagt|bladen|gereinigde
+Daarin|zijn geschriften|rechte (juiste)
+En niet|raakten verdeeld|degenen die|gegeven waren|het Boek|behalve|van|na|wat|tot hen kwam|het duidelijke bewijs
+En niet|werd hun bevolen|behalve|om te aanbidden|Allah|zuiver toewijdend|aan Hem|de godsdienst|als oprechten|en te onderhouden|het gebed|en te geven|de zakaat|en dat|is de godsdienst|de rechte
+Voorwaar|degenen die|ongelovig zijn|van|de Mensen|van het Boek|en de veelgodenaanbidders|zijn in|het Vuur|van de Hel|eeuwig levend|daarin|zij|zijn het|de slechtsten|van de schepselen
+Voorwaar|degenen die|geloven|en doen|goede daden|zij|zijn het|de besten|van de schepselen
+Hun beloning|is bij|hun Heer|Tuinen|van Eeuwigheid ('Adn)|stromen|van|onder hen|de rivieren|eeuwig levend|daarin|voor altijd|welbehagen heeft|Allah|in hen|en zij hebben welbehagen|in Hem|dat|is voor wie|vreest|zijn Heer`,
+        99: `Wanneer|geschud wordt|de aarde|met haar beving
+En naar buiten brengt|de aarde|haar lasten
+En zegt|de mens|wat|is er met haar
+Op die Dag|zal zij vertellen|haar berichten
+Omdat|jouw Heer|openbaarde|aan haar
+Op die Dag|komen naar voren|de mensen|in verspreide groepen|om te worden getoond|hun daden
+Dus wie|doet|het gewicht|van een stofdeeltje|aan goeds|zal het zien
+En wie|doet|het gewicht|van een stofdeeltje|aan kwaad|zal het zien`,
+        100: `Bij de rennende paarden|snuivend
+En de vonkenslaanden|(met hun hoeven) slaand
+En de aanvallers|in de ochtend
+Dan doen zij opwaaien|daarmee|stof
+Dan dringen zij door in het midden|daarmee|van een menigte
+Voorwaar|de mens|jegens zijn Heer|is zeker ondankbaar
+En voorwaar, hij|over|dat|is zeker getuige
+En voorwaar, hij|in de liefde|voor bezit|is zeker hevig
+Niet dan|weet hij|wanneer|eruit gehaald wordt|wat|in|de graven is
+En openbaar gemaakt wordt|wat|in|de harten (borsten) is
+Voorwaar|hun Heer|over hen|op die Dag|is zeker Alwetend`,
+        101: `De Daverende Slag
+Wat|is de Daverende Slag
+En wat|doet jou weten|wat|de Daverende Slag is
+De Dag|dat zijn|de mensen|als motten|verspreide
+En zijn|de bergen|als wol|uitgeplozen
+Wat dan betreft|degene van wie|zwaar zijn|zijn weegschalen
+Hij dan|is in|een leven|tevredenstellend
+En wat betreft|degene van wie|licht zijn|zijn weegschalen
+Zijn verblijf dan|is de Afgrond (Haawiyah)
+En wat|doet jou weten|wat|dat is
+Een Vuur|gloeiend heet`,
+        102: `Houdt jullie bezig|het wedijveren in meer
+Totdat|jullie bezoeken|de graven
+Nee!|Spoedig|zullen jullie weten
+Daarna|nee!|Spoedig|zullen jullie weten
+Nee!|Als|jullie wisten|met kennis|van zekerheid
+Jullie zullen zeker zien|het Hellevuur
+Daarna|zullen jullie het zeker zien|met het oog|van zekerheid
+Daarna|zullen jullie zeker ondervraagd worden|op die Dag|over|de genietingen`,
+        103: `Bij de tijd
+Voorwaar|de mens|is zeker in|verlies
+Behalve|degenen die|geloven|en doen|goede daden|en elkaar aansporen|tot de Waarheid|en elkaar aansporen|tot geduld`,
+        104: `Wee|elke|lasteraar|roddelaar
+Degene die|verzamelt|bezit|en het telt
+Hij denkt|dat|zijn bezit|hem eeuwig doet leven
+Nee!|Hij zal zeker geworpen worden|in|de Verbrijzelaar
+En wat|doet jou weten|wat|de Verbrijzelaar is
+Het Vuur|van Allah|aangestoken
+Dat|opstijgt|tot over|de harten
+Voorwaar, het|is boven hen|gesloten
+In|zuilen|uitgestrekte`,
+        105: `Heb niet|jij gezien|hoe|handelde|jouw Heer|met de mensen|van de Olifant
+Niet|maakte Hij|hun list|tot|een mislukking
+En Hij zond|op hen af|vogels|in zwermen
+Zij bekogelden hen|met stenen|van|gebakken klei
+En Hij maakte hen|als stoppels|afgevreten`,
+        106: `Voor de vertrouwdheid|van de Qoeraisj
+Hun vertrouwdheid|met de reis|van de winter|en de zomer
+Laat hen dan aanbidden|de Heer|van dit|Huis
+Degene Die|hen voedde|tegen|honger|en hun veiligheid gaf|tegen|angst`,
+        107: `Heb jij gezien|degene die|loochent|het Oordeel
+Dat dan|is degene die|wegduwt|de wees
+En niet|spoort hij aan|tot|het voeden|van de arme
+Wee dan|de biddenden
+Degenen die|zij|met|hun gebed|achteloos zijn
+Degenen die|zij|willen opvallen
+En zij weigeren|de kleine hulp`,
+        108: `Voorwaar, Wij|gaven jou|al-Kawthar (de Overvloed)
+Bid dus|tot jouw Heer|en offer
+Voorwaar|jouw hater|hij|is de afgesnedene`,
+        109: `Zeg|o|ongelovigen
+Niet|aanbid ik|wat|jullie aanbidden
+En niet|zijn jullie|aanbidders|van wat|ik aanbid
+En niet|ben ik|een aanbidder|van wat|jullie aanbaden
+En niet|zijn jullie|aanbidders|van wat|ik aanbid
+Voor jullie|jullie godsdienst|en voor mij|mijn godsdienst`,
+        110: `Wanneer|komt|de hulp|van Allah|en de overwinning
+En jij ziet|de mensen|binnentreden|in|de godsdienst|van Allah|in menigten
+Prijs dan|met de lof|van jouw Heer|en vraag Hem om vergeving|voorwaar, Hij|is|Berouwaanvaardend`,
+        111: `Vernietigd zijn|de handen|van Aboe|Lahab|en vernietigd is hij
+Niet|baatte|hem|zijn bezit|en wat|hij verdiende
+Hij zal binnengaan|een Vuur|met|vlammen
+En zijn vrouw|de draagster|van het brandhout
+Om|haar hals|is een touw|van|palmvezel`,
+        112: `Zeg|Hij|is Allah|de Enige
+Allah|van Wie alles afhankelijk is
+Niet|heeft Hij verwekt|en niet|is Hij verwekt
+En niet|is er|aan Hem|gelijkwaardig|iemand`,
+        113: `Zeg|ik zoek toevlucht|bij de Heer|van de dageraad
+Tegen|het kwaad|van wat|Hij schiep
+En tegen|het kwaad|van de duisternis|wanneer|zij invalt
+En tegen|het kwaad|van de blaassters|op|de knopen
+En tegen|het kwaad|van een afgunstige|wanneer|hij afgunstig is`,
+        114: `Zeg|ik zoek toevlucht|bij de Heer|van de mensen
+De Koning|van de mensen
+De God|van de mensen
+Tegen|het kwaad|van de influisteraar|die zich terugtrekt
+Degene die|influistert|in|de harten (borsten)|van de mensen
+Van|de djinns|en de mensen`,
+        kursi: `Allah|er is geen|god|behalve|Hij|de Levende|de Zelfstandige|niet|treft Hem|sluimer|en geen|slaap|aan Hem behoort|wat|in|de hemelen is|en wat|op|de aarde is|wie|is het|die|voorspraak doet|bij Hem|behalve|met Zijn verlof|Hij kent|wat|vóór|hen is|en wat|achter hen is|en niet|omvatten zij|iets|van|Zijn kennis|behalve|van wat|Hij wil|omvat|Zijn Zetel|de hemelen|en de aarde|en niet|vermoeit Hem|het waken over beide|en Hij|is de Verhevene|de Geweldige`
+      };
+      // Vaste betekenis van veelvoorkomende woorden, voor soera's zonder eigen Nederlandse lijst
+      const COMMON_NL = {
+        'l-lahu': 'Allah', 'l-lahi': 'Allah', 'l-laha': 'Allah', 'al-lahu': 'Allah', 'wal-lahu': 'en Allah', 'lillahi': 'aan/voor Allah',
+        'alladhīna': 'degenen die', 'wa-alladhīna': 'en degenen die', 'alladhī': 'degene die', 'inna': 'voorwaar', 'qul': 'zeg',
+        'huwa': 'hij', 'wahuwa': 'en hij', 'hum': 'zij', 'wahum': 'en zij', 'antum': 'jullie', 'illā': 'behalve', 'ʿalā': 'op, over',
+        'ilā': 'tot, naar', 'ʿan': 'over, van', 'lahum': 'voor hen', 'lakum': 'voor jullie', 'lahu': 'voor hem', 'ʿalayhim': 'op hen',
+        'ʿalaykum': 'op jullie', 'fīhā': 'daarin', 'fīhi': 'daarin', 'l-arḍi': 'de aarde', 'l-arḍa': 'de aarde', 'l-arḍu': 'de aarde',
+        'wal-arḍi': 'en de aarde', 'wal-arḍa': 'en de aarde', 'l-samāwāti': 'de hemelen', 'l-samāi': 'de hemel', 'l-nāsi': 'de mensen',
+        'l-nāsa': 'de mensen', 'l-nāsu': 'de mensen', 'āmanū': 'zij geloven', 'kafarū': 'zij zijn ongelovig', 'qāla': 'hij zei',
+        'qālū': 'zij zeiden', 'thumma': 'daarna', 'rabbika': 'jouw Heer', 'rabbuka': 'jouw Heer', 'rabbaka': 'jouw Heer', 'rabbihim': 'hun Heer',
+        'rabbikum': 'jullie Heer', 'rabbanā': 'onze Heer', 'yawma': 'de Dag', 'yawma-idhin': 'op die Dag', 'l-kitāba': 'het Boek',
+        'l-kitābi': 'het Boek', 'l-kitābu': 'het Boek', 'dhālika': 'dat', 'hādhā': 'dit', 'ulāika': 'zij (die)', 'kulli': 'elke, alle',
+        'kullu': 'elke, alle', 'shayin': 'ding, zaak', 'ḥattā': 'totdat', 'l-ṣāliḥāti': 'goede daden', 'l-ṣalata': 'het gebed',
+        'l-insāna': 'de mens', 'l-insānu': 'de mens', 'l-ḥaqu': 'de waarheid', 'l-ḥaqa': 'de waarheid', 'jahannama': 'de Hel', 'mūsā': 'Moesa',
+        'fir\'ʿawna': 'Farao', 'kallā': 'nee!', 'am': 'of', 'aw': 'of', 'yāayyuhā': 'o (jullie)', 'bayna': 'tussen'
+      };
+
+      const wordlistCache = {};
+      const wl = { unit: null, scope: 'all', verse: 1, hide: false, shown: 120, token: 0 };
+      const wordAudio = new Audio();
+
+      async function fetchSurahWords(unit) {
+        const id = unit.num || 'kursi';
+        if (wordlistCache[id]) return wordlistCache[id];
+        const base = 'https://api.quran.com/api/v4/verses/';
+        const q = '?words=true&word_fields=text_uthmani&per_page=300';
+        const res = await fetch(unit.num ? `${base}by_chapter/${unit.num}${q}` : `${base}by_key/2:255${q}`);
+        if (!res.ok) throw new Error('woorden');
+        const json = await res.json();
+        const verses = json.verses || [json.verse];
+        const nl = WORDS_NL[id] ? WORDS_NL[id].split('\n').map((r) => r.split('|')) : [];
+        // Kursi: woordnummer -> frase
+        const phraseOf = [];
+        if (!unit.num) AYAT_AL_KURSI_MODULE.verses.forEach((v) => v.arabic.split(/\s+/).filter(Boolean).forEach(() => phraseOf.push(v.numberInSurah)));
+        const out = [];
+        verses.forEach((v, vi) => {
+          const words = v.words.filter((w) => w.char_type_name === 'word');
+          const row = nl[vi] && nl[vi].length === words.length ? nl[vi] : null;
+          words.forEach((w, i) => {
+            const t = (w.transliteration && w.transliteration.text) || '';
+            const dutch = row ? row[i] : COMMON_NL[t];
+            out.push({
+              v: unit.num ? v.verse_number : (phraseOf[i] || 1), a: w.text_uthmani, t,
+              m: dutch || ((w.translation && w.translation.text) || '').trim(), en: !dutch, u: w.audio_url
+            });
+          });
+        });
+        if (!out.length) throw new Error('leeg');
+        wordlistCache[id] = out;
+        return out;
+      }
+
+      function openWordlist(unit, verse) {
+        wl.unit = unit; wl.verse = verse || 1; wl.scope = verse ? 'verse' : 'all'; wl.shown = 120;
+        pausePlayback();
+        openModal('modal-wordlist');
+        loadWordlist();
+      }
+
+      async function loadWordlist() {
+        const token = ++wl.token, unit = wl.unit;
+        const list = document.getElementById('wl-list');
+        document.getElementById('wl-title').textContent = `Woordenlijst • ${unit.name}`;
+        document.getElementById('wl-count').textContent = '';
+        document.getElementById('wl-note').classList.add('hidden');
+        list.innerHTML = '<p class="text-sm text-center py-8 text-inkMuted dark:text-slate-400">Woorden laden...</p>';
+        try {
+          await fetchSurahWords(unit);
+          if (token === wl.token) renderWordlist();
+        } catch (e) {
+          if (token !== wl.token) return;
+          list.innerHTML = '<div class="text-center py-8 space-y-3"><p class="text-sm font-bold">Kon de woorden niet laden. Controleer je internetverbinding.</p><button type="button" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">Opnieuw proberen</button></div>';
+          list.querySelector('button').onclick = loadWordlist;
+        }
+      }
+
+      function renderWordlist() {
+        const unit = wl.unit, all = wordlistCache[unit.num || 'kursi'];
+        if (!all) return;
+        const src = wl.scope === 'verse' ? all.filter((w) => w.v === wl.verse) : all;
+        // Elk woord één keer, met alle betekenissen en verzen waarin het voorkomt
+        const map = new Map();
+        src.forEach((w) => {
+          const k = w.t || w.a;
+          let e = map.get(k);
+          if (!e) { e = { k, a: w.a, t: w.t, u: w.u, en: w.en, m: [], vs: [], n: 0 }; map.set(k, e); }
+          e.n++;
+          if (!e.m.some((x) => x.toLowerCase() === w.m.toLowerCase())) e.m.push(w.m);
+          if (!e.vs.includes(w.v)) e.vs.push(w.v);
+        });
+        const items = [...map.values()];
+        const known = items.filter((e) => progress.vocab[e.k]).length;
+        document.getElementById('wl-count').textContent = `${known} van ${items.length} woorden gekend`;
+        document.getElementById('wl-bar').style.width = `${items.length ? Math.round((known / items.length) * 100) : 0}%`;
+        document.getElementById('wl-note').classList.toggle('hidden', !items.some((e) => e.en));
+        const on = 'bg-emeraldDeep text-white border-emeraldDeep', off = 'bg-parchment dark:bg-slate-800 border-stone-200 dark:border-slate-700';
+        const base = 'px-3 py-2 rounded-xl text-xs font-bold border transition ';
+        const bAll = document.getElementById('wl-all'), bVerse = document.getElementById('wl-verse'), bHide = document.getElementById('wl-hide');
+        bAll.className = base + (wl.scope === 'all' ? on : off);
+        bVerse.className = base + (wl.scope === 'verse' ? on : off);
+        bVerse.textContent = `${unit.unitLabel} ${wl.verse}`;
+        bHide.className = base + (wl.hide ? on : off);
+        bHide.textContent = wl.hide ? '👁️ Toon betekenis' : '🙈 Test jezelf';
+
+        const list = document.getElementById('wl-list');
+        list.innerHTML = '';
+        items.slice(0, wl.shown).forEach((e) => {
+          const isKnown = !!progress.vocab[e.k];
+          const row = document.createElement('div');
+          row.className = `flex items-center gap-2 p-2.5 rounded-2xl border ${isKnown ? 'bg-goldSoft dark:bg-amber-900/20 border-goldWarm/40' : 'bg-white dark:bg-slate-800 border-stone-200 dark:border-slate-700'}`;
+          const where = `${unit.unitLabel.toLowerCase()} ${e.vs.slice(0, 5).join(', ')}${e.vs.length > 5 ? '…' : ''}${e.n > 1 ? ` • ${e.n}x` : ''}`;
+          row.innerHTML = `
+            <button type="button" class="wl-play shrink-0 w-11 h-11 rounded-xl bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300" aria-label="Luister naar ${esc(e.t)}">🔊</button>
+            <button type="button" class="wl-text flex-1 min-w-0 text-left">
+              <span class="block text-sm font-extrabold break-words ${wl.hide ? 'wl-hidden' : ''}">${esc(e.m.slice(0, 3).join(' / '))}${e.en ? ' <span class="text-[9px] font-bold px-1 rounded bg-stone-200 dark:bg-slate-700">EN</span>' : ''}</span>
+              <span class="block text-xs text-inkMuted dark:text-slate-400 break-words">${esc(e.t)} • ${esc(where)}</span>
+            </button>
+            <span class="arabic-text text-2xl text-emeraldDeep dark:text-emerald-300 font-bold shrink-0" style="line-height:1.7" lang="ar">${esc(e.a)}</span>
+            <button type="button" class="wl-know shrink-0 w-11 h-11 rounded-xl border-2 font-extrabold ${isKnown ? 'bg-goldWarm border-goldWarm text-amber-950' : 'border-stone-300 dark:border-slate-600 text-transparent'}" aria-pressed="${isKnown}" aria-label="Ik ken ${esc(e.t)}">✓</button>`;
+          row.querySelector('.wl-play').onclick = () => {
+            if (!e.u) return;
+            wordAudio.src = `https://audio.qurancdn.com/${e.u}`;
+            wordAudio.play().catch((err) => { if (err.name !== 'AbortError') showToast('Kon dit woord niet afspelen.', 'error'); });
+          };
+          row.querySelector('.wl-text').onclick = () => row.querySelector('.wl-text span').classList.remove('wl-hidden');
+          row.querySelector('.wl-know').onclick = () => {
+            const first = !(e.k in progress.vocab);
+            progress.vocab[e.k] = !isKnown;
+            if (first) recordDailyWord(); else saveProgress();
+            const top = list.scrollTop;
+            renderWordlist();
+            list.scrollTop = top;
+          };
+          list.appendChild(row);
+        });
+        if (items.length > wl.shown) {
+          const more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'w-full py-3 rounded-xl bg-emeraldDeep text-white text-xs font-extrabold';
+          more.textContent = `Toon meer woorden (nog ${items.length - wl.shown})`;
+          more.onclick = () => { const top = list.scrollTop; wl.shown += 200; renderWordlist(); list.scrollTop = top; };
+          list.appendChild(more);
+        }
       }
 
       function playOneShotAyah(globalAyah) {
@@ -2195,6 +2540,12 @@
             go.textContent = complete ? '🔁 Herhaal deze soera' : d === 0 ? '▶ Begin met deze soera' : `▶ Verder bij ${u.unitLabel.toLowerCase()} ${firstOpen(u)}`;
             go.onclick = () => startLesson(u, firstOpen(u) || 1);
             body.appendChild(go);
+            const wb = document.createElement('button');
+            wb.type = 'button';
+            wb.className = 'w-full mt-2 py-2.5 rounded-xl bg-goldSoft dark:bg-amber-900/30 border border-goldWarm/40 text-amber-900 dark:text-amber-300 text-xs font-extrabold';
+            wb.textContent = '📝 Woordenlijst van deze soera';
+            wb.onclick = () => openWordlist(u);
+            body.appendChild(wb);
             card.appendChild(body);
           }
           list.appendChild(card);
@@ -2614,7 +2965,15 @@
         if (state.currentModule.id === s.u.id) renderSurahModule();
       };
       document.getElementById('btn-complete-path').onclick = () => { closeModal('modal-complete'); state.expandedUnit = state.currentModule.id; switchMainTab('path'); };
-      ['modal-node', 'modal-complete'].forEach((id) => {
+      document.getElementById('btn-open-wordlist').onclick = () => {
+        const mod = state.currentModule, v = mod.verses[state.activeIndex];
+        openWordlist({ num: mod.isSpecial ? null : mod.number, name: mod.name, unitLabel: mod.isSpecial ? 'Frase' : 'Vers' }, v.numberInSurah);
+      };
+      document.getElementById('wl-all').onclick = () => { wl.scope = 'all'; renderWordlist(); };
+      document.getElementById('wl-verse').onclick = () => { wl.scope = 'verse'; renderWordlist(); };
+      document.getElementById('wl-hide').onclick = () => { wl.hide = !wl.hide; renderWordlist(); };
+      document.getElementById('btn-close-wordlist').onclick = () => { wordAudio.pause(); closeModal('modal-wordlist'); };
+      ['modal-node', 'modal-complete', 'modal-wordlist'].forEach((id) => {
         document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) closeModal(id); });
       });
 
