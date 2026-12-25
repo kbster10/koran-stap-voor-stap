@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Islam Quiz</title>
+<meta name="description" content="Live quiz over de islam voor familie, vrienden en klas. Elke vraag met bron uit de Koran of Sahih al-Bukhari en Sahih Muslim." />
+<meta name="theme-color" content="#0B3B2E" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F4C3A'/%3E%3Cpath d='M12 3l2.6 3.7 4.4-.9-.9 4.4L21.800 12l-3.700 2.600.9 4.400-4.400-.9L12 21l-2.600-3.700-4.400.9.9-4.400L2.200 12l3.700-2.600L5 5l4.400.9z' fill='%23C89B3C'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+<script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+:root{
+  --diep:#0B3B2E; --groen:#0F4C3A; --licht:#1A6650; --goud:#D9AE52; --papier:#FAF7F2; --inkt:#1E293B; --zacht:#5A6675;
+  --a0:#B4412C; --a1:#1F5C9E; --a2:#96620A; --a3:#6A3D9A; --goed:#1F8A57; --fout:#A93226;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--diep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.500'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Cpath d='M0 48h14M82 48h14M48 0v14M48 82v14'/%3E%3C/g%3E%3C/svg%3E");
+  color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500;line-height:1.45;-webkit-tap-highlight-color:transparent;
+}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:1180px;margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));gap:14px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(1.35rem,4vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;color:inherit;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--goud);outline-offset:3px}
+button:disabled{cursor:default}
+.midden{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.smal{width:100%;max-width:460px;margin-inline:auto}
+.dim{color:#CFE3DA}
+.balk{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.balk>div{display:flex;gap:8px;align-items:center}
+.klein{background:rgba(255,255,255,.12);border-radius:10px;padding:9px 13px;font-weight:700;font-size:14px;text-decoration:none;display:inline-block}
+.klein:hover{background:rgba(255,255,255,.2)}
+.knop{background:var(--goud);color:#33240A;font-weight:800;padding:16px 22px;border-radius:14px;box-shadow:0 5px 0 #9A7527;font-size:18px;text-align:center}
+.knop:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #9A7527}
+.knop:disabled{opacity:.45}
+.knop.wit{background:#fff;color:var(--groen);box-shadow:0 5px 0 #B9CBC3}
+.knop.lijn{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.stapel{display:flex;flex-direction:column;gap:14px}
+.vel{background:var(--papier);color:var(--inkt);border-radius:20px;padding:20px}
+label{font-weight:700;display:flex;flex-direction:column;gap:6px}
+input[type=text],select{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #D5CDBE;background:#fff;color:var(--inkt);font-weight:700}
+.code-in{font-size:30px!important;text-align:center;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.vink{flex-direction:row;align-items:center;gap:10px}
+.vink input{width:22px;height:22px;accent-color:var(--groen);flex:none}
+.melding{background:#FCE9E5;color:#7A2417;border-radius:12px;padding:12px 14px;font-weight:700}
+.rooster2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* lobby */
+.lobby{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.qr{width:210px;background:#fff;border-radius:14px;padding:8px}
+.qr svg{display:block;width:100%;height:auto}
+.pin{font-size:clamp(3rem,11vw,6.2rem);font-weight:800;letter-spacing:.04em;line-height:1;color:var(--groen);font-variant-numeric:tabular-nums}
+.namen{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:52px}
+.naam{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;font-weight:800;font-size:18px;animation:plop .25s ease-out;overflow-wrap:anywhere}
+.naam.weg{opacity:.45}
+@keyframes plop{from{transform:scale(.7);opacity:0}}
+/* vraag */
+.vraag{text-align:center;font-size:clamp(1.3rem,3.9vw,2.500rem);font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;padding:clamp(18px,4vw,38px) 20px}
+.tijd{height:12px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
+.tijd i{display:block;height:100%;background:var(--goud);border-radius:9px;transform-origin:left}
+@keyframes leeg{from{transform:scaleX(var(--van,1))}to{transform:scaleX(0)}}
+.lees{flex:1;display:grid;place-items:center;text-align:center;font-size:20px;font-weight:700}
+.opties{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;max-height:440px;min-height:220px}
+.optie{display:flex;align-items:center;gap:14px;text-align:left;border-radius:16px;padding:14px 18px;font-weight:800;font-size:clamp(1rem,2.300vw,1.55rem);line-height:1.2;color:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2);min-width:0;overflow-wrap:anywhere;transition:opacity .2s}
+.optie svg{flex:none;width:clamp(26px,5vw,44px);height:auto}
+.o0{background:var(--a0)}.o1{background:var(--a1)}.o2{background:var(--a2)}.o3{background:var(--a3)}
+button.optie:hover:not(:disabled){filter:brightness(1.1)}
+button.optie:active:not(:disabled){transform:scale(.98)}
+.optie.uit{opacity:.6}
+.optie.juist{background:var(--goed);outline:4px solid #fff}
+.optie .aantal{margin-left:auto;font-variant-numeric:tabular-nums;font-size:1.25em}
+.optie .merk{font-size:.68em;display:block;font-weight:700}
+/* bron */
+.bron{display:grid;gap:10px}
+.bron .arab{font-family:Amiri,serif;font-size:clamp(1.500rem,3.600vw,2.200rem);line-height:2;text-align:center;color:var(--groen)}
+.bron .ref{font-weight:800;color:var(--groen)}
+/* stand */
+.stand{display:grid;gap:8px;list-style:none;padding:0;margin:0 auto;width:100%;max-width:680px}
+.stand li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;font-weight:800;font-size:19px}
+.stand li:first-child{background:var(--goud);color:#33240A}
+.stand span{overflow-wrap:anywhere;min-width:0}
+.stand b,.punt{font-variant-numeric:tabular-nums}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%;max-width:640px;margin:0 auto}
+.podium>div{flex:1;min-width:0;text-align:center;font-weight:800;overflow-wrap:anywhere}
+.trede{border-radius:14px 14px 0 0;margin-top:8px;padding-top:12px;font-size:32px;animation:op .7s cubic-bezier(.2,.8,.3,1) both;transform-origin:bottom}
+@keyframes op{from{transform:scaleY(0)}}
+.t1{height:190px;background:var(--goud);color:#33240A}.t2{height:135px;background:#C9D3D8;color:#29343A;animation-delay:.15s}.t3{height:95px;background:#B7794A;color:#fff;animation-delay:.3s}
+/* speler */
+.uitslag{border-radius:20px;padding:24px;text-align:center}
+.uitslag.ja{background:var(--goed)}.uitslag.nee{background:var(--fout)}
+.groot{font-size:clamp(2rem,9vw,3.200rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.snipper{position:fixed;top:-16px;width:9px;height:14px;border-radius:2px;z-index:9;pointer-events:none;animation:val 2.200s ease-in forwards}
+@keyframes val{to{transform:translateY(106vh) rotate(700deg)}}
+.fouten{display:grid;gap:10px}
+.fouten .vel{padding:16px}
+@media(max-width:680px){
+  .lobby{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+  .qr{width:168px}
+  .opties{grid-template-columns:1fr;gap:10px;max-height:none;min-height:0;flex:none}
+  .optie{min-height:66px}
+}
+@media(prefers-reduced-motion:reduce){.naam,.trede{animation:none}.snipper{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript>Zet JavaScript aan om de quiz te spelen.</noscript>
+<script>
+'use strict';
+/* =====================================================================
+   VRAGENBANK
+   [thema, niveau 1-3, vraag, juiste antwoord, [drie foute], uitleg, bron]
+   bron: "K soera:vers", "B nummer" (Sahih al-Bukhari), "M nummer" (Sahih Muslim)
+   De uitleg is een samenvatting in eigen woorden, geen letterlijke vertaling.
+   ===================================================================== */
+const VRAGEN = [
+/* --- Koran --- */
+['koran',1,'In welke maand is de Koran neergezonden?','Ramadan',['Shawwal','Moeharram','Radjab'],'De Koran is in de maand Ramadan neergezonden als leiding voor de mensen. Wie de maand meemaakt, vast.','K 2:185'],
+['koran',1,'Uit hoeveel verzen bestaat Al-Fatiha?','7',['5','6','10'],'Al-Fatiha heet "de zeven vaak herhaalde". De Profeet ﷺ noemde haar de geweldigste soera van de Koran.','B 4474'],
+['koran',1,'De Nacht van Al-Qadr is beter dan…','duizend maanden',['honderd nachten','zeventig jaar','duizend dagen'],'Deze ene nacht is beter dan duizend maanden.','K 97:3'],
+['koran',1,'Welk dier komt voor in het verhaal van soera Al-Fiel?','De olifant',['De kameel','De leeuw','Het paard'],'De soera herinnert aan wat Allah deed met de mensen van de olifant.','K 105:1'],
+['koran',1,'Waardoor komen harten tot rust, volgens soera Ar-Ra\u2019d?','Het gedenken van Allah',['Rijkdom','Veel slapen','Reizen'],'Door het gedenken van Allah komen de harten tot rust.','K 13:28'],
+['koran',1,'Hoeveel maanden telt een jaar bij Allah?','12',['10','11','13'],'Het zijn er twaalf, waarvan er vier gewijd zijn.','K 9:36'],
+['koran',2,'In hoeveel dagen schiep Allah de hemelen en de aarde?','6',['3','7','40'],'Allah schiep de hemelen en de aarde in zes dagen (perioden).','K 7:54'],
+['koran',2,'Welk dier lag bij de slapers van de grot?','Een hond',['Een kat','Een ezel','Een schaap'],'Hun hond lag met uitgestrekte voorpoten bij de ingang.','K 18:18'],
+['koran',2,'In de drank van welk dier zit volgens de Koran genezing voor de mensen?','De bij',['De kameel','De geit','De koe'],'Uit de buik van de bij komt een drank in verschillende kleuren, met genezing voor de mensen.','K 16:69'],
+['koran',2,'Wie is bij Allah de edelste mens?','Wie Allah het meest vreest',['Wie de meeste kinderen heeft','Wie het rijkst is','Wie van adel is'],'Mensen zijn tot volken en stammen gemaakt om elkaar te leren kennen. De edelste is de meest godvrezende.','K 49:13'],
+['koran',2,'Met welk woord begon de eerste openbaring?','Lees',['Bid','Sta op','Vrees'],'De eerste openbaring begon met: lees, in de naam van jouw Heer die heeft geschapen.','K 96:1'],
+['koran',3,'Hoelang bleven de slapers in hun grot?','300 jaar en nog 9',['40 jaar','100 jaar','1000 jaar min 50'],'Zij bleven driehonderd jaar in de grot, vermeerderd met negen.','K 18:25'],
+['koran',3,'Welk metaal is volgens de Koran neergezonden, met grote kracht en nut voor de mensen?','IJzer',['Goud','Zilver','Koper'],'Het ijzer wordt genoemd als iets met grote kracht en voordelen voor de mensen. De soera heet Al-Hadid: het ijzer.','K 57:25'],
+['koran',3,'Hoeveel groepen hebben recht op zakat volgens soera At-Tawba?','8',['4','5','12'],'Onder meer de armen, de behoeftigen, mensen met schulden en de reiziger. Het vers noemt er acht.','K 9:60'],
+['koran',3,'Hoeveel korrels levert één graankorrel op in de gelijkenis over geven?','700',['10','70','100'],'Eén korrel geeft zeven aren met elk honderd korrels. En Allah vermenigvuldigt voor wie Hij wil.','K 2:261'],
+/* --- Profeten --- */
+['profeten',1,'Welke profeet bouwde een schip?','Noeh (Noach)',['Yoenoes (Jona)','Moesa (Mozes)','Ibrahim (Abraham)'],'Noeh kreeg de opdracht het schip onder Allahs toezicht te bouwen.','K 11:37'],
+['profeten',1,'Welke profeet werd door een grote vis opgeslokt?','Yoenoes (Jona)',['Noeh (Noach)','Ayyoub (Job)','Yoesoef (Jozef)'],'De vis slokte Yoenoes op, terwijl hij zichzelf verweet wat hij had gedaan.','K 37:142'],
+['profeten',1,'Wie is de moeder van de profeet Isa (Jezus)?','Maryam',['Asiya','Khadija','Hadjar'],'De Koran noemt hem Isa, zoon van Maryam.','K 19:34'],
+['profeten',1,'Welke profeet werd door zijn broers in een put gegooid?','Yoesoef (Jozef)',['Yahya (Johannes)','Moesa (Mozes)','Isma\u2019il (Ismaël)'],'De broers spraken af hem in de put te werpen. Allah liet hem weten dat hij hun dit later zou vertellen.','K 12:15'],
+['profeten',1,'Voor welke profeet werd het vuur koel en veilig?','Ibrahim (Abraham)',['Moesa (Mozes)','Loet (Lot)','Dawoed (David)'],'Zijn volk wilde hem verbranden, maar Allah beval het vuur koel en veilig te zijn.','K 21:69'],
+['profeten',1,'Welke broer kreeg Moesa (Mozes) als helper?','Haroen (Aäron)',['Yoesoef (Jozef)','Ishaq (Isaak)','Zakariyya (Zacharias)'],'Moesa vroeg Allah om een helper uit zijn familie: zijn broer Haroen.','K 20:30'],
+['profeten',1,'Waarin veranderde de staf van Moesa (Mozes)?','Een slang',['Een boom','Een vogel','Een zwaard'],'Hij wierp hem neer en het werd een slang die zich snel voortbewoog.','K 20:20'],
+['profeten',2,'Wie bouwden samen de fundamenten van het Huis (de Ka\u2019ba)?','Ibrahim en Isma\u2019il',['Moesa en Haroen','Dawoed en Soelayman','Zakariyya en Yahya'],'Terwijl zij de fundamenten optrokken, vroegen zij Allah dit van hen te aanvaarden.','K 2:127'],
+['profeten',2,'Welke profeet leerde de taal van de vogels?','Soelayman (Salomo)',['Noeh (Noach)','Yoenoes (Jona)','Idries (Henoch)'],'Soelayman vertelde de mensen dat hun de taal van de vogels was geleerd.','K 27:16'],
+['profeten',2,'Welke vogel bracht Soelayman nieuws uit Saba?','De hop',['De raaf','De duif','De valk'],'Soelayman miste de hop. Even later kwam die met zeker nieuws uit Saba.','K 27:22'],
+['profeten',2,'Wat zag Yoesoef (Jozef) in zijn droom voor hem buigen?','11 sterren, de zon en de maan',['12 sterren','7 koeien','11 bergen en de zee'],'Hij vertelde zijn vader dat elf sterren, de zon en de maan voor hem bogen.','K 12:4'],
+['profeten',2,'Welk boek kreeg Dawoed (David)?','De Zaboer (Psalmen)',['De Tawra (Thora)','De Indjiel (Evangelie)','De Koran'],'Allah gaf Dawoed de Zaboer.','K 17:55'],
+['profeten',2,'Wie sprak als baby al in de wieg?','Isa (Jezus)',['Moesa (Mozes)','Yahya (Johannes)','Yoesoef (Jozef)'],'Toen de mensen Maryam aanspraken, zei de baby dat hij een dienaar van Allah is.','K 19:30'],
+['profeten',2,'Wie weigerde voor Adam te buigen?','Iblies',['Djibriel','Farao','Qaroen'],'De engelen bogen, maar Iblies weigerde uit hoogmoed.','K 2:34'],
+['profeten',3,'Hoelang verbleef Noeh (Noach) bij zijn volk?','950 jaar',['100 jaar','309 jaar','500 jaar'],'Duizend jaar min vijftig. Daarna kwam de zondvloed.','K 29:14'],
+['profeten',3,'Hoeveel duidelijke tekenen gaf Allah aan Moesa (Mozes)?','9',['3','5','12'],'Allah gaf Moesa negen duidelijke tekenen.','K 17:101'],
+['profeten',3,'Wie vroeg Allah om een huis bij Hem in het Paradijs?','De vrouw van Farao',['De koningin van Saba','De moeder van Moesa','De vrouw van Noeh'],'Zij is een voorbeeld voor de gelovigen: zij vroeg ook om redding van Farao en zijn daden.','K 66:11'],
+['profeten',3,'Welke profeet noemt Allah geduldig, de beste dienaar, in soera Saad?','Ayyoub (Job)',['Loet (Lot)','Hoed','Salih'],'Allah vond Ayyoub geduldig: een uitstekende dienaar die zich steeds tot Hem keerde.','K 38:44'],
+['profeten',3,'Wie werd volgens soera Aal Imraan boven de vrouwen van de werelden verkozen?','Maryam',['Bilqis','Sara','Hadjar'],'De engelen vertelden Maryam dat Allah haar had uitverkoren en gereinigd.','K 3:42'],
+/* --- Aanbidding --- */
+['aanbidding',1,'Op hoeveel zuilen is de islam gebouwd?','5',['3','4','6'],'De geloofsgetuigenis, het gebed, de zakat, de hadj en het vasten in Ramadan.','B 8'],
+['aanbidding',1,'Waarmee vergeleek de Profeet ﷺ de vijf dagelijkse gebeden?','Vijf keer baden in een rivier',['Vijf bomen in een tuin','Vijf sterren in de nacht','Vijf kamelen in de woestijn'],'Wie vijf keer per dag baadt, houdt geen vuil over. Zo wist Allah met de gebeden zonden uit.','B 528'],
+['aanbidding',1,'Met welke hand leerde de Profeet ﷺ ons te eten?','De rechterhand',['De linkerhand','Altijd met beide handen','Dat maakt niet uit'],'Hij leerde een jongen: noem de naam van Allah, eet met rechts en eet wat dicht bij je ligt.','B 5376'],
+['aanbidding',1,'Wat zeg je nadat je hebt geniest?','Alhamdoelillah',['Soebhanallah','Astaghfiroellah','Allahoe akbar'],'Wie het hoort, antwoordt: yarhamoek Allah.','B 6224'],
+['aanbidding',2,'Hoe heet de poort van het Paradijs voor de vastenden?','Ar-Rayyan',['Al-Firdaws','As-Salam','Al-Kawthar'],'Alleen de vastenden gaan er binnen. Daarna gaat de poort dicht.','B 1896'],
+['aanbidding',2,'Hoeveel keer beter is het gebed in gemeenschap dan alleen bidden?','27 keer',['7 keer','10 keer','100 keer'],'Het gebed in gemeenschap is zevenentwintig keer beter dan het gebed alleen.','B 645'],
+['aanbidding',2,'Welke soera is gelijk aan een derde van de Koran?','Al-Ikhlas',['Al-Fatiha','Al-Kawthar','Ya-Sien'],'De Profeet ﷺ zwoer dat deze soera gelijk is aan een derde van de Koran.','B 5013'],
+['aanbidding',2,'Hoeveel dagen vasten in Shawwal, na Ramadan, geeft een beloning alsof je altijd vast?','6',['3','10','13'],'Wie Ramadan vast en daarna zes dagen van Shawwal, is als iemand die altijd vast.','M 1164a'],
+['aanbidding',2,'Reinheid is de helft van…','het geloof',['het gebed','de kennis','het vasten'],'In dezelfde overlevering: het gebed is een licht en geduld is een schittering.','M 223'],
+['aanbidding',2,'Hoeveel namen van Allah noemt de bekende hadith?','99',['33','77','100'],'Honderd min één. Wie ze kent en bewaart, gaat het Paradijs binnen.','B 2736'],
+['aanbidding',2,'Waar houdt het gebed je volgens soera Al-Ankaboet van af?','Schandelijke en slechte daden',['Handel drijven','Eten en drinken','Reizen'],'Het gebed weerhoudt van wat schandelijk en verwerpelijk is.','K 29:45'],
+['aanbidding',3,'Wanneer is een dienaar het dichtst bij zijn Heer?','Tijdens de soedjoed (neerknieling)',['Tijdens de oproep tot gebed','Tijdens het staan','Na de groet'],'Daarom raadde de Profeet ﷺ aan om dan veel smeekbeden te doen.','M 482'],
+['aanbidding',3,'Welk vers noemde Oebayy ibn Ka\u2019b het geweldigste van de Koran?','Ayat al-Koersi',['Het laatste vers van Al-Baqara','Het eerste vers van Al-Alaq','Het lichtvers (An-Noer)'],'De Profeet ﷺ vroeg het hem en feliciteerde hem daarna met zijn kennis.','M 810'],
+['aanbidding',3,'Wat is ihsan?','Allah aanbidden alsof je Hem ziet',['Elke nacht bidden','Al je bezit weggeven','De hele Koran uit je hoofd leren'],'En al zie jij Hem niet, Hij ziet jou. Dit was het antwoord op een vraag van Djibriel.','B 50'],
+['aanbidding',3,'Welke woorden zijn licht op de tong en zwaar op de weegschaal?','Soebhanallahi wa bihamdihi, soebhanallahil adhiem',['Bismillahir rahmanir rahiem','Inna lillahi wa inna ilayhi radji\u2019oen','Assalamoe alaykoem wa rahmatoellah'],'Deze twee uitspraken zijn geliefd bij de Barmhartige.','B 6682'],
+/* --- Karakter --- */
+['karakter',1,'Daden worden beoordeeld naar…','de intentie',['het aantal','de moeite','wat mensen ervan vinden'],'Ieder krijgt waar hij de intentie voor had. Met deze hadith opent Sahih al-Bukhari.','B 1'],
+['karakter',1,'Wie heeft het meeste recht op jouw goede gezelschap?','Je moeder',['Je beste vriend','Je buurman','Je leraar'],'De Profeet ﷺ noemde drie keer de moeder en daarna de vader.','B 5971'],
+['karakter',1,'Wie is volgens de Profeet ﷺ echt sterk?','Wie zich beheerst als hij boos is',['Wie elke worsteling wint','Wie nooit moe wordt','Wie de meeste mensen leidt'],'Sterk is niet wie anderen verslaat, maar wie zichzelf beheerst bij woede.','B 6114'],
+['karakter',1,'Je gelooft pas echt als je voor je broeder wenst…','wat je voor jezelf wenst',['dat hij rijk wordt','dat hij jou helpt','dat hij ver kan reizen'],'Gun een ander wat je jezelf gunt.','B 13'],
+['karakter',1,'Een goed woord is…','liefdadigheid (sadaqa)',['alleen beleefdheid','niet belangrijk','alleen voor geleerden'],'Ook eerlijk oordelen, iemand helpen en iets gevaarlijks van de weg halen zijn sadaqa.','B 2989'],
+['karakter',1,'Wie zijn volgens de hadith de besten onder ons?','Wie de Koran leert en onderwijst',['Wie het meeste reist','Wie het hardst werkt','Wie het langst slaapt'],'De besten zijn degenen die de Koran leren en aan anderen onderwijzen.','B 5027'],
+['karakter',1,'Welk woord mag je volgens soera Al-Isra niet tegen je ouders zeggen?','"Oef"',['"Straks"','"Waarom"','"Misschien"'],'Zelfs geen zucht van ergernis. Spreek hen vriendelijk en met respect toe.','K 17:23'],
+['karakter',2,'Een man werd vergeven omdat hij een dorstig dier water gaf. Welk dier?','Een hond',['Een kat','Een kameel','Een vogel'],'Hij daalde in een put af en vulde zijn schoen met water. Goed zijn voor elk levend wezen wordt beloond.','B 2363'],
+['karakter',2,'Welke daden zijn het meest geliefd bij Allah?','Regelmatige daden, ook als ze klein zijn',['Alleen grote daden','Daden die iedereen ziet','Daden die veel geld kosten'],'Liever elke dag een beetje dan één keer heel veel.','B 6464'],
+['karakter',2,'Wat hoort bij de drie kenmerken van een hypocriet?','Liegen als hij spreekt',['Weinig praten','Vaak verdrietig zijn','Weinig bezitten'],'De andere twee: een belofte breken en vertrouwen beschamen.','B 33'],
+['karakter',2,'Waarmee vergelijkt de Koran roddelen?','Het vlees van je dode broeder eten',['Water in zee gieten','Een huis zonder dak','Een boom zonder wortels'],'Het vers waarschuwt ook voor kwade vermoedens en elkaar bespioneren.','K 49:12'],
+['karakter',2,'Je plant een boom en een vogel eet ervan. Wat levert dat op?','Beloning als voor liefdadigheid',['Niets','Alleen beloning als je hem verkoopt','Alleen beloning als een mens ervan eet'],'Of er nu een vogel, een mens of een dier van eet: het telt als sadaqa.','B 2320'],
+['karakter',2,'Wie een mens laat leven, is als iemand die…','alle mensen laat leven',['tien mensen redt','een moskee bouwt','een jaar vast'],'Eén leven weegt zo zwaar als de hele mensheid.','K 5:32'],
+['karakter',2,'Wie groet volgens de hadith als eerste?','Wie rijdt, groet wie loopt',['Wie loopt, groet wie rijdt','Wie zit, groet wie loopt','De grote groep groet de kleine'],'Ook groet wie loopt degene die zit, en de kleine groep de grote.','B 6232'],
+['karakter',2,'Welke eigenschap is volgens de Profeet ﷺ een tak van het geloof?','Haya (bescheidenheid)',['Trots','Snelheid','Stilte'],'Het geloof heeft meer dan zestig takken, en haya is er één van.','B 9'],
+['karakter',2,'Wat was het advies: maak het de mensen…','makkelijk, niet moeilijk',['moeilijk, zodat ze leren','duidelijk, maar streng','stil, zonder uitleg'],'En breng goed nieuws, jaag mensen niet weg.','B 69'],
+['karakter',3,'Wat is de laagste tak van het geloof?','Iets schadelijks van de weg halen',['Een groet beantwoorden','Een zieke bezoeken','Water delen'],'De hoogste tak is de uitspraak: er is geen god dan Allah.','M 35b'],
+['karakter',3,'Hoeveel soorten mensen krijgen Allahs schaduw op de Dag des Oordeels, volgens de bekende hadith?','7',['3','5','10'],'Onder hen: een rechtvaardige leider en een jongere die opgroeide in aanbidding van Allah.','B 660'],
+['karakter',3,'Wat was de raad van Loeqman aan zijn zoon?','Ken Allah geen deelgenoten toe',['Word een groot leider','Verzamel kennis van sterren','Verlaat je stad'],'Loeqman noemde dat een geweldig onrecht.','K 31:13'],
+/* --- Leven van de Profeet --- */
+['profeet',1,'In welke grot kreeg de Profeet ﷺ de eerste openbaring?','Hira',['Thawr','Oehoed','Safa'],'Hij zonderde zich daar af om te aanbidden, tot de engel bij hem kwam.','B 3'],
+['profeet',2,'Naar wie ging de Profeet ﷺ terug voor eten tijdens zijn afzondering in de grot?','Khadija',['Aïsha','Fatima','Hafsa'],'Hij nam eten mee, keerde terug naar zijn vrouw Khadija en ging daarna weer naar de grot.','B 3'],
+['profeet',2,'Wat deed de Profeet ﷺ thuis, volgens Aïsha?','Hij hielp zijn gezin',['Hij rustte alleen uit','Hij ontving de hele dag gasten','Hij was nooit thuis'],'En als het tijd was voor het gebed, ging hij bidden.','B 676'],
+['profeet',2,'Hoe herken je volgens de hadith een moslim?','Moslims zijn veilig voor zijn tong en hand',['Hij spreekt nooit met vreemden','Hij wint elke discussie','Hij draagt dure kleding'],'Een moslim doet anderen geen kwaad, niet met woorden en niet met daden.','B 10'],
+['profeet',3,'Wat zei de Profeet ﷺ tegen een man die zijn tien kinderen nooit kuste?','Wie geen barmhartigheid toont, krijgt die niet',['Kinderen moeten streng worden opgevoed','Kus alleen de jongste','Dat is een persoonlijke keuze'],'Hij had net zijn kleinzoon Al-Hasan gekust.','B 5997']
+];
+const ARABISCH = /*ARABISCH*/{"105:1":"أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ","11:37":"وَٱصْنَعِ ٱلْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا وَلَا تُخَٰطِبْنِى فِى ٱلَّذِينَ ظَلَمُوٓا۟ ۚ إِنَّهُم مُّغْرَقُونَ","12:15":"فَلَمَّا ذَهَبُوا۟ بِهِۦ وَأَجْمَعُوٓا۟ أَن يَجْعَلُوهُ فِى غَيَٰبَتِ ٱلْجُبِّ ۚ وَأَوْحَيْنَآ إِلَيْهِ لَتُنَبِّئَنَّهُم بِأَمْرِهِمْ هَٰذَا وَهُمْ لَا يَشْعُرُونَ","12:4":"إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًۭا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَٰجِدِينَ","13:28":"ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ","16:69":"ثُمَّ كُلِى مِن كُلِّ ٱلثَّمَرَٰتِ فَٱسْلُكِى سُبُلَ رَبِّكِ ذُلُلًۭا ۚ يَخْرُجُ مِنۢ بُطُونِهَا شَرَابٌۭ مُّخْتَلِفٌ أَلْوَٰنُهُۥ فِيهِ شِفَآءٌۭ لِّلنَّاسِ ۗ إِنَّ فِى ذَٰلِكَ لَءَايَةًۭ لِّقَوْمٍۢ يَتَفَكَّرُونَ","17:101":"وَلَقَدْ ءَاتَيْنَا مُوسَىٰ تِسْعَ ءَايَٰتٍۭ بَيِّنَٰتٍۢ ۖ فَسْـَٔلْ بَنِىٓ إِسْرَٰٓءِيلَ إِذْ جَآءَهُمْ فَقَالَ لَهُۥ فِرْعَوْنُ إِنِّى لَأَظُنُّكَ يَٰمُوسَىٰ مَسْحُورًۭا","17:55":"وَرَبُّكَ أَعْلَمُ بِمَن فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۗ وَلَقَدْ فَضَّلْنَا بَعْضَ ٱلنَّبِيِّۦنَ عَلَىٰ بَعْضٍۢ ۖ وَءَاتَيْنَا دَاوُۥدَ زَبُورًۭا","18:25":"وَلَبِثُوا۟ فِى كَهْفِهِمْ ثَلَٰثَ مِا۟ئَةٍۢ سِنِينَ وَٱزْدَادُوا۟ تِسْعًۭا","19:30":"قَالَ إِنِّى عَبْدُ ٱللَّهِ ءَاتَىٰنِىَ ٱلْكِتَٰبَ وَجَعَلَنِى نَبِيًّۭا","19:34":"ذَٰلِكَ عِيسَى ٱبْنُ مَرْيَمَ ۚ قَوْلَ ٱلْحَقِّ ٱلَّذِى فِيهِ يَمْتَرُونَ","2:127":"وَإِذْ يَرْفَعُ إِبْرَٰهِۦمُ ٱلْقَوَاعِدَ مِنَ ٱلْبَيْتِ وَإِسْمَٰعِيلُ رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ","2:261":"مَّثَلُ ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُمْ فِى سَبِيلِ ٱللَّهِ كَمَثَلِ حَبَّةٍ أَنۢبَتَتْ سَبْعَ سَنَابِلَ فِى كُلِّ سُنۢبُلَةٍۢ مِّا۟ئَةُ حَبَّةٍۢ ۗ وَٱللَّهُ يُضَٰعِفُ لِمَن يَشَآءُ ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ","2:34":"وَإِذْ قُلْنَا لِلْمَلَٰٓئِكَةِ ٱسْجُدُوا۟ لِءَادَمَ فَسَجَدُوٓا۟ إِلَّآ إِبْلِيسَ أَبَىٰ وَٱسْتَكْبَرَ وَكَانَ مِنَ ٱلْكَٰفِرِينَ","20:20":"فَأَلْقَىٰهَا فَإِذَا هِىَ حَيَّةٌۭ تَسْعَىٰ","20:30":"هَٰرُونَ أَخِى","21:69":"قُلْنَا يَٰنَارُ كُونِى بَرْدًۭا وَسَلَٰمًا عَلَىٰٓ إِبْرَٰهِيمَ","27:16":"وَوَرِثَ سُلَيْمَٰنُ دَاوُۥدَ ۖ وَقَالَ يَٰٓأَيُّهَا ٱلنَّاسُ عُلِّمْنَا مَنطِقَ ٱلطَّيْرِ وَأُوتِينَا مِن كُلِّ شَىْءٍ ۖ إِنَّ هَٰذَا لَهُوَ ٱلْفَضْلُ ٱلْمُبِينُ","27:22":"فَمَكَثَ غَيْرَ بَعِيدٍۢ فَقَالَ أَحَطتُ بِمَا لَمْ تُحِطْ بِهِۦ وَجِئْتُكَ مِن سَبَإٍۭ بِنَبَإٍۢ يَقِينٍ","29:14":"وَلَقَدْ أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِهِۦ فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًۭا فَأَخَذَهُمُ ٱلطُّوفَانُ وَهُمْ ظَٰلِمُونَ","29:45":"ٱتْلُ مَآ أُوحِىَ إِلَيْكَ مِنَ ٱلْكِتَٰبِ وَأَقِمِ ٱلصَّلَوٰةَ ۖ إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ ۗ وَلَذِكْرُ ٱللَّهِ أَكْبَرُ ۗ وَٱللَّهُ يَعْلَمُ مَا تَصْنَعُونَ","3:42":"وَإِذْ قَالَتِ ٱلْمَلَٰٓئِكَةُ يَٰمَرْيَمُ إِنَّ ٱللَّهَ ٱصْطَفَىٰكِ وَطَهَّرَكِ وَٱصْطَفَىٰكِ عَلَىٰ نِسَآءِ ٱلْعَٰلَمِينَ","31:13":"وَإِذْ قَالَ لُقْمَٰنُ لِٱبْنِهِۦ وَهُوَ يَعِظُهُۥ يَٰبُنَىَّ لَا تُشْرِكْ بِٱللَّهِ ۖ إِنَّ ٱلشِّرْكَ لَظُلْمٌ عَظِيمٌۭ","37:142":"فَٱلْتَقَمَهُ ٱلْحُوتُ وَهُوَ مُلِيمٌۭ","38:44":"وَخُذْ بِيَدِكَ ضِغْثًۭا فَٱضْرِب بِّهِۦ وَلَا تَحْنَثْ ۗ إِنَّا وَجَدْنَٰهُ صَابِرًۭا ۚ نِّعْمَ ٱلْعَبْدُ ۖ إِنَّهُۥٓ أَوَّابٌۭ","49:13":"يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍۢ وَأُنثَىٰ وَجَعَلْنَٰكُمْ شُعُوبًۭا وَقَبَآئِلَ لِتَعَارَفُوٓا۟ ۚ إِنَّ أَكْرَمَكُمْ عِندَ ٱللَّهِ أَتْقَىٰكُمْ ۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٌۭ","66:11":"وَضَرَبَ ٱللَّهُ مَثَلًۭا لِّلَّذِينَ ءَامَنُوا۟ ٱمْرَأَتَ فِرْعَوْنَ إِذْ قَالَتْ رَبِّ ٱبْنِ لِى عِندَكَ بَيْتًۭا فِى ٱلْجَنَّةِ وَنَجِّنِى مِن فِرْعَوْنَ وَعَمَلِهِۦ وَنَجِّنِى مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ","96:1":"ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ","97:3":"لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ مِّنْ أَلْفِ شَهْرٍۢ"}/*EINDE*/;
+const THEMAS = {koran:'Koran',profeten:'Profeten',aanbidding:'Aanbidding',karakter:'Karakter en gedrag',profeet:'Leven van de Profeet ﷺ'};
+
+/* ---------- hulpjes ---------- */
+const app = document.getElementById('app');
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const schud = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const bewaar = {
+  lees(k, d, w=localStorage){ try { return JSON.parse(w.getItem(k)) ?? d; } catch { return d; } },
+  zet(k, v, w=localStorage){ try { w.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const VORM = [
+  '<path d="M12 1l3.200 3.300h4.500v4.500L23 12l-3.300 3.200v4.500h-4.500L12 23l-3.200-3.300H4.300v-4.500L1 12l3.300-3.200V4.300h4.500z"/>',
+  '<path d="M16.500 2.500A10 10 0 1 0 21.500 17 8.500 8.500 0 1 1 16.500 2.500z"/>',
+  '<path d="M12 1c.6 3.200 8 5.500 8 11.500V22H4v-9.500C4 6.500 11.400 4.200 12 1z"/>',
+  '<path d="M10 1h4v3h-4zM7 5h10l2 4v8l-2 4H7l-2-4V9zM9 22h6v1.500H9z"/>'
+].map(p => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`);
+
+function bronInfo(b){
+  const [s, r] = b.split(' ');
+  if (s === 'K') return { naam:`Koran ${r}`, url:`https://quran.com/${r.replace(':','/')}`, arab:ARABISCH[r]||'' };
+  return { naam:`${s==='B'?'Sahih al-Bukhari':'Sahih Muslim'} ${r}`, url:`https://sunnah.com/${s==='B'?'bukhari':'muslim'}:${r}`, arab:'' };
+}
+function bronKaart(uitleg, bron){
+  const b = bronInfo(bron);
+  return `<section class="vel bron">${b.arab?`<p class="arab" lang="ar" dir="rtl">${esc(b.arab)}</p>`:''}<p>${esc(uitleg)}</p>
+    <p class="ref">Bron: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.naam)}</a></p></section>`;
+}
+/* geluid: alleen korte tonen, geen muziek */
+let geluid = bewaar.lees('iq-geluid', true), ac;
+function toon(noten){
+  if (!geluid) return;
+  try {
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    noten.forEach(([f,t]) => { const o=ac.createOscillator(), g=ac.createGain(), s=ac.currentTime+t;
+      o.frequency.value=f; o.type='sine'; g.gain.setValueAtTime(.0001,s); g.gain.exponentialRampToValueAtTime(.16,s+.02); g.gain.exponentialRampToValueAtTime(.0001,s+.22);
+      o.connect(g).connect(ac.destination); o.start(s); o.stop(s+.25); });
+  } catch {}
+}
+const klank = { start:()=>toon([[440,0],[660,.12]]), goed:()=>toon([[523,0],[659,.1],[784,.2]]), fout:()=>toon([[294,0],[220,.15]]), tik:()=>toon([[600,0]]), eind:()=>toon([[523,0],[659,.13],[784,.26],[1047,.39]]) };
+const geluidKnop = () => `<button class="klein" data-doe="geluid" aria-pressed="${geluid}">Geluid ${geluid?'aan':'uit'}</button>`;
+function confetti(){
+  const k=['#D9AE52','#fff','#B4412C','#1F5C9E','#1F8A57'];
+  for(let i=0;i<70;i++){ const e=document.createElement('i'); e.className='snipper'; e.style.left=Math.random()*100+'vw'; e.style.background=k[i%5]; e.style.animationDelay=Math.random()*1.2+'s'; document.body.append(e); setTimeout(()=>e.remove(),3600); }
+}
+
+/* vragen kiezen: eerst wat je het minst hebt gezien, daarna van makkelijk naar moeilijk */
+function kiesVragen(inst){
+  const gezien = bewaar.lees('iq-gezien', {});
+  let pool = VRAGEN.filter(v => (inst.thema==='alles'||v[0]===inst.thema) && v[1] <= inst.niveau);
+  pool = schud(pool).sort((a,b)=>(gezien[a[2]]||0)-(gezien[b[2]]||0)).slice(0, inst.aantal);
+  pool.forEach(v => gezien[v[2]]=(gezien[v[2]]||0)+1); bewaar.zet('iq-gezien', gezien);
+  return pool.sort((a,b)=>a[1]-b[1]).map(v => {
+    const opties = schud([v[3], ...v[4]]);
+    return { vraag:v[2], opties, goed:opties.indexOf(v[3]), uitleg:v[5], bron:v[6] };
+  });
+}
+const punten = (deel, reeks) => Math.round(1000*(1-Math.min(1,Math.max(0,deel))/2)) + Math.min(reeks-1,5)*100;
+const optieHTML = (t,i,{knop=true,klasse='',extra='',uit=false}={}) =>
+  `<${knop?`button data-antw="${i}" ${uit?'disabled':''}`:'div'} class="optie o${i} ${klasse}">${VORM[i]}<span>${esc(t)}</span>${extra}</${knop?'button':'div'}>`;
+const tijdBalk = (ms, totaal) => `<div class="tijd" role="presentation"><i style="--van:${ms/totaal};animation:leeg ${ms}ms linear forwards"></i></div>`;
+
+/* ---------- navigatie ---------- */
+const acties = {};
+let opAntwoord = null;
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-antw]'); if (a && !a.disabled) { opAntwoord && opAntwoord(+a.dataset.antw); return; }
+  const d = e.target.closest('[data-doe]'); if (d && !d.disabled) acties[d.dataset.doe] && acties[d.dataset.doe](d);
+});
+document.addEventListener('keydown', e => {
+  if (/^(INPUT|SELECT)$/.test(e.target.tagName)) return;
+  if (/^[1-4]$/.test(e.key)) { const b=document.querySelector(`button[data-antw="${e.key-1}"]`); if (b && !b.disabled) b.click(); }
+});
+acties.geluid = b => { geluid=!geluid; bewaar.zet('iq-geluid',geluid); b.textContent='Geluid '+(geluid?'aan':'uit'); b.setAttribute('aria-pressed',geluid); if(geluid) klank.tik(); };
+
+function home(){
+  opAntwoord = null;
+  app.innerHTML = `<div class="midden"><div class="smal stapel" style="text-align:center">
+    <h1>Islam Quiz</h1>
+    <p class="dim">Vragen uit de Koran, Sahih al-Bukhari en Sahih Muslim. Bij elk antwoord zie je de bron.</p>
+    <button class="knop" data-doe="naarHost">Start een groepsspel</button>
+    <button class="knop wit" data-doe="naarJoin">Doe mee met een spelcode</button>
+    <button class="knop lijn" data-doe="naarSolo">Oefen alleen</button>
+    <p class="dim" style="font-size:14px">${VRAGEN.length} vragen. De uitleg is een korte samenvatting in eigen woorden. Open de bron voor de volledige tekst.</p>
+  </div></div>`;
+}
+acties.home = home;
+
+function instelVelden(solo){
+  const i = bewaar.lees('iq-inst', {aantal:10,thema:'alles',niveau:3,tijd:20,mee:false});
+  const opt = (v,l,s)=>`<option value="${v}" ${String(v)===String(s)?'selected':''}>${l}</option>`;
+  return `<label>Onderwerp<select id="i-thema">${opt('alles','Alle onderwerpen',i.thema)}${Object.entries(THEMAS).map(([k,l])=>opt(k,l,i.thema)).join('')}</select></label>
+    <label>Niveau<select id="i-niveau">${opt(1,'Makkelijk',i.niveau)}${opt(2,'Makkelijk en gemiddeld',i.niveau)}${opt(3,'Alle niveaus',i.niveau)}</select></label>
+    <div class="rooster2"><label>Aantal vragen<select id="i-aantal">${[5,10,15,20].map(n=>opt(n,n,i.aantal)).join('')}</select></label>
+    <label>Tijd per vraag<select id="i-tijd">${[10,20,30,45].map(n=>opt(n,n+' seconden',i.tijd)).join('')}</select></label></div>
+    ${solo?'':`<label class="vink"><input type="checkbox" id="i-mee" ${i.mee?'checked':''}> Ik speel zelf mee op dit scherm</label>`}
+    <p id="i-telling" style="color:var(--zacht);font-size:14px"></p>`;
+}
+function leesInst(){
+  const oud = bewaar.lees('iq-inst', {});
+  const i = {thema:$('#i-thema').value,niveau:+$('#i-niveau').value,aantal:+$('#i-aantal').value,tijd:+$('#i-tijd').value,mee:$('#i-mee')?$('#i-mee').checked:!!oud.mee};
+  bewaar.zet('iq-inst', i); return i;
+}
+function telling(){
+  const f=()=>{ const i=leesInst(), n=VRAGEN.filter(v=>(i.thema==='alles'||v[0]===i.thema)&&v[1]<=i.niveau).length;
+    $('#i-telling').textContent = n<i.aantal ? `Voor deze keuze zijn er ${n} vragen, dus het spel duurt ${n} vragen.` : ''; };
+  app.querySelectorAll('select').forEach(s=>s.addEventListener('change',f)); f();
+}
+
+/* =====================================================================
+   ALLEEN OEFENEN
+   ===================================================================== */
+let solo;
+acties.naarSolo = () => {
+  app.innerHTML = `<div class="balk"><button class="klein" data-doe="home">Terug</button>${geluidKnop()}</div>
+    <div class="midden"><div class="smal stapel"><h2>Oefen alleen</h2><div class="vel stapel">${instelVelden(true)}</div><button class="knop" data-doe="soloStart">Begin</button></div></div>`;
+  telling();
+};
+acties.soloStart = () => { const inst=leesInst(); solo={inst,vr:kiesVragen(inst),i:-1,score:0,reeks:0,goed:0,mis:[]}; soloVolgende(); };
+acties.soloStop = () => { clearTimeout(solo.klok); home(); };
+acties.soloVerder = () => soloVolgende();
+function soloKop(){ return `<div class="balk"><div><button class="klein" data-doe="soloStop">Stop</button><span>${solo.i+1} van ${solo.vr.length}</span></div><div><span class="punt">${solo.score} punten</span>${geluidKnop()}</div></div>`; }
+function soloVolgende(){
+  solo.i++; const v=solo.vr[solo.i]; if(!v) return soloEind();
+  const ms=solo.inst.tijd*1000, t0=performance.now();
+  app.innerHTML = `${soloKop()}<h2 class="vel vraag">${esc(v.vraag)}</h2>${tijdBalk(ms,ms)}<div class="opties">${v.opties.map((o,i)=>optieHTML(o,i)).join('')}</div>`;
+  scrollTo(0,0);
+  const klaar = k => {
+    clearTimeout(solo.klok); opAntwoord=null;
+    const ok = k===v.goed; let p=0;
+    if(ok){ solo.reeks++; solo.goed++; p=punten((performance.now()-t0)/ms,solo.reeks); solo.score+=p; klank.goed(); } else { solo.reeks=0; solo.mis.push(v); klank.fout(); }
+    app.innerHTML = `${soloKop()}<div class="uitslag ${ok?'ja':'nee'}"><p class="groot">${ok?'Goed!':k<0?'Tijd is om':'Helaas'}</p><p style="font-weight:700">${ok?`+${p} punten${solo.reeks>1?`, ${solo.reeks} op rij`:''}`:`Het juiste antwoord: ${esc(v.opties[v.goed])}`}</p></div>
+      <h2 style="text-align:center">${esc(v.vraag)}</h2>${bronKaart(v.uitleg,v.bron)}<button class="knop" data-doe="soloVerder">${solo.i+1<solo.vr.length?'Volgende vraag':'Bekijk je uitslag'}</button>`;
+    scrollTo(0,0);
+  };
+  opAntwoord = klaar; solo.klok=setTimeout(()=>klaar(-1),ms);
+}
+function soloEind(){
+  const rec=bewaar.lees('iq-record',0), nieuw=solo.score>rec; if(nieuw) bewaar.zet('iq-record',solo.score);
+  klank.eind(); if(solo.goed/solo.vr.length>=.7) confetti();
+  app.innerHTML = `<div class="midden"><div class="smal stapel" style="text-align:center"><p class="groot">${solo.goed} van de ${solo.vr.length} goed</p>
+    <p style="font-weight:700">${solo.score} punten. ${nieuw?'Dat is je nieuwe record!':`Je record is ${rec}.`}</p>
+    <button class="knop" data-doe="soloStart2">Nog een keer</button><button class="knop lijn" data-doe="home">Naar het begin</button></div>
+    ${solo.mis.length?`<div class="smal fouten"><h3>Om nog eens te leren</h3>${solo.mis.map(v=>`<div class="vel"><p>${esc(v.vraag)}</p><p style="font-weight:800">${esc(v.opties[v.goed])}</p><p class="ref"><a href="${bronInfo(v.bron).url}" target="_blank" rel="noopener">${bronInfo(v.bron).naam}</a></p></div>`).join('')}</div>`:''}</div>`;
+  scrollTo(0,0);
+}
+acties.soloStart2 = () => { const inst=solo.inst; solo={inst,vr:kiesVragen(inst),i:-1,score:0,reeks:0,goed:0,mis:[]}; soloVolgende(); };
+
+/* =====================================================================
+   SPELLEIDER (dit scherm telt de punten; telefoons verbinden rechtstreeks)
+   ===================================================================== */
+const PREFIX = 'islamquiz-nl-v1-', MAX = 60, LEESTIJD = 3500;
+let H = null;
+window.addEventListener('beforeunload', e => { if ((H && H.fase!=='eind') || (S && S.actief)) e.preventDefault(); });
+
+acties.naarHost = () => {
+  app.innerHTML = `<div class="balk"><button class="klein" data-doe="home">Terug</button>${geluidKnop()}</div>
+    <div class="midden"><div class="smal stapel"><h2>Groepsspel instellen</h2><div class="vel stapel">${instelVelden(false)}</div><button class="knop" data-doe="hostOpen">Maak spelcode</button></div></div>`;
+  telling();
+};
+acties.hostOpen = () => { const inst=leesInst(); hostStart(inst); };
+function hostStart(inst, poging=0){
+  if (typeof Peer==='undefined') return foutScherm('Geen verbinding met internet. Een groepsspel heeft internet nodig. Alleen oefenen werkt wel.');
+  const pin = String(Math.floor(100000+Math.random()*900000));
+  H = { inst, pin, fase:'verbind', spelers:new Map(), i:-1 };
+  if (inst.mee) H.spelers.set('host',{naam:'Spelleider',score:0,reeks:0,online:true,zelf:true});
+  app.innerHTML = `<div class="lees"><p>Spelcode maken…</p></div>`;
+  const h=H, peer = H.peer = new Peer(PREFIX+pin);
+  peer.on('open', () => { if (H===h && h.fase==='verbind') { h.fase='lobby'; toonLobby(); } });
+  peer.on('connection', c => hostVerbinding(h, c));
+  peer.on('disconnected', () => { if (H===h && !peer.destroyed) setTimeout(()=>{ try{ if(H===h&&peer.disconnected&&!peer.destroyed) peer.reconnect(); }catch{} },1500); });
+  peer.on('error', e => {
+    if (H!==h || h.fase!=='verbind') return;
+    peer.destroy();
+    if (e.type==='unavailable-id' && poging<5) return hostStart(inst, poging+1);
+    H=null; foutScherm('De spelcode kon niet worden gemaakt. Controleer je internet en probeer het opnieuw.');
+  });
+  h.wacht = setInterval(() => { let anders=false; const nu=Date.now();
+    h.spelers.forEach(s => { if(!s.zelf && s.online && nu-s.gezien>12000){ s.online=false; anders=true; } });
+    if (anders) hostWijziging(); }, 3000);
+}
+function foutScherm(t){ app.innerHTML=`<div class="midden"><div class="smal stapel"><p class="melding" role="alert">${esc(t)}</p><button class="knop" data-doe="home">Naar het begin</button></div></div>`; }
+const stuur = (s, m) => { try { if (s.conn && s.conn.open) s.conn.send(m); } catch {} };
+const iedereen = f => H.spelers.forEach((s,id) => { if(!s.zelf) stuur(s, f(s,id)); });
+
+function hostVerbinding(h, c){
+  let id=null;
+  c.on('data', m => {
+    if (H!==h || !m || typeof m!=='object') return;
+    if (m.t==='join') {
+      const k = String(m.id||'').slice(0,40); if (!k || k==='host') return;
+      let s = h.spelers.get(k);
+      if (!s) {
+        if (h.spelers.size>=MAX) return c.send({t:'weg',m:'Dit spel is vol.'});
+        const basis = String(m.naam||'').replace(/\s+/g,' ').trim().slice(0,16) || 'Speler';
+        const bezet = new Set([...h.spelers.values()].map(x=>x.naam.toLowerCase()));
+        let naam=basis, n=2; while(bezet.has(naam.toLowerCase())) naam=`${basis} ${n++}`;
+        s={naam,score:0,reeks:0}; h.spelers.set(k,s); klank.tik();
+      }
+      id=k; s.conn=c; s.online=true; s.gezien=Date.now();
+      c.send({t:'ok',naam:s.naam,score:s.score}); c.send(standVoor(s)); hostWijziging();
+      return;
+    }
+    const s=id&&h.spelers.get(id); if(!s||s.conn!==c) return;
+    s.gezien=Date.now(); if(!s.online){ s.online=true; hostWijziging(); }
+    if (m.t==='ping') c.send({t:'pong'});
+    if (m.t==='antw' && m.i===h.i) hostAntwoord(id, m.k);
+  });
+  c.on('close', () => { const s=id&&h.spelers.get(id); if(H===h&&s&&s.conn===c){ s.online=false; hostWijziging(); } });
+}
+/* bericht dat bij het huidige moment hoort, ook voor wie opnieuw verbindt */
+function standVoor(s){
+  const v=H.vr&&H.vr[H.i], basis=v&&{i:H.i,n:H.vr.length,vraag:v.vraag,score:s.score};
+  if (H.fase==='lees') return {t:'lees',...basis};
+  if (H.fase==='open') return {t:'vraag',...basis,opties:v.opties,ms:Math.max(0,H.eind-performance.now()),totaal:H.inst.tijd*1000,k:s.antw?s.antw.k:null};
+  if (H.fase==='uitslag'||H.fase==='stand') return {t:'uitslag',...basis,ok:!!(s.antw&&s.antw.ok),leeg:!s.antw,juist:v.opties[v.goed],plus:s.plus||0,score:s.score,reeks:s.reeks,plaats:plaats(s),uitleg:v.uitleg,bron:v.bron};
+  if (H.fase==='eind') return {t:'eind',plaats:plaats(s),score:s.score,van:H.spelers.size};
+  return {t:'lobby'};
+}
+const rang = () => [...H.spelers.values()].sort((a,b)=>b.score-a.score);
+const plaats = s => 1+[...H.spelers.values()].filter(x=>x.score>s.score).length;
+
+function hostWijziging(){
+  if (H.fase==='lobby') lobbyNamen();
+  if (H.fase==='open') { telAntwoorden(); }
+}
+const joinBasis = () => /^https?:$/.test(location.protocol) ? location.origin+location.pathname : '';
+function toonLobby(){
+  const url=joinBasis(), link=url&&`${url}?code=${H.pin}`; let qr='';
+  if (link && typeof qrcode!=='undefined') { const q=qrcode(0,'M'); q.addData(link); q.make(); qr=`<div class="qr" role="img" aria-label="QR-code om mee te doen">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}</div>`; }
+  app.innerHTML = `<div class="balk"><button class="klein" data-doe="hostStop">Stop</button>${geluidKnop()}</div>
+    <section class="vel lobby">${qr||'<span></span>'}<div><p style="font-weight:700">${link?`Scan de code, of ga naar <span style="overflow-wrap:anywhere">${esc(url.replace(/^https?:\/\//,''))}</span> en vul in:`:'Kies op elke telefoon "Doe mee met een spelcode" en vul in:'}</p><p class="pin">${H.pin.slice(0,3)} ${H.pin.slice(3)}</p></div></section>
+    ${link?'':'<p class="melding">Je hebt de quiz als los bestand geopend. Telefoons kunnen dan alleen meedoen als ze de quiz zelf ook open hebben. Zet hem online voor een QR-code.</p>'}
+    <div class="midden" style="justify-content:flex-start"><h2 id="l-tel" style="text-align:center" aria-live="polite"></h2><div class="namen" id="l-namen"></div></div>
+    <button class="knop" id="l-start" data-doe="hostBegin">Start de quiz</button>`;
+  lobbyNamen();
+}
+function lobbyNamen(){
+  const l=[...H.spelers.values()], n=l.filter(s=>s.online).length; if(!$('#l-namen')) return;
+  $('#l-namen').innerHTML=l.map(s=>`<span class="naam ${s.online?'':'weg'}">${esc(s.naam)}</span>`).join('');
+  $('#l-tel').textContent = n===0?'Wachten op spelers…':n===1?'1 speler doet mee':`${n} spelers doen mee`;
+  $('#l-start').disabled = n===0;
+}
+acties.hostStop = () => {
+  if (H.fase!=='eind' && H.spelers.size>(H.inst.mee?1:0) && !confirm('Het spel stoppen voor iedereen?')) return;
+  sluitHost(); home();
+};
+function sluitHost(){ if(!H) return; clearTimeout(H.klok); clearInterval(H.wacht); const h=H; iedereen(()=>({t:'weg',m:'De spelleider heeft het spel gestopt.'})); H=null; opAntwoord=null; setTimeout(()=>h.peer.destroy(),400); }
+acties.hostBegin = () => { H.vr=kiesVragen(H.inst); H.i=-1; H.spelers.forEach(s=>{s.score=0;s.reeks=0;}); hostVraag(); };
+acties.hostVerder = () => hostVraag();
+const hostKop = (rechts='') => `<div class="balk"><div><button class="klein" data-doe="hostStop">Stop</button><span>${H.i+1} van ${H.vr.length}</span></div><div>${rechts}${geluidKnop()}</div></div>`;
+
+function hostVraag(){
+  H.i++; const v=H.vr[H.i]; if(!v) return hostEind();
+  H.fase='lees'; H.spelers.forEach(s=>{s.antw=null;s.plus=0;});
+  iedereen(standVoor); klank.start();
+  app.innerHTML=`${hostKop(`<span class="klein">Code ${H.pin}</span>`)}<h2 class="vel vraag">${esc(v.vraag)}</h2><div class="lees"><p>Lees de vraag. De antwoorden komen zo.</p></div>`;
+  scrollTo(0,0); H.klok=setTimeout(hostOpenVraag, LEESTIJD);
+}
+function hostOpenVraag(){
+  const v=H.vr[H.i], ms=H.inst.tijd*1000; H.fase='open'; H.t0=performance.now(); H.eind=H.t0+ms;
+  iedereen(standVoor);
+  app.innerHTML=`${hostKop('<span id="h-tel" class="punt"></span>')}<h2 class="vel vraag">${esc(v.vraag)}</h2>${tijdBalk(ms,ms)}<div class="opties">${v.opties.map((o,i)=>optieHTML(o,i,{knop:H.inst.mee})).join('')}</div><button class="klein" style="align-self:center" data-doe="hostSluit">Sluit de vraag nu</button>`;
+  if(H.inst.mee) opAntwoord = k => { opAntwoord=null; app.querySelectorAll('[data-antw]').forEach(b=>{b.disabled=true; if(+b.dataset.antw!==k) b.classList.add('uit');}); hostAntwoord('host',k); };
+  H.klok=setTimeout(hostUitslag, ms); telAntwoorden();
+}
+acties.hostSluit = () => hostUitslag();
+function hostAntwoord(id,k){
+  const s=H.spelers.get(id); if(H.fase!=='open'||!s||s.antw||!Number.isInteger(k)||k<0||k>3) return;
+  s.antw={k,ok:k===H.vr[H.i].goed,deel:(performance.now()-H.t0)/(H.inst.tijd*1000)};
+  if(!s.zelf) stuur(s,{t:'binnen',i:H.i,k});
+  telAntwoorden();
+}
+function telAntwoorden(){
+  const l=[...H.spelers.values()].filter(s=>s.online||s.antw), n=l.filter(s=>s.antw).length;
+  if($('#h-tel')) $('#h-tel').textContent=`${n} van ${l.length} antwoorden`;
+  if(l.length&&n===l.length){ clearTimeout(H.klok); H.klok=setTimeout(hostUitslag,500); }
+}
+function hostUitslag(){
+  if(H.fase!=='open') return; clearTimeout(H.klok); opAntwoord=null;
+  const v=H.vr[H.i], tel=[0,0,0,0];
+  H.spelers.forEach(s=>{ if(s.antw){ tel[s.antw.k]++; }
+    if(s.antw&&s.antw.ok){ s.reeks++; s.plus=punten(s.antw.deel,s.reeks); s.score+=s.plus; } else { s.reeks=0; s.plus=0; } });
+  H.fase='uitslag'; iedereen(standVoor); klank.goed();
+  const ik=H.spelers.get('host'), laatste=H.i+1>=H.vr.length;
+  app.innerHTML=`${hostKop(ik?`<span>${ik.plus?`Jij: +${ik.plus}`:'Jij: 0'}</span>`:'')}<h2 class="vel vraag" style="padding-block:16px">${esc(v.vraag)}</h2>
+    <div class="opties" style="flex:none;min-height:0">${v.opties.map((o,i)=>optieHTML(o,i,{knop:false,klasse:i===v.goed?'juist':'uit',extra:`<span class="aantal" aria-label="${tel[i]} keer gekozen">${tel[i]}</span>`})).join('')}</div>
+    ${bronKaart(v.uitleg,v.bron)}<button class="knop" data-doe="${laatste?'hostVerder':'hostStand'}">${laatste?'Naar het podium':'Bekijk de stand'}</button>`;
+  scrollTo(0,0);
+}
+acties.hostStand = () => {
+  H.fase='stand';
+  app.innerHTML=`${hostKop()}<div class="midden"><h2 style="text-align:center">Tussenstand</h2>${standLijst(rang().slice(0,5),1)}</div><button class="knop" data-doe="hostVerder">Volgende vraag</button>`; scrollTo(0,0);
+};
+const standLijst = l => `<ol class="stand">${l.map(s=>`<li><b>${plaats(s)}</b><span>${esc(s.naam)}</span><b>${s.score}</b></li>`).join('')}</ol>`;
+function hostEind(){
+  H.fase='eind'; iedereen(standVoor); const r=rang(); klank.eind(); confetti();
+  const p=(s,k)=>s?`<div><p>${esc(s.naam)}</p><p class="punt" style="font-size:15px">${s.score} punten</p><div class="trede t${k}">${plaats(s)}</div></div>`:'';
+  app.innerHTML=`<div class="balk"><button class="klein" data-doe="hostStop">Sluit af</button>${geluidKnop()}</div>
+    <div class="midden"><h2 style="text-align:center">Moge Allah jullie kennis vermeerderen!</h2><div class="podium">${p(r[1],2)}${p(r[0],1)}${p(r[2],3)}</div>
+    ${r.length>3?`<ol class="stand">${r.slice(3).map(s=>`<li style="background:rgba(255,255,255,.12);color:#fff"><b>${plaats(s)}</b><span>${esc(s.naam)}</span><b>${s.score}</b></li>`).join('')}</ol>`:''}</div>
+    <button class="knop" data-doe="hostBegin">Nieuwe ronde met dezelfde spelers</button>`; scrollTo(0,0);
+}
+
+/* =====================================================================
+   SPELER (telefoon)
+   ===================================================================== */
+let S=null;
+acties.naarJoin = () => joinScherm();
+function joinScherm(code='', fout=''){
+  const naam=bewaar.lees('iq-naam','');
+  app.innerHTML=`<div class="balk"><button class="klein" data-doe="home">Terug</button></div><div class="midden"><form class="smal stapel" id="f-join"><h2>Doe mee</h2>
+    ${fout?`<p class="melding" role="alert">${esc(fout)}</p>`:''}
+    <div class="vel stapel"><label>Spelcode<input type="text" class="code-in" id="j-code" inputmode="numeric" autocomplete="off" maxlength="7" required value="${esc(code)}"></label>
+    <label>Je naam<input type="text" id="j-naam" maxlength="16" autocomplete="off" required value="${esc(naam)}"></label></div>
+    <button class="knop">Meedoen</button><p class="dim" style="font-size:14px">Een bijnaam is genoeg. Alleen de deelnemers zien hem.</p></form></div>`;
+  $('#f-join').addEventListener('submit', e => { e.preventDefault();
+    const c=$('#j-code').value.replace(/\D/g,''), n=$('#j-naam').value.trim();
+    if(c.length!==6) return joinScherm(c,'Een spelcode heeft 6 cijfers.');
+    if(!n) return joinScherm(c,'Vul je naam in.');
+    bewaar.zet('iq-naam',n); verbind(c,n); });
+  (code?$('#j-naam'):$('#j-code')).focus();
+}
+function spelerId(pin){
+  const o=bewaar.lees('iq-speler',null,sessionStorage); if(o&&o.pin===pin) return o.id;
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
+  bewaar.zet('iq-speler',{pin,id},sessionStorage); return id;
+}
+function verbind(pin,naam){
+  if(typeof Peer==='undefined') return joinScherm(pin,'Geen verbinding met internet.');
+  S={pin,naam,id:spelerId(pin),score:0,actief:false,pogingen:0}; wachtScherm('Verbinden…'); maakPeer(S);
+}
+function maakPeer(s){
+  if(S!==s) return; if(s.peer) try{s.peer.destroy();}catch{}
+  clearInterval(s.hart); clearTimeout(s.max);
+  const p=s.peer=new Peer(); let klaar=false;
+  const opnieuw = m => { if(klaar||S!==s||s.peer!==p) return; klaar=true; clearInterval(s.hart); clearTimeout(s.max); p.destroy();
+    if((m&&!s.actief) || s.pogingen++ >= (s.actief?15:1)) { S=null; return joinScherm(s.pin,m||'Verbinden lukt niet. Zet je telefoon op hetzelfde wifi-netwerk als de spelleider en probeer opnieuw.'); }
+    if(s.actief) wachtScherm('Verbinding kwijt. Opnieuw verbinden…'); setTimeout(()=>maakPeer(s),1500); };
+  s.max=setTimeout(()=>opnieuw(),12000);
+  p.on('error', e => opnieuw(e.type==='peer-unavailable'?'Geen spel gevonden met deze code. Controleer de cijfers.':''));
+  p.on('open', () => {
+    const c=s.conn=p.connect(PREFIX+s.pin,{reliable:true}); let laatst=Date.now();
+    c.on('open',()=>{ laatst=Date.now(); c.send({t:'join',id:s.id,naam:s.naam});
+      s.hart=setInterval(()=>{ if(Date.now()-laatst>11000) return opnieuw(); try{c.send({t:'ping'});}catch{} },3000); });
+    c.on('data',m=>{ if(S!==s||s.peer!==p||!m||typeof m!=='object') return; laatst=Date.now(); clearTimeout(s.max); s.pogingen=0;
+      if(m.t==='weg'){ klaar=true; clearInterval(s.hart); p.destroy(); S=null; return foutScherm(m.m); }
+      spelerBericht(s,m); });
+    c.on('close',()=>opnieuw());
+  });
+}
+const wachtScherm = t => { opAntwoord=null; app.innerHTML=`<div class="lees"><p role="status">${esc(t)}</p></div>`; };
+const spelerKop = m => `<div class="balk"><span>${esc(S.naam)}</span><span>${m.n?`${m.i+1} van ${m.n}`:''}</span><span class="punt">${S.score} punten</span></div>`;
+function spelerBericht(s,m){
+  if(m.t==='ok'){ s.actief=true; s.naam=String(m.naam); s.score=+m.score||0; return; }
+  if(m.t==='lobby'){ opAntwoord=null; app.innerHTML=`<div class="midden"><div class="smal" style="text-align:center"><p class="groot">${esc(s.naam)}</p><p style="margin-top:12px;font-weight:700">Je doet mee! Wacht tot de spelleider begint.</p></div></div>`; }
+  if(m.t==='lees'){ opAntwoord=null; s.score=+m.score||0; app.innerHTML=`${spelerKop(m)}<h2 class="vel vraag">${esc(m.vraag)}</h2><div class="lees"><p>Lees de vraag. De antwoorden komen zo.</p></div>`; scrollTo(0,0); }
+  if(m.t==='vraag'){
+    const gekozen=Number.isInteger(m.k), ms=Math.max(1,+m.ms);
+    app.innerHTML=`${spelerKop(m)}<h2 class="vel vraag">${esc(m.vraag)}</h2>${tijdBalk(ms,+m.totaal||ms)}<div class="opties">${m.opties.slice(0,4).map((o,i)=>optieHTML(o,i,{uit:gekozen,klasse:gekozen&&i!==m.k?'uit':''})).join('')}</div><p id="s-st" role="status" style="text-align:center;font-weight:700;min-height:1.5em">${gekozen?'Antwoord binnen':''}</p>`;
+    scrollTo(0,0);
+    opAntwoord = gekozen?null:k=>{ opAntwoord=null; app.querySelectorAll('[data-antw]').forEach(b=>{b.disabled=true; if(+b.dataset.antw!==k) b.classList.add('uit');}); $('#s-st').textContent='Versturen…'; try{s.conn.send({t:'antw',i:m.i,k});}catch{} };
+  }
+  if(m.t==='binnen'&&$('#s-st')) $('#s-st').textContent='Antwoord binnen. Even wachten op de rest.';
+  if(m.t==='uitslag'){
+    opAntwoord=null; s.score=+m.score||0; m.ok?klank.goed():klank.fout();
+    app.innerHTML=`${spelerKop(m)}<div class="uitslag ${m.ok?'ja':'nee'}"><p class="groot">${m.ok?'Goed!':m.leeg?'Geen antwoord':'Helaas'}</p><p style="font-weight:700">${m.ok?`+${+m.plus} punten${m.reeks>1?`, ${+m.reeks} op rij`:''}`:`Het juiste antwoord: ${esc(m.juist)}`}</p><p style="margin-top:6px">Je staat op plaats ${+m.plaats}</p></div>${bronKaart(m.uitleg,String(m.bron))}`; scrollTo(0,0);
+  }
+  if(m.t==='eind'){
+    opAntwoord=null; s.score=+m.score||0; if(m.plaats<=3) confetti(); klank.eind();
+    app.innerHTML=`<div class="midden"><div class="smal stapel" style="text-align:center"><p style="font-weight:700">${esc(s.naam)}</p><p class="groot">Plaats ${+m.plaats} van ${+m.van}</p><p style="font-weight:700">${s.score} punten</p><p class="dim">Blijf op deze pagina voor een nieuwe ronde.</p><button class="knop lijn" data-doe="spelerStop">Verlaat het spel</button></div></div>`;
+  }
+}
+acties.spelerStop = () => { const s=S; S=null; if(s){ clearInterval(s.hart); s.peer&&s.peer.destroy(); } home(); };
+
+/* ---------- start ---------- */
+const startCode=(new URLSearchParams(location.search).get('code')||'').replace(/\D/g,'').slice(0,6);
+const eerder=bewaar.lees('iq-speler',null,sessionStorage), eerderNaam=bewaar.lees('iq-naam','');
+if (startCode && eerder && eerder.pin===startCode && eerderNaam) /* pagina herladen tijdens een spel: meteen terug */
+  window.addEventListener('DOMContentLoaded', () => verbind(startCode, eerderNaam));
+else startCode ? joinScherm(startCode) : home();
+</script>
+</body>
+</html>
