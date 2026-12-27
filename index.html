@@ -555,6 +555,13 @@
             <button id="btn-puzzle-hint" type="button" class="px-3 py-1.5 rounded-xl bg-goldSoft dark:bg-amber-900/30 text-amber-900 dark:text-amber-300 text-xs font-bold">💡 Hint</button>
           </div>
         </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold text-inkMuted dark:text-slate-400">Toon:</span>
+          <button data-face="both" type="button" class="face-btn">Arabisch + klank</button>
+          <button data-face="arabic" type="button" class="face-btn">Arabisch</button>
+          <button data-face="sound" type="button" class="face-btn">Klank</button>
+        </div>
+        <p id="puzzle-extra" class="text-xs text-inkMuted dark:text-slate-400"></p>
         <div id="puzzle-answer-zone" class="min-h-[76px] bg-parchment dark:bg-slate-800/70 rounded-2xl p-3.5 border-2 border-dashed border-stone-300 dark:border-slate-700 flex flex-wrap gap-2 items-center"></div>
         <div id="puzzle-bank" class="flex flex-wrap gap-2 justify-center"></div>
         <div id="puzzle-feedback" class="hidden rounded-2xl p-3 text-sm font-bold text-center"></div>
@@ -577,11 +584,18 @@
           </div>
           <button id="btn-fill-listen" type="button" class="px-3 py-1.5 rounded-xl bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300 text-xs font-bold">🔊 Luister</button>
         </div>
-        <div class="bg-parchment dark:bg-slate-800/80 rounded-2xl p-5 text-center">
-          <p id="fill-sentence" class="text-lg sm:text-2xl font-extrabold leading-relaxed"></p>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold text-inkMuted dark:text-slate-400">Toon:</span>
+          <button data-face="both" type="button" class="face-btn">Arabisch + klank</button>
+          <button data-face="arabic" type="button" class="face-btn">Arabisch</button>
+          <button data-face="sound" type="button" class="face-btn">Klank</button>
+        </div>
+        <div class="bg-parchment dark:bg-slate-800/80 rounded-2xl p-4 sm:p-5 text-center space-y-3">
+          <p id="fill-arabic" class="arabic-text text-2xl sm:text-3xl font-bold text-emeraldDeep dark:text-emerald-300" lang="ar" dir="rtl"></p>
+          <p id="fill-sentence" class="text-base sm:text-lg font-bold leading-loose"></p>
         </div>
         <p id="fill-step-label" class="text-xs font-bold text-emeraldDeep dark:text-emerald-400 text-center"></p>
-        <div id="fill-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="fill-options" class="grid grid-cols-2 gap-2.5"></div>
         <div id="fill-feedback" class="hidden rounded-2xl p-3 text-sm font-bold text-center"></div>
         <div class="flex justify-end"><button id="btn-fill-next" type="button" class="px-4 py-2 rounded-xl bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300 text-xs font-bold">Nieuwe vraag ↻</button></div>
       </section>
@@ -811,7 +825,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-xs font-bold uppercase text-goldWarm">Koran-radar • +20 XP</span>
-            <h3 class="text-base sm:text-lg font-extrabold">Tik alle bekende kernwoorden aan in dit vers!</h3>
+            <h3 class="text-base sm:text-lg font-extrabold">Zoek het woord in het vers</h3>
           </div>
           <div class="flex items-center gap-2 text-xs font-extrabold">
             <span class="px-2.5 py-1 rounded-xl bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300">Gevonden: <span id="radar-found-count">0/0</span></span>
@@ -824,15 +838,13 @@
             <span id="radar-ref" class="text-xs font-extrabold text-emeraldDeep dark:text-emerald-400"></span>
             <button id="btn-radar-audio" type="button" class="px-3.5 py-1.5 rounded-xl bg-emeraldDeep text-white text-xs font-bold">🔊 Speel vers af</button>
           </div>
-          <div id="radar-words" class="flex flex-wrap gap-2 justify-center py-2"></div>
-          <p id="radar-siregar" class="text-xs text-center italic text-inkMuted dark:text-slate-400"></p>
+          <p id="radar-prompt" class="text-lg font-extrabold text-center"></p>
+          <div id="radar-words" class="flex flex-wrap gap-2 justify-center py-2" dir="rtl"></div>
+          <p id="radar-status" class="text-sm text-center font-bold min-h-[40px]" role="status"></p>
         </div>
 
-        <!-- Gevonden betekenissen -->
-        <div id="radar-badges" class="flex flex-wrap gap-2 justify-center min-h-[32px]"></div>
-
         <div class="flex justify-between items-center pt-2 border-t border-stone-100 dark:border-slate-800">
-          <span id="radar-counter" class="text-xs font-bold text-inkMuted dark:text-slate-400">Vers 1 / 12</span>
+          <span class="text-xs text-inkMuted dark:text-slate-400">Uit Al-Faatiha en Juz Amma</span>
           <button id="btn-radar-next" type="button" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-xs font-extrabold">Volgend vers →</button>
         </div>
       </section>
@@ -847,7 +859,9 @@
           <h2 class="text-lg sm:text-xl font-extrabold text-emeraldDeep dark:text-emerald-400">🎓 Cursus</h2>
           <p id="course-intro" class="text-xs text-inkMuted dark:text-slate-400"></p>
         </div>
-        <div class="grid grid-cols-3 gap-2">
+        <button id="btn-course-review" type="button" class="hidden w-full py-3 rounded-2xl bg-goldWarm text-amber-950 font-extrabold text-sm"></button>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button data-track="letters" type="button" class="course-tab">Letters</button>
           <button data-track="words" type="button" class="course-tab">Woorden</button>
           <button data-track="tajweed" type="button" class="course-tab">Tajweed</button>
           <button data-track="grammar" type="button" class="course-tab">Grammatica</button>
@@ -1362,22 +1376,6 @@
         { target: 'Eén (doorleesvorm)', root: 'Aḥad (Eén)', affix: '-un (wasl)', result: 'Aḥadun', arabic: 'أَحَدٌ', globalAyah: 6222, roots: ['Aḥad (Eén)', 'Rabb (Heer)', 'Qalb (Hart)', 'Bayt (Huis)'], affixes: ['-un (wasl)', 'Al- (het/de)', '-ī (mijn)', '-nā (ons)'] }
       ];
 
-      // SPEL 4: 12 KORAN-RADAR VERZEN
-      const RADAR_VERSES = [
-        { ref: 'Al-Ichlaas 112:1', globalAyah: 6222, siregar: 'Zeg: "Hij is Allah, de Enige."', words: [{ t: 'Qul', k: 'Zeg!' }, { t: 'huwa', k: 'Hij' }, { t: 'Allāhu', k: 'Allah' }, { t: 'Aḥad', k: 'De Enige' }] },
-        { ref: 'Al-Faatiha 1:1', globalAyah: 1, siregar: 'In de naam van Allah, de Erbarmer, de Meest Barmhartige.', words: [{ t: 'Bismi', k: 'In de naam van' }, { t: 'Allāhi', k: 'Allah' }, { t: 'Ar-Raḥmāni', k: 'De Erbarmer' }, { t: 'Ar-Raḥīm', k: 'De Meest Barmhartige' }] },
-        { ref: 'Al-Faatiha 1:2', globalAyah: 2, siregar: 'Alle lof zij Allah, de Heer der Werelden.', words: [{ t: 'Al-ḥamdu', k: 'Alle lof' }, { t: 'lillāhi', k: 'zij Allah' }, { t: 'Rabbi', k: 'De Heer' }, { t: 'Al-‘ālamīn', k: null }] },
-        { ref: 'Al-Faatiha 1:4', globalAyah: 4, siregar: 'De Heerser op de Dag des Oordeels.', words: [{ t: 'Māliki', k: 'De Heerser' }, { t: 'Yawmi', k: 'Dag' }, { t: 'Ad-Dīn', k: 'des Oordeels' }] },
-        { ref: 'Al-Faatiha 1:6', globalAyah: 6, siregar: 'Leid ons op het rechte Pad.', words: [{ t: 'Ihdinā', k: null }, { t: 'Aṣ-Ṣirāṭa', k: 'Het Pad' }, { t: 'Al-Mustaqīm', k: null }] },
-        { ref: 'Al-Asr 103:2', globalAyah: 6178, siregar: 'Voorwaar, de mens lijdt zeker verlies.', words: [{ t: 'Inna', k: 'Voorwaar' }, { t: 'Al-insāna', k: 'de mens' }, { t: 'la-fī', k: 'is in' }, { t: 'khusr', k: null }] },
-        { ref: 'Al-Asr 103:3', globalAyah: 6179, siregar: 'Behalve degenen die geloven en goede werken verrichten en elkaar aansporen tot de Waarheid en geduld.', words: [{ t: 'Illā', k: null }, { t: 'Alladhīna', k: 'degenen die' }, { t: 'āmanū', k: 'geloven' }, { t: 'wa', k: 'en' }, { t: '‘amiluṣ-ṣāliḥāti', k: 'goede daden doen' }, { t: 'bil-ḥaqqi', k: 'tot de Waarheid' }, { t: 'biṣ-ṣabr', k: 'tot geduld' }] },
-        { ref: 'Al-Falaq 113:1-2', globalAyah: 6227, siregar: 'Tegen het kwaad dat Hij geschapen heeft.', words: [{ t: 'Min', k: 'Tegen / Van' }, { t: 'sharri', k: 'het kwaad' }, { t: 'mā', k: null }, { t: 'khalaq', k: 'Hij schiep' }] },
-        { ref: 'An-Naas 114:1', globalAyah: 6231, siregar: 'Zeg: "Ik zoek mijn toevlucht bij de Heer van de mensen."', words: [{ t: 'Qul', k: 'Zeg!' }, { t: 'a‘ūdhu', k: null }, { t: 'bi-Rabbi', k: 'bij de Heer' }, { t: 'An-nās', k: 'van de mensen' }] },
-        { ref: 'Ayat al-Kursi 2:255 (deel 1)', globalAyah: 262, siregar: 'Allah, er is geen god dan Hij, de Levende, de Zelfstandige.', words: [{ t: 'Allāhu', k: 'Allah' }, { t: 'lā', k: 'geen' }, { t: 'ilāha', k: null }, { t: 'illā', k: null }, { t: 'Huwa', k: 'Hij' }, { t: 'Al-Ḥayyu', k: 'De Levende' }, { t: 'Al-Qayyūm', k: 'De Zelfstandige' }] },
-        { ref: 'Al-Qadr 97:1', globalAyah: 6126, siregar: 'Voorwaar, Wij hebben hem neergezonden in de Waardevolle Nacht.', words: [{ t: 'Innā', k: 'Voorwaar Wij' }, { t: 'anzalnāhu', k: 'zonden hem neer' }, { t: 'fī', k: 'in' }, { t: 'laylati', k: 'de nacht' }, { t: 'Al-Qadr', k: null }] },
-        { ref: 'Al-Baqara 2:20', globalAyah: 27, siregar: 'Voorwaar, Allah is Almachtig over alle zaken.', words: [{ t: 'Inna', k: 'Voorwaar' }, { t: 'Allāha', k: 'Allah' }, { t: '‘alā', k: 'over' }, { t: 'kulli', k: 'alle' }, { t: 'shay’in', k: null }, { t: 'Qadīr', k: 'Almachtig' }] }
-      ];
-
       /* =====================================================================
          3. STATUS, LOCALSTORAGE & SLIM HERHALEN (1d/3d/7d/14d)
          ===================================================================== */
@@ -1432,7 +1430,7 @@
         fcQueue: [], fcIdx: 0,
         duelIdx: 0, duelCombo: 0, duelAnswered: false,
         builderIdx: 0, builderSelRoot: null, builderSelAffix: null,
-        radarIdx: 0, radarFound: new Set(), radarCombo: 0
+        radar: null, radarToken: 0, radarCount: 0, radarCombo: 0, exToken: 0
       };
 
       function loadProgress() {
@@ -2654,87 +2652,223 @@ Van|de djinns|en de mensen`,
       }
 
       // Puzzel
-      function initPuzzleView() {
-        const v = state.currentModule.verses[state.activeIndex];
+      // Woorden van een vers (Arabisch + klank + betekenis) voor Puzzel en Invullen
+      async function verseWords(mod, v) {
+        try {
+          const all = await fetchSurahWords({ num: mod.isSpecial ? null : mod.number, name: mod.name });
+          const ws = all.filter((w) => w.v === v.numberInSurah);
+          if (ws.length) return { ws, all };
+        } catch (e) { /* zonder internet: alleen de klank */ }
+        const split = (x) => x.phonetic.split(/\s+/).filter(Boolean).map((t) => ({ a: '', t: t.toLowerCase().replace(/[.,;:!?]+$/, ''), m: '' }));
+        return { ws: split(v), all: mod.verses.flatMap(split) };
+      }
+      const wordKey = (w) => w.a || w.t;
+      function editDistance(a, b) {
+        let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+        for (let i = 1; i <= a.length; i++) {
+          const next = [i];
+          for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          row = next;
+        }
+        return row[b.length];
+      }
+      // Foute antwoorden die op het goede woord lijken, zodat je echt moet opletten
+      function lookalikes(target, pool, n, exclude) {
+        const seen = new Set([wordKey(target), ...exclude]), sounds = new Set([target.t]);
+        const uniq = [];
+        shuffled(pool).some((w) => {
+          const k = wordKey(w);
+          if (!seen.has(k) && !sounds.has(w.t)) { seen.add(k); sounds.add(w.t); uniq.push(w); }
+          return uniq.length >= 500;
+        });
+        return uniq.map((w) => ({ w, d: editDistance(target.t, w.t) / Math.max(target.t.length, w.t.length) + Math.random() * 0.15 }))
+          .sort((x, y) => x.d - y.d).slice(0, n).map((x) => x.w);
+      }
+      function wordFace(w, size) {
+        const show = w.a ? (progress.cardFace || 'both') : 'sound';
+        return `${show !== 'sound' ? `<span class="arabic-text ${size} font-bold block" style="line-height:1.7" lang="ar" dir="rtl">${esc(w.a)}</span>` : ''}${show !== 'arabic' ? `<span class="block text-xs sm:text-sm font-bold" dir="ltr">${esc(w.t)}</span>` : ''}`;
+      }
+      function renderFaceButtons() {
+        document.querySelectorAll('.face-btn').forEach((b) => {
+          const act = b.dataset.face === (progress.cardFace || 'both');
+          b.className = `face-btn px-2.5 py-2 rounded-lg text-[11px] font-bold border ${act ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-white dark:bg-slate-900 border-stone-200 dark:border-slate-700'}`;
+          b.setAttribute('aria-pressed', String(act));
+        });
+      }
+      const FB_OK = 'rounded-2xl p-3 text-sm font-bold text-center bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300';
+      const FB_NO = 'rounded-2xl p-3 text-sm font-bold text-center bg-rose-50 dark:bg-rose-950 text-rose-800 dark:text-rose-200';
+
+      async function initPuzzleView() {
+        const mod = state.currentModule, v = mod.verses[state.activeIndex], token = ++state.exToken;
         document.getElementById('puzzle-translation').textContent = `Siregar: “${v.translation}”`;
-        const w = v.phonetic.split(/\s+/).filter(Boolean);
-        state.puzzleChunks = w.length > 12 ? Array.from({ length: Math.ceil(w.length / 9) }, (_, i) => w.slice(i * 9, i * 9 + 9)) : [w];
+        document.getElementById('puzzle-answer-zone').innerHTML = '<span class="text-xs text-inkMuted dark:text-slate-400">Woorden laden...</span>';
+        document.getElementById('puzzle-bank').innerHTML = '';
+        document.getElementById('puzzle-feedback').classList.add('hidden');
+        state.puzzleChunks = [];
+        renderFaceButtons();
+        const { ws, all } = await verseWords(mod, v);
+        if (token !== state.exToken) return;
+        const parts = ws.length > 12 ? Math.ceil(ws.length / 9) : 1, size = Math.ceil(ws.length / parts);
+        state.puzzlePool = all;
+        state.puzzleChunks = Array.from({ length: parts }, (_, i) => ws.slice(i * size, (i + 1) * size));
         state.puzzleChunkIdx = 0;
+        state.puzzleHelp = false;
         setupPuzzleChunk();
       }
       function setupPuzzleChunk() {
-        const words = state.puzzleChunks[state.puzzleChunkIdx] || [];
+        const words = state.puzzleChunks[state.puzzleChunkIdx];
+        if (!words) return;
         const b = document.getElementById('puzzle-chunk-badge');
         b.classList.toggle('hidden', state.puzzleChunks.length <= 1);
         b.textContent = `Deel ${state.puzzleChunkIdx + 1}/${state.puzzleChunks.length}`;
-        state.puzzleTokens = words.map((word, i) => ({ id: `${i}-${word}`, word })).sort(() => Math.random() - 0.5);
+        // Extra kaartjes die niet in dit stukje horen
+        const decoys = [], n = words.length < 3 ? 4 : words.length < 7 ? 3 : 2;
+        for (let i = 0; i < n; i++) {
+          const target = words[Math.floor(Math.random() * words.length)];
+          decoys.push(...lookalikes(target, state.puzzlePool, 1, [...words, ...decoys].map(wordKey)));
+        }
+        state.puzzleTokens = shuffled([...words, ...decoys].map((w, i) => ({ id: i, w })));
         state.puzzleSelected = [];
+        state.puzzleSolved = false;
+        state.puzzleMarks = false;
+        document.getElementById('puzzle-extra').textContent = `${words.length} van de ${words.length + decoys.length} kaartjes horen hier. De rest lijkt erop, maar hoort er niet bij.`;
         document.getElementById('puzzle-feedback').classList.add('hidden');
         document.getElementById('btn-puzzle-next-chunk').classList.add('hidden');
         renderPuzzleBoard();
       }
       function renderPuzzleBoard() {
         const z = document.getElementById('puzzle-answer-zone'), bank = document.getElementById('puzzle-bank');
+        const words = state.puzzleChunks[state.puzzleChunkIdx] || [];
+        const dir = words[0] && words[0].a ? 'rtl' : 'ltr';
+        z.dir = dir; bank.dir = dir;
         z.innerHTML = ''; bank.innerHTML = '';
-        if (!state.puzzleSelected.length) z.innerHTML = '<span class="text-xs text-inkMuted dark:text-slate-400">Tik op de woordkaartjes hieronder...</span>';
+        if (!state.puzzleSelected.length) z.innerHTML = '<span class="text-xs text-inkMuted dark:text-slate-400" dir="ltr">Tik op het eerste woord van het vers.</span>';
         state.puzzleSelected.forEach((t, i) => {
           const btn = document.createElement('button');
-          btn.className = 'px-3 py-1.5 rounded-xl bg-emeraldDeep text-white font-bold text-xs sm:text-sm';
-          btn.textContent = t.word;
-          btn.onclick = () => { state.puzzleSelected.splice(i, 1); renderPuzzleBoard(); };
+          const ok = words[i] && wordKey(words[i]) === wordKey(t.w);
+          btn.type = 'button';
+          btn.className = `px-3 py-1.5 rounded-xl text-center text-white ${state.puzzleMarks && !ok ? 'bg-rose-700' : 'bg-emeraldDeep'}`;
+          btn.innerHTML = wordFace(t.w, 'text-xl') + (state.puzzleSolved && t.w.m ? `<span class="block text-[11px] font-semibold text-emerald-100" dir="ltr">${esc(t.w.m)}</span>` : '');
+          btn.disabled = state.puzzleSolved;
+          btn.onclick = () => { state.puzzleSelected.splice(i, 1); state.puzzleMarks = false; renderPuzzleBoard(); };
           z.appendChild(btn);
         });
+        if (state.puzzleSolved) return;
         const used = new Set(state.puzzleSelected.map((t) => t.id));
         state.puzzleTokens.forEach((t) => {
           const btn = document.createElement('button');
+          btn.type = 'button';
           btn.disabled = used.has(t.id);
-          btn.className = `px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm border ${used.has(t.id) ? 'opacity-30' : 'bg-white dark:bg-slate-800 border-stone-300 dark:border-slate-600'}`;
-          btn.textContent = t.word;
-          btn.onclick = () => { state.puzzleSelected.push(t); renderPuzzleBoard(); };
+          btn.className = `px-3 py-1.5 rounded-xl text-center border bg-white dark:bg-slate-800 border-stone-300 dark:border-slate-600 ${used.has(t.id) ? 'opacity-20' : ''}`;
+          btn.innerHTML = wordFace(t.w, 'text-xl');
+          btn.onclick = () => { state.puzzleSelected.push(t); state.puzzleMarks = false; renderPuzzleBoard(); };
           bank.appendChild(btn);
         });
       }
+      function puzzleHint() {
+        const words = state.puzzleChunks[state.puzzleChunkIdx] || [];
+        if (state.puzzleSolved || !words.length) return;
+        // Haal eerst alles weg vanaf de eerste fout, en leg dan het juiste kaartje neer
+        const wrong = state.puzzleSelected.findIndex((t, i) => !words[i] || wordKey(words[i]) !== wordKey(t.w));
+        if (wrong !== -1) state.puzzleSelected.length = wrong;
+        const need = words[state.puzzleSelected.length];
+        if (!need) return;
+        const used = new Set(state.puzzleSelected.map((t) => t.id));
+        state.puzzleSelected.push(state.puzzleTokens.find((t) => !used.has(t.id) && wordKey(t.w) === wordKey(need)));
+        state.puzzleHelp = true;
+        state.puzzleMarks = false;
+        renderPuzzleBoard();
+      }
+      function puzzleCheck() {
+        const words = state.puzzleChunks[state.puzzleChunkIdx] || [];
+        if (state.puzzleSolved || !words.length || !state.puzzleSelected.length) return;
+        const sel = state.puzzleSelected.map((t) => wordKey(t.w)), good = sel.filter((k, i) => words[i] && wordKey(words[i]) === k).length;
+        const fb = document.getElementById('puzzle-feedback');
+        fb.classList.remove('hidden');
+        if (good === words.length && sel.length === words.length) {
+          state.puzzleSolved = true;
+          fb.className = FB_OK;
+          if (state.puzzleChunkIdx < state.puzzleChunks.length - 1) {
+            fb.textContent = 'Dit deel is goed!';
+            document.getElementById('btn-puzzle-next-chunk').classList.remove('hidden');
+          } else {
+            fb.textContent = 'Goed! De betekenis staat nu onder elk woord.';
+            addXP(state.puzzleHelp ? 10 : 20, state.puzzleHelp ? 'Woordpuzzel af!' : 'Woordpuzzel in één keer goed!');
+            markStep('puzzle');
+          }
+        } else {
+          state.puzzleHelp = true;
+          state.puzzleMarks = true;
+          fb.className = FB_NO;
+          fb.textContent = good === sel.length ? `Goed tot hier. Er ${words.length - good === 1 ? 'ontbreekt nog 1 woord' : `ontbreken nog ${words.length - good} woorden`}.` : 'De rode kaartjes staan niet goed. Tik erop om ze weg te halen.';
+        }
+        renderPuzzleBoard();
+      }
 
       // Invullen
-      function initFillView() {
-        const v = state.currentModule.verses[state.activeIndex];
+      async function initFillView() {
+        const mod = state.currentModule, v = mod.verses[state.activeIndex], token = ++state.exToken;
         document.getElementById('fill-translation').textContent = `Siregar: “${v.translation}”`;
         document.getElementById('fill-feedback').classList.add('hidden');
-        const words = v.phonetic.split(/\s+/).filter(Boolean);
-        state.fillWords = words;
-        const n = words.length >= 10 ? 3 : words.length >= 6 ? 2 : 1;
-        const pool = words.map((w, i) => ({ w, i })).filter((o) => o.w.length >= 3);
-        const src = pool.length >= n ? pool : words.map((w, i) => ({ w, i }));
-        state.fillBlanks = [...src].sort(() => Math.random() - 0.5).slice(0, n).sort((a, b) => a.i - b.i).map((c) => ({ index: c.i, word: c.w, filled: null }));
+        document.getElementById('fill-arabic').innerHTML = '';
+        document.getElementById('fill-sentence').textContent = 'Woorden laden...';
+        document.getElementById('fill-options').innerHTML = '';
+        document.getElementById('fill-step-label').textContent = '';
+        renderFaceButtons();
+        const { ws, all } = await verseWords(mod, v);
+        if (token !== state.exToken) return;
+        state.fillWords = ws;
+        state.fillPool = all;
+        state.fillHelp = false;
+        const n = ws.length >= 10 ? 3 : ws.length >= 5 ? 2 : 1;
+        const long = ws.map((w, i) => i).filter((i) => ws[i].t.length >= 4);
+        const src = long.length >= n ? long : ws.map((w, i) => i);
+        state.fillBlanks = shuffled(src).slice(0, n).sort((a, b) => a - b).map((index) => ({ index, filled: false, opts: null }));
         state.fillCurrentBlankIdx = 0;
         renderFillStep();
       }
       function renderFillStep() {
-        document.getElementById('fill-sentence').innerHTML = state.fillWords.map((w, idx) => {
-          const bi = state.fillBlanks.findIndex((b) => b.index === idx);
-          if (bi === -1) return w;
-          if (state.fillBlanks[bi].filled) return `<span class="px-2 py-0.5 rounded-lg bg-emeraldSoft text-emeraldDeep">${state.fillBlanks[bi].filled}</span>`;
-          return `<span class="px-3 py-0.5 rounded-lg border-2 border-dashed ${bi === state.fillCurrentBlankIdx ? 'bg-goldSoft border-goldWarm text-amber-900' : 'border-stone-300'}">____</span>`;
+        const ws = state.fillWords, cur = state.fillBlanks[state.fillCurrentBlankIdx], face = progress.cardFace || 'both';
+        const line = (get) => ws.map((w, i) => {
+          const bi = state.fillBlanks.findIndex((b) => b.index === i);
+          if (bi === -1) return esc(get(w));
+          if (state.fillBlanks[bi].filled) return `<span class="px-1.5 rounded-lg bg-emeraldSoft dark:bg-emerald-900 text-emeraldDeep dark:text-emerald-200">${esc(get(w))}</span>`;
+          return `<span class="inline-block px-3 rounded-lg border-2 border-dashed ${bi === state.fillCurrentBlankIdx ? 'bg-goldSoft dark:bg-amber-900/40 border-goldWarm text-amber-900 dark:text-amber-200' : 'border-stone-300 dark:border-slate-600'}" aria-label="gat">?</span>`;
         }).join(' ');
-        const cur = state.fillBlanks[state.fillCurrentBlankIdx], optEl = document.getElementById('fill-options');
+        const hasArabic = !!(ws[0] && ws[0].a);
+        document.getElementById('fill-arabic').innerHTML = hasArabic ? line((w) => w.a) : '';
+        document.getElementById('fill-sentence').innerHTML = hasArabic && face === 'arabic' ? '' : line((w) => w.t);
+        const optEl = document.getElementById('fill-options'), label = document.getElementById('fill-step-label');
         optEl.innerHTML = '';
-        if (!cur) { document.getElementById('fill-step-label').textContent = 'Alle gaten ingevuld! 🎉'; return; }
-        document.getElementById('fill-step-label').textContent = `Gat ${state.fillCurrentBlankIdx + 1} van ${state.fillBlanks.length}`;
-        const sw = [];
-        state.currentModule.verses.forEach((ver) => ver.phonetic.split(/\s+/).forEach((w) => { if (w.length >= 3 && w.toLowerCase() !== cur.word.toLowerCase()) sw.push(w); }));
-        const opts = [cur.word, ...[...new Set(sw)].sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
-        opts.forEach((o) => {
+        if (!cur) { label.textContent = 'Alle gaten ingevuld! 🎉'; return; }
+        const target = ws[cur.index];
+        label.textContent = `Gat ${state.fillCurrentBlankIdx + 1} van ${state.fillBlanks.length}${target.m ? ` • betekenis: ${target.m}` : ''}`;
+        if (!cur.opts) cur.opts = shuffled([target, ...lookalikes(target, state.fillPool, 3, [])]);
+        cur.opts.forEach((o) => {
           const b = document.createElement('button');
-          b.className = 'p-3 rounded-xl bg-parchment dark:bg-slate-800 border border-stone-200 dark:border-slate-700 font-extrabold text-sm hover:border-emeraldDeep';
-          b.textContent = o;
+          b.type = 'button';
+          b.className = 'p-2.5 rounded-xl bg-parchment dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-center hover:border-emeraldDeep';
+          b.innerHTML = wordFace(o, 'text-2xl');
           b.onclick = () => {
-            const fb = document.getElementById('fill-feedback'); fb.classList.remove('hidden');
-            if (o === cur.word) {
-              cur.filled = o; state.fillCurrentBlankIdx++;
-              if (state.fillCurrentBlankIdx >= state.fillBlanks.length) { fb.className = 'rounded-2xl p-3 text-sm font-bold text-center bg-emeraldSoft text-emeraldDeep'; fb.textContent = 'Helemaal goed! 🎉'; addXP(20, 'Invuloefening!'); markStep('fill'); }
-              else { fb.className = 'rounded-2xl p-2 text-xs font-bold text-center bg-emeraldSoft text-emeraldDeep'; fb.textContent = 'Goed! Volgende gat.'; }
+            const fb = document.getElementById('fill-feedback');
+            if (wordKey(o) === wordKey(target)) {
+              cur.filled = true;
+              state.fillCurrentBlankIdx++;
+              if (target.loc) playWordAt(target.loc);
+              fb.className = FB_OK;
+              if (state.fillCurrentBlankIdx >= state.fillBlanks.length) {
+                fb.textContent = 'Helemaal goed! 🎉';
+                addXP(state.fillHelp ? 10 : 20, 'Invuloefening!');
+                markStep('fill');
+              } else fb.textContent = 'Goed! Nu het volgende gat.';
               renderFillStep();
-            } else { b.className = 'p-3 rounded-xl bg-rose-100 text-rose-800 font-extrabold text-sm'; fb.className = 'rounded-2xl p-2 text-xs font-bold text-center bg-rose-50 text-rose-800'; fb.textContent = 'Probeer opnieuw!'; }
+            } else {
+              state.fillHelp = true;
+              b.disabled = true;
+              b.className = 'p-2.5 rounded-xl text-center bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800';
+              fb.className = FB_NO;
+              fb.textContent = o.m ? `Dit woord betekent: ${o.m}. Probeer een ander woord.` : 'Dit is een ander woord. Probeer het opnieuw.';
+            }
           };
           optEl.appendChild(b);
         });
@@ -2961,48 +3095,81 @@ Van|de djinns|en de mensen`,
         });
       }
 
-      // SPEL 4: KORAN-RADAR
+      // SPEL 4: KORAN-RADAR — zoek een woord op betekenis in een echt vers
+      const RADAR_SURAHS = [1, ...Array.from({ length: 37 }, (_, i) => 78 + i)];
+      const radarSeen = new Set();
+      async function newRadarVerse() {
+        const token = ++state.radarToken;
+        pausePlayback();
+        state.radar = null;
+        document.getElementById('radar-prompt').textContent = 'Vers laden...';
+        ['radar-words', 'radar-status'].forEach((id) => { document.getElementById(id).textContent = ''; });
+        document.getElementById('radar-ref').textContent = '';
+        for (let tries = 0; tries < 12; tries++) {
+          const num = RADAR_SURAHS[Math.floor(Math.random() * RADAR_SURAHS.length)];
+          let all;
+          try { all = await fetchSurahWords({ num }); } catch (e) { break; }
+          if (token !== state.radarToken) return;
+          const byVerse = {};
+          all.forEach((w) => (byVerse[w.v] = byVerse[w.v] || []).push(w));
+          const good = shuffled(Object.keys(byVerse)).find((n) => byVerse[n].length >= 5 && byVerse[n].length <= 14 && !radarSeen.has(`${num}:${n}`) && !byVerse[n].some((w) => w.en || !w.m));
+          if (!good) continue;
+          radarSeen.add(`${num}:${good}`);
+          if (radarSeen.size > 150) radarSeen.clear();
+          const words = byVerse[good], meanings = [...new Set(words.map((w) => w.m.toLowerCase()))];
+          const targets = shuffled(meanings).slice(0, words.length >= 8 ? 4 : 3);
+          state.radar = { num, n: +good, words, targets, ti: 0, miss: 0, errors: 0, found: new Set(), done: false };
+          state.radarCount++;
+          renderRadar();
+          return;
+        }
+        if (token !== state.radarToken) return;
+        document.getElementById('radar-prompt').textContent = 'Kon geen vers laden. Controleer je internetverbinding en tik op Volgend vers.';
+      }
       function renderRadar() {
-        const rv = RADAR_VERSES[state.radarIdx % RADAR_VERSES.length];
-        state.radarFound = new Set();
-        const totalTargets = rv.words.filter((w) => w.k).length;
-        document.getElementById('radar-ref').textContent = `📖 ${rv.ref}`;
-        document.getElementById('radar-siregar').textContent = `Siregar: “${rv.siregar}”`;
-        document.getElementById('radar-found-count').textContent = `0/${totalTargets}`;
+        const r = state.radar;
+        if (!r) { newRadarVerse(); return; }
+        const target = r.targets[r.ti], isTarget = (w) => w.m.toLowerCase() === target;
+        const show = (m) => r.words.find((w) => w.m.toLowerCase() === m).m;
+        document.getElementById('radar-ref').textContent = r.done ? `📖 ${SURAH_NAMES_NL[r.num - 1]} ${r.num}:${r.n}` : `📖 Vers ${state.radarCount}`;
+        document.getElementById('radar-found-count').textContent = `${r.done ? r.targets.length : r.ti}/${r.targets.length}`;
         document.getElementById('radar-combo').textContent = state.radarCombo;
-        document.getElementById('radar-counter').textContent = `Vers ${(state.radarIdx % RADAR_VERSES.length) + 1} / ${RADAR_VERSES.length}`;
-        document.getElementById('radar-badges').innerHTML = '';
-
-        const wEl = document.getElementById('radar-words');
-        wEl.innerHTML = '';
-        rv.words.forEach((w, idx) => {
-          const b = document.createElement('button');
+        document.getElementById('radar-prompt').textContent = r.done ? 'Alles gevonden. Dit betekenen de woorden:' : `Welk woord betekent: “${show(target)}”?`;
+        const box = document.getElementById('radar-words');
+        box.innerHTML = '';
+        r.words.forEach((w, i) => {
+          const found = r.found.has(i), b = document.createElement('button');
           b.type = 'button';
-          b.className = 'px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-600 text-sm sm:text-base font-extrabold hover:border-emeraldDeep transition';
-          b.textContent = w.t;
+          b.className = `px-3 py-1.5 rounded-xl text-center border transition ${found ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-white dark:bg-slate-900 border-stone-300 dark:border-slate-600'}`;
+          b.innerHTML = `<span class="arabic-text text-2xl font-bold block" style="line-height:1.8" lang="ar">${esc(w.a)}</span>${r.done || found || r.miss >= 1 ? `<span class="block text-[11px] font-semibold" dir="ltr">${esc(w.t)}</span>` : ''}${r.done || found ? `<span class="block text-[11px] font-bold" dir="ltr">${esc(w.m)}</span>` : ''}`;
           b.onclick = () => {
-            if (state.radarFound.has(idx)) return;
-            if (w.k) {
-              state.radarFound.add(idx);
-              state.radarCombo += 1;
-              b.className = 'px-3.5 py-2 rounded-xl bg-emeraldDeep text-white border border-emeraldDeep text-sm sm:text-base font-extrabold';
-              const badge = document.createElement('span');
-              badge.className = 'px-2.5 py-1 rounded-full bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300 text-xs font-bold fade-in';
-              badge.textContent = `${w.t} = ${w.k}`;
-              document.getElementById('radar-badges').appendChild(badge);
-              document.getElementById('radar-found-count').textContent = `${state.radarFound.size}/${totalTargets}`;
-              document.getElementById('radar-combo').textContent = state.radarCombo;
-              if (state.radarFound.size === totalTargets) {
-                addXP(20, 'Alle kernwoorden gevonden!');
+            if (r.done) { playWordAt(w.loc); return; }
+            if (found) return;
+            const st = document.getElementById('radar-status');
+            if (isTarget(w)) {
+              r.words.forEach((x, j) => { if (isTarget(x)) r.found.add(j); });
+              if (!r.miss) state.radarCombo++;
+              st.textContent = `Goed! ${w.t} = ${w.m}`;
+              r.ti++; r.miss = 0;
+              playWordAt(w.loc);
+              if (r.ti >= r.targets.length) {
+                r.done = true;
+                addXP(r.errors ? 10 : 20, r.errors ? 'Vers af!' : 'Alles in één keer gevonden!');
                 recordDailyWord();
               }
             } else {
-              state.radarCombo = 0;
-              document.getElementById('radar-combo').textContent = 0;
-              b.className = 'px-3.5 py-2 rounded-xl bg-stone-200 dark:bg-slate-700 text-inkMuted text-sm sm:text-base font-extrabold opacity-60';
+              r.miss++; r.errors++; state.radarCombo = 0;
+              if (r.miss >= 3) {
+                const right = r.words.find(isTarget);
+                r.words.forEach((x, j) => { if (isTarget(x)) r.found.add(j); });
+                st.textContent = `Het was ${right.t} = ${right.m}.`;
+                r.ti++; r.miss = 0;
+                if (r.ti >= r.targets.length) { r.done = true; addXP(5, 'Goed geoefend!'); }
+              } else st.textContent = `Nee, ${w.t} betekent: ${w.m}.${r.miss === 1 ? ' Je ziet nu ook de klank van elk woord.' : ''}`;
             }
+            renderRadar();
           };
-          wEl.appendChild(b);
+          box.appendChild(b);
         });
       }
 
@@ -3178,14 +3345,36 @@ Van|de djinns|en de mensen`,
           q: [['Wat voegt ista- vaak toe?', ['Om iets vragen', 'Niet meer doen', 'Samen doen'], 'Istaghfara: om vergeving vragen.'], ['Nazala is neerdalen. Wat is anzala?', ['neerzenden', 'opstijgen', 'blijven staan'], 'a- ervoor: iets laten gebeuren.'], ['ʿAlima is weten. Wat is ʿallama?', ['onderwijzen', 'vergeten', 'vragen'], 'Iemand laten weten.']] }
       ];
 
+      const COURSE_LETTERS = [
+        { t: 'Rechte en liggende letters', d: 'ا ب ت ث', x: ['Arabisch lees je van <b>rechts naar links</b>. Een letter verandert van vorm als hij vastzit aan zijn buren.', 'De ب, ت en ث hebben dezelfde vorm. Kijk naar de <b>stippen</b>: één onder, twee boven, drie boven.', 'De alif (ا) zit nooit vast aan de letter erna.'],
+          a: [['ا', 'alif', 'draagt een a, i of u, of maakt een lange ā', ["ٱللَّهُ","al-lahu","Allah","112:2:1"]], ['ب', 'bā', 'b van boek', ["بِسْمِ","bis'mi","in de naam van","1:1:1"]], ['ت', 'tā', 'lichte t', ["تَبَّتْ","tabbat","vernietigd","111:1:1"]], ['ث', 'thā', 'th van het Engelse think', ["ثُمَّ","thumma","daarna","102:4:1"]]] },
+        { t: 'Letters met een buik', d: 'ج ح خ د ذ', x: ['De ج, ح en خ lijken op elkaar: een stip in de buik, geen stip, of een stip erboven.', 'De د en ذ zitten nooit vast aan de letter erna.'],
+          a: [['ج', 'jīm', 'dj, zoals in jeans', ["جَآءَ","jāa","kwam","110:1:2"]], ['ح', 'ḥā', 'scherpe h, diep uit je keel', ["حَسَدَ","ḥasada","hij benijdt","113:5:5"]], ['خ', 'khā', 'harde ch van lachen', ["خَلَقَ","khalaqa","Hij schiep","113:2:4"]], ['د', 'dāl', 'd van dag', ["دِينُكُمْ","dīnukum","jullie godsdienst","109:6:2"]], ['ذ', 'dhāl', 'th van het Engelse this', ["ذَاتَ","dhāta","met (vlammen)","111:3:3"]]] },
+        { t: 'Haakjes en tandjes', d: 'ر ز س ش', x: ['De ر en ز duiken onder de regel en zitten nooit vast aan de letter erna.', 'De س en ش hebben drie tandjes. De ش heeft drie stippen erboven.'],
+          a: [['ر', 'rā', 'rollende r', ["رَبِّ","rabbi","de Heer","1:2:3"]], ['ز', 'zāy', 'z van zon', ["زُرْتُمُ","zur'tumu","jullie bezochten","102:2:2"]], ['س', 'sīn', 's van soep', ["سَاهُونَ","sāhūna","achteloos","107:5:5"]], ['ش', 'shīn', 'sj van sjaal', ["شَرِّ","sharri","het kwaad","113:2:2"]]] },
+        { t: 'Zware letters', d: 'ص ض ط ظ', x: ['Deze vier zijn de <b>zware</b> broers van s, d, t en dh. Til de achterkant van je tong op.', 'Vergelijk ze met de lichte letters: س, د, ت en ذ.'],
+          a: [['ص', 'ṣād', 'zware s', ["صِرَٰطَ","ṣirāṭa","het Pad","1:7:1"]], ['ض', 'ḍād', 'zware d', ["ضَبْحًۭا","ḍabḥan","snuivend","100:1:2"]], ['ط', 'ṭā', 'zware t', ["طَيْرًا","ṭayran","vogels","105:3:3"]], ['ظ', 'ẓā', 'zware dh', ["ظَهْرَكَ","ẓahraka","jouw rug","94:3:3"]]] },
+        { t: 'Keel en lippen', d: 'ع غ ف ق', x: ['De ع en غ hebben dezelfde vorm. De غ heeft een stip.', 'De ف heeft één stip, de ق twee.'],
+          a: [['ع', 'ʿayn', 'geknepen klank, diep uit je keel', ["عَن","ʿan","van, over","107:5:3"]], ['غ', 'ghayn', 'zachte g, als een brouw-r', ["غَيْرِ","ghayri","niet, anders dan","1:7:5"]], ['ف', 'fā', 'f van fiets', ["فَصَلِّ","faṣalli","bid dan","108:2:1"]], ['ق', 'qāf', 'k, diep achter in je mond', ["قُلْ","qul","zeg","112:1:1"]]] },
+        { t: 'Bekende klanken', d: 'ك ل م ن', x: ['Deze vier klinken zoals in het Nederlands.', 'Let op het verschil tussen ك (gewone k) en ق (diepe k).'],
+          a: [['ك', 'kāf', 'k van kat', ["كُفُوًا","kufuwan","gelijkwaardig","112:4:4"]], ['ل', 'lām', 'l van licht', ["لَمْ","lam","niet","112:3:1"]], ['م', 'mīm', 'm van maan', ["مَلِكِ","maliki","Koning","114:2:1"]], ['ن', 'nūn', 'n van nacht', ["نَارًۭا","nāran","een Vuur","111:3:2"]]] },
+        { t: 'De laatste drie', d: 'ه و ي', x: ['De ه is een gewone, zachte h. Dat is een andere letter dan de scherpe ح.', 'De و en ي zijn soms een medeklinker (w, j) en soms een lange klinker (ū, ī).', 'Daarnaast is er de <b>hamza</b> (ء): een korte stop in je keel, zoals tussen de twee e\'s in beëindigen.'],
+          a: [['ه', 'hā', 'zachte h van huis', ["هُوَ","huwa","Hij","112:1:2"]], ['و', 'wāw', 'w met ronde lippen, of lange ū', ["وَلَمْ","walam","en niet","112:3:3"]], ['ي', 'yā', 'j van ja, of lange ī', ["يَلِدْ","yalid","Hij verwekt","112:3:2"]]] },
+        { t: 'De tekens bij de letters', d: 'Korte klinkers en verdubbeling', x: ['De korte klinkers zijn kleine tekens boven of onder de letter.', 'Een dubbel teken aan het eind geeft een extra n: -an, -in, -un.'],
+          l: [['Fatḥa: a', 'بَ'], ['Kasra: i', 'بِ'], ['Ḍamma: u', 'بُ'], ['Sukūn: geen klinker', 'بْ'], ['Shadda: dubbele letter', 'بّ'], ['Tanwīn: -un', 'بٌ']],
+          w: [["قُلْ","qul","zeg: ḍamma en sukūn","112:1:1"], ["رَبِّ","rabbi","de Heer: shadda en kasra","1:2:3"], ["أَحَدٌ","aḥadun","één: tanwīn aan het eind","112:1:4"]],
+          q: [['Hoe klinkt بِ?', ['bi', 'ba', 'bu'], 'Een streepje eronder is een i.'], ['Hoe klinkt بُ?', ['bu', 'ba', 'bi'], 'Het krulletje is een u.'], ['Hoe klinkt بَ?', ['ba', 'bi', 'bu'], 'Een streepje erboven is een a.'], ['Wat doet een shadda (ّ)?', ['Hij verdubbelt de letter', 'Hij maakt de klinker lang', 'Hij laat de letter wegvallen'], 'Zoals de dubbele b in rabbi.'], ['Wat betekent een sukūn (ْ)?', ['Er volgt geen klinker', 'Je moet stoppen', 'Er volgt een n'], 'Je zegt alleen de medeklinker.'], ['Hoe klinkt بٌ?', ['bun', 'bu', 'ban'], 'Een dubbele u geeft een n-klank.']] }
+      ];
+
       const COURSE = {
+        letters: { label: 'Letters', icon: '🔡', lessons: COURSE_LETTERS, intro: 'Leer eerst de Arabische letters lezen.' },
         words: { label: 'Woorden', icon: '🔤', lessons: COURSE_WORDS, intro: 'Eerst de woordjes die je het vaakst tegenkomt.' },
         tajweed: { label: 'Tajweed', icon: '🎨', lessons: COURSE_TAJWEED, intro: 'Leer de regels voor een mooie en juiste uitspraak.' },
         grammar: { label: 'Grammatica', icon: '🧱', lessons: COURSE_GRAMMAR, intro: 'Begrijp hoe een Arabische zin in elkaar zit.' }
       };
       const COURSE_PARTS = { 1: 'Deel 1 • De kleine woorden', 2: 'Deel 2 • Namen en begrippen', 3: 'Deel 3 • Werkwoorden' };
       const PASS = 80;
-      const course = { track: 'words', idx: 0, view: 'learn', qs: [], qi: 0, good: 0, answered: false };
+      const course = { track: 'letters', idx: 0, view: 'learn', qs: [], qi: 0, good: 0, answered: false };
       const courseScore = (tr, i) => (progress.course && progress.course[`${tr}-${i}`]) || 0;
 
       const TJ_RULES = {
@@ -3312,7 +3501,53 @@ Van|de djinns|en de mensen`,
         wordAudio.play().catch((err) => { if (err.name !== 'AbortError') showToast('Kon dit woord niet afspelen.', 'error'); });
       }
 
+      // Slim herhalen: geleerde woorden komen terug na 1, 3, 7, 14 en 30 dagen
+      const REVIEW_DAYS = [1, 3, 7, 14, 30];
+      const COURSE_WORD_INDEX = {};
+      COURSE_WORDS.forEach((l) => l.w.forEach((w) => { COURSE_WORD_INDEX[w[1]] = { w, l }; }));
+      const dayPlus = (n) => new Date(new Date(todayStr()).getTime() + n * 86400000).toISOString().slice(0, 10);
+      const dueWords = () => Object.keys(progress.review || {}).filter((t) => COURSE_WORD_INDEX[t] && progress.review[t].d <= todayStr());
+      function noteReview(t, ok) {
+        const old = (progress.review || {})[t];
+        // Binnen dezelfde dag vaker oefenen schuift het woord niet verder op
+        if (ok && old && old.d > todayStr()) return;
+        const box = ok ? Math.min(old ? old.b + 1 : 0, REVIEW_DAYS.length - 1) : 0;
+        progress.review = { ...(progress.review || {}), [t]: { b: box, d: dayPlus(REVIEW_DAYS[box]) } };
+      }
+      function startReview() {
+        pausePlayback();
+        const due = shuffled(dueWords()).slice(0, 12);
+        if (!due.length) return;
+        Object.assign(course, { track: 'words', review: true, view: 'quiz', qi: 0, good: 0, qs: due.map((t, i) => wordQuestion(COURSE_WORD_INDEX[t].w, COURSE_WORD_INDEX[t].l, i)) });
+        openModal('modal-course');
+        renderCourseLesson();
+      }
+      function wordQuestion(w, l, i) {
+        const pool = l.w.filter((x) => x[2] !== w[2]);
+        if (i % 2 === 0) return { q: w[0], sub: w[1], big: true, opts: shuffled([w, ...shuffled(pool).slice(0, 3)].map((x) => x[2])), ans: w[2], word: w[1], loc: w[4] };
+        const near = pool.map((x) => ({ x, d: editDistance(w[1], x[1]) + Math.random() })).sort((a, b) => a.d - b.d).slice(0, 3).map((o) => o.x);
+        return { q: `Welk woord betekent: ${w[2]}?`, opts: shuffled([w, ...near].map((x) => x[0])), ans: w[0], arOpts: true, exp: `Je zegt: ${w[1]}.`, word: w[1], loc: w[4] };
+      }
+      function oddOneOut(l) {
+        const other = shuffled(COURSE_WORDS.filter((x) => x !== l && x.p === l.p))[0], odd = shuffled(other.w)[0];
+        return { q: 'Welk woord hoort er niet bij?', opts: shuffled([odd, ...shuffled(l.w).slice(0, 3)].map((x) => x[0])), ans: odd[0], arOpts: true, exp: `${odd[1]} betekent: ${odd[2]}. De andere horen bij: ${l.t}.` };
+      }
+      function letterQuestions(l) {
+        const all = COURSE_LETTERS.flatMap((x) => x.a || []);
+        return shuffled(l.a.flatMap((x) => {
+          const near = shuffled([...l.a, ...l.a, ...all].filter((y) => y[0] !== x[0]));
+          const others = [...new Map(near.map((y) => [y[0], y])).values()];
+          return [
+            { q: x[0], big: true, sub: 'Welke letter is dit?', opts: shuffled([x, ...others.slice(0, 3)].map((y) => `${y[1]}: ${y[2]}`)), ans: `${x[1]}: ${x[2]}` },
+            { q: `Welk woord begint met ${x[1]}?`, opts: shuffled([x, ...others.slice(0, 3)].map((y) => y[3][0])), ans: x[3][0], arOpts: true, exp: `${x[3][1]} (${x[3][2]}) begint met ${x[0]}.`, loc: x[3][3] }
+          ];
+        })).slice(0, 8);
+      }
+
       function renderCourse() {
+        const due = dueWords().length, rb = document.getElementById('btn-course-review');
+        rb.classList.toggle('hidden', !due);
+        rb.textContent = `🔁 Herhaal ${due > 12 ? '12 van ' : ''}${due} ${due === 1 ? 'woord' : 'woorden'}`;
         const tr = COURSE[course.track], ls = tr.lessons;
         document.querySelectorAll('.course-tab').forEach((b) => {
           const act = b.dataset.track === course.track;
@@ -3354,7 +3589,7 @@ Van|de djinns|en de mensen`,
 
       function openCourse(track, i) {
         pausePlayback();
-        Object.assign(course, { track, idx: i, view: 'learn' });
+        Object.assign(course, { track, idx: i, view: 'learn', review: false });
         openModal('modal-course');
         renderCourseLesson();
       }
@@ -3380,6 +3615,20 @@ Van|de djinns|en de mensen`,
         return row;
       }
 
+      function letterCard([ch, name, sound, w]) {
+        const box = document.createElement('div'), joins = !'ادذرزو'.includes(ch);
+        const forms = [['los', ch], ['begin', joins ? `${ch}ـ` : ch], ['midden', joins ? `ـ${ch}ـ` : `ـ${ch}`], ['eind', `ـ${ch}`]];
+        box.className = 'p-3.5 rounded-2xl border bg-white dark:bg-slate-800 border-stone-200 dark:border-slate-700 space-y-2.5';
+        box.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="arabic-text text-4xl font-bold text-emeraldDeep dark:text-emerald-300 w-14 text-center shrink-0" style="line-height:1.6" lang="ar">${ch}</span>
+            <div class="min-w-0"><p class="text-base font-extrabold">${esc(name)}</p><p class="text-xs text-inkMuted dark:text-slate-400">${esc(sound)}</p></div>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 text-center" dir="rtl">${forms.map(([k, f]) => `<div class="rounded-lg bg-parchment dark:bg-slate-900 py-1"><span class="arabic-text text-xl font-bold block" style="line-height:1.7" lang="ar">${f}</span><span class="text-[11px] text-inkMuted dark:text-slate-400">${k}</span></div>`).join('')}</div>`;
+        box.appendChild(courseWordRow(w, 0, 'letters'));
+        return box;
+      }
+
       function tajweedExample(e) {
         const [ref, rule, nl] = e, [ch, n] = ref.split(':').map(Number);
         const box = document.createElement('div');
@@ -3402,8 +3651,8 @@ Van|de djinns|en de mensen`,
 
       function renderCourseLesson() {
         const l = COURSE[course.track].lessons[course.idx];
-        document.getElementById('course-title').textContent = l.t;
-        document.getElementById('course-sub').textContent = `${COURSE[course.track].label} • les ${course.idx + 1}`;
+        document.getElementById('course-title').textContent = course.review ? 'Herhalen' : l.t;
+        document.getElementById('course-sub').textContent = course.review ? "Woorden die je al leerde" : `${COURSE[course.track].label} • les ${course.idx + 1}`;
         const body = document.getElementById('course-body'), btn = document.getElementById('course-action');
         body.innerHTML = '';
         body.scrollTop = 0;
@@ -3424,7 +3673,8 @@ Van|de djinns|en de mensen`,
             body.appendChild(t);
           }
           const h = document.createElement('h3');
-          h.className = 'text-xs font-extrabold uppercase tracking-wider text-goldWarm pt-1';
+          (l.a || []).forEach((x) => body.appendChild(letterCard(x)));
+          h.className = `text-xs font-extrabold uppercase tracking-wider text-goldWarm pt-1 ${l.a ? "hidden" : ""}`;
           h.textContent = course.track === 'words' ? 'De woorden' : 'Voorbeelden uit de Koran';
           body.appendChild(h);
           (l.w || []).forEach((r, i) => body.appendChild(courseWordRow(r, i, course.track)));
@@ -3460,6 +3710,7 @@ Van|de djinns|en de mensen`,
               course.answered = true;
               const ok = o === q.ans;
               if (ok) course.good++;
+              if (q.word) { noteReview(q.word, ok); saveProgress(); }
               if (ok && q.word && !progress.vocab[q.word]) {
                 const first = !(q.word in progress.vocab);
                 progress.vocab[q.word] = true;
@@ -3482,6 +3733,11 @@ Van|de djinns|en de mensen`,
         }
 
         const pct = Math.round((course.good / course.qs.length) * 100), ok = pct >= PASS;
+        if (course.review) {
+          body.innerHTML = `<div class="text-center py-6 space-y-3"><p class="text-5xl">🔁</p><p class="text-xl font-extrabold">${course.good} van ${course.qs.length} goed</p><p class="text-sm text-inkMuted dark:text-slate-400">Goede woorden komen later terug. Foute woorden zie je morgen weer.</p></div>`;
+          btn.textContent = 'Klaar'; btn.onclick = closeCourse;
+          return;
+        }
         const last = course.idx + 1 >= COURSE[course.track].lessons.length;
         body.innerHTML = `<div class="text-center py-6 space-y-3"><p class="text-5xl">${ok ? '🎉' : '💪'}</p>
           <p class="text-xl font-extrabold">${course.good} van ${course.qs.length} goed</p>
@@ -3497,12 +3753,9 @@ Van|de djinns|en de mensen`,
         const l = COURSE[course.track].lessons[course.idx];
         pausePlayback();
         if (course.track === 'words') {
-          course.qs = shuffled(l.w).slice(0, 8).map((w, i) => {
-            const others = shuffled(l.w.filter((x) => x[2] !== w[2])).slice(0, 3);
-            return i % 2
-              ? { q: `Welk woord betekent: ${w[2]}?`, opts: shuffled([w, ...others].map((x) => x[0])), ans: w[0], arOpts: true, exp: `Je zegt: ${w[1]}.`, word: w[1], loc: w[4] }
-              : { q: w[0], sub: w[1], big: true, opts: shuffled([w, ...others].map((x) => x[2])), ans: w[2], word: w[1], loc: w[4] };
-          });
+          course.qs = [...shuffled(l.w).slice(0, 8).map((w, i) => wordQuestion(w, l, i)), oddOneOut(l), oddOneOut(l)];
+        } else if (l.a) {
+          course.qs = letterQuestions(l);
         } else {
           course.qs = shuffled(l.q).map(([q, opts, exp]) => ({ q, ans: opts[0], opts: shuffled(opts), exp }));
         }
@@ -3512,6 +3765,7 @@ Van|de djinns|en de mensen`,
 
       function finishCourseQuiz() {
         course.view = 'result';
+        if (course.review) { addXP(15, 'Woorden herhaald!'); return; }
         const key = `${course.track}-${course.idx}`, pct = Math.round((course.good / course.qs.length) * 100);
         const before = courseScore(course.track, course.idx);
         progress.course = { ...(progress.course || {}), [key]: Math.max(before, pct) };
@@ -3519,6 +3773,13 @@ Van|de djinns|en de mensen`,
       }
 
       document.querySelectorAll('.course-tab').forEach((b) => { b.onclick = () => { course.track = b.dataset.track; renderCourse(); }; });
+      document.getElementById('btn-course-review').onclick = startReview;
+      document.querySelectorAll('.face-btn').forEach((b) => { b.onclick = () => {
+        progress.cardFace = b.dataset.face;
+        saveProgress(); renderFaceButtons();
+        if (state.mode === 'puzzle') renderPuzzleBoard();
+        if (state.mode === 'fill' && state.fillWords.length) renderFillStep();
+      }; });
       document.getElementById('btn-close-course').onclick = closeCourse;
       document.getElementById('modal-course').addEventListener('click', (e) => { if (e.target.id === 'modal-course') closeCourse(); });
       document.getElementById('btn-tajweed').onclick = () => { progress.tajweedColors = !progress.tajweedColors; saveProgress(); pausePlayback(); renderSurahModule(); };
@@ -3705,24 +3966,8 @@ Van|de djinns|en de mensen`,
       // Puzzel / Fill / Quiz / Memory knoppen
       document.getElementById('btn-puzzle-listen').onclick = () => startPlayback();
       document.getElementById('btn-puzzle-reset').onclick = setupPuzzleChunk;
-      document.getElementById('btn-puzzle-hint').onclick = () => {
-        const w = state.puzzleChunks[state.puzzleChunkIdx] || [];
-        const need = w[state.puzzleSelected.length];
-        if (!need) return;
-        const used = new Set(state.puzzleSelected.map((t) => t.id));
-        const m = state.puzzleTokens.find((t) => !used.has(t.id) && t.word === need);
-        if (m) { state.puzzleSelected.push(m); renderPuzzleBoard(); }
-      };
-      document.getElementById('btn-puzzle-check').onclick = () => {
-        const exp = (state.puzzleChunks[state.puzzleChunkIdx] || []).join(' ');
-        const act = state.puzzleSelected.map((t) => t.word).join(' ');
-        const fb = document.getElementById('puzzle-feedback'); fb.classList.remove('hidden');
-        if (act === exp) {
-          fb.className = 'rounded-2xl p-3 text-sm font-bold text-center bg-emeraldSoft text-emeraldDeep';
-          if (state.puzzleChunkIdx < state.puzzleChunks.length - 1) { fb.textContent = 'Deel goed!'; document.getElementById('btn-puzzle-next-chunk').classList.remove('hidden'); }
-          else { fb.textContent = 'Uitstekend! 🎉'; addXP(20, 'Woordpuzzel!'); markStep('puzzle'); }
-        } else { fb.className = 'rounded-2xl p-3 text-sm font-bold text-center bg-rose-50 text-rose-800'; fb.textContent = 'Nog niet helemaal juist.'; }
-      };
+      document.getElementById('btn-puzzle-hint').onclick = puzzleHint;
+      document.getElementById('btn-puzzle-check').onclick = puzzleCheck;
       document.getElementById('btn-puzzle-next-chunk').onclick = () => { state.puzzleChunkIdx++; setupPuzzleChunk(); };
       document.getElementById('btn-fill-listen').onclick = () => startPlayback();
       document.getElementById('btn-fill-next').onclick = initFillView;
@@ -3799,8 +4044,8 @@ Van|de djinns|en de mensen`,
       document.getElementById('btn-builder-audio').onclick = () => playOneShotAyah(BUILDER_TASKS[state.builderIdx % BUILDER_TASKS.length].globalAyah);
       document.getElementById('btn-builder-next').onclick = () => { state.builderIdx += 1; renderBuilder(); };
 
-      document.getElementById('btn-radar-audio').onclick = () => playOneShotAyah(RADAR_VERSES[state.radarIdx % RADAR_VERSES.length].globalAyah);
-      document.getElementById('btn-radar-next').onclick = () => { state.radarIdx += 1; renderRadar(); };
+      document.getElementById('btn-radar-audio').onclick = () => { const r = state.radar, g = r && globalAyahOf(r.num, r.n); if (g) playOneShotAyah(g); else showToast('Kon audio niet afspelen.', 'error'); };
+      document.getElementById('btn-radar-next').onclick = newRadarVerse;
 
       // Bibliotheek Modal
       function renderLibraryList() {
