@@ -120,6 +120,16 @@
       input, select { font-size: 16px !important; } /* voorkomt inzoomen op iPhone */
     }
 
+    /* Tajweed-kleuren */
+    .tj-on { color: #1F2937 !important; }
+    html.dark .tj-on { color: #F1F5F9 !important; }
+    .tj-g { color: #15803D; } .tj-i { color: #7E22CE; } .tj-w { color: #A16207; } .tj-k { color: #C2410C; }
+    .tj-q { color: #0E7490; } .tj-l { color: #1D4ED8; } .tj-m { color: #DC2626; } .tj-n { color: #DB2777; }
+    .tj-o { color: #9D174D; } .tj-p { color: #7F1D1D; } .tj-s { color: #8B9099; }
+    html.dark .tj-g { color: #4ADE80; } html.dark .tj-i { color: #C084FC; } html.dark .tj-w { color: #FACC15; } html.dark .tj-k { color: #FB923C; }
+    html.dark .tj-q { color: #22D3EE; } html.dark .tj-l { color: #60A5FA; } html.dark .tj-m { color: #F87171; } html.dark .tj-n { color: #F472B6; }
+    html.dark .tj-o { color: #FDA4AF; } html.dark .tj-p { color: #FECACA; } html.dark .tj-s { color: #94A3B8; }
+
     .wl-hidden { filter: blur(7px); user-select: none; }
 
     /* Woord dat nu gereciteerd wordt */
@@ -196,7 +206,10 @@
           <span>📖</span><span>Les</span>
         </button>
         <button data-main="words" type="button" class="main-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
-          <span>✨</span><span>Top 100 Kernwoorden</span>
+          <span>✨</span><span>Kernwoorden</span>
+        </button>
+        <button data-main="course" type="button" class="main-nav-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
+          <span>🎓</span><span>Cursus</span>
         </button>
       </div>
 
@@ -393,6 +406,11 @@
           </div>
           <div id="listen-arabic-wrap" class="mb-4 text-center">
             <p id="listen-arabic" class="arabic-text text-3xl sm:text-4xl text-emeraldDeep dark:text-emerald-300 font-bold"></p>
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+              <button id="btn-tajweed" type="button">🎨 Tajweed-kleuren</button>
+              <a id="link-corpus" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-bold border bg-parchment dark:bg-slate-800 border-stone-200 dark:border-slate-700">🧱 Grammatica (Engels) ↗</a>
+            </div>
+            <div id="tajweed-legend" class="hidden flex flex-wrap justify-center gap-1.5 mt-3"></div>
           </div>
           <div class="bg-parchment dark:bg-slate-800/80 rounded-2xl p-4 sm:p-6 border border-stone-200/80 dark:border-slate-700 text-center">
             <p class="text-[10px] uppercase tracking-widest font-bold text-goldWarm mb-1.5">Uitspraak (Fonetisch)</p>
@@ -820,10 +838,42 @@
       </section>
     </div>
 
+    <!-- ===================================================================
+         HOOFDMODULE 3: CURSUS (WOORDEN, TAJWEED, GRAMMATICA)
+         =================================================================== -->
+    <div id="module-course" class="hidden space-y-3 fade-in">
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-card border border-stone-200/70 dark:border-slate-800 space-y-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-emeraldDeep dark:text-emerald-400">🎓 Cursus</h2>
+          <p id="course-intro" class="text-xs text-inkMuted dark:text-slate-400"></p>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button data-track="words" type="button" class="course-tab">Woorden</button>
+          <button data-track="tajweed" type="button" class="course-tab">Tajweed</button>
+          <button data-track="grammar" type="button" class="course-tab">Grammatica</button>
+        </div>
+        <div>
+          <p id="course-progress-text" class="text-xs font-bold mb-1.5"></p>
+          <div class="w-full h-2.5 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden"><div id="course-bar" class="h-full bg-goldWarm rounded-full transition-all duration-500" style="width:0%"></div></div>
+        </div>
+      </section>
+      <div id="course-list" class="space-y-2.5"></div>
+      <section class="rounded-2xl p-4 bg-parchment dark:bg-slate-900 border border-stone-200/70 dark:border-slate-800 text-xs text-inkMuted dark:text-slate-400 space-y-2">
+        <h3 class="font-extrabold text-ink dark:text-slate-200">Verder leren en bronnen</h3>
+        <p>De lesteksten zijn geschreven door Claude (AI) en nog niet door een kenner nagekeken. Leer de uitspraak ook bij een docent: die hoort wat een app niet hoort.</p>
+        <ul class="space-y-1.5 list-disc pl-4">
+          <li><a class="underline font-bold" href="https://corpus.quran.com/wordbyword.jsp" target="_blank" rel="noopener">Quranic Arabic Corpus</a>: grammatica en wortel van elk woord (Engels)</li>
+          <li><a class="underline font-bold" href="https://arabic101.org" target="_blank" rel="noopener">Arabic101</a>: boeken en video's over Tajweed en veelgebruikte woorden (Engels)</li>
+          <li><a class="underline font-bold" href="https://www.quranicwords.com" target="_blank" rel="noopener">Quranic Words</a>: woordenboek van de Koran (Engels)</li>
+          <li><a class="underline font-bold" href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>: Tajweed-kleuren en woordaudio</li>
+        </ul>
+      </section>
+    </div>
+
   </main>
 
   <!-- ==================== MOBIELE ONDERBALK NAVIGATIE ==================== -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-stone-200 dark:border-slate-800 px-3 py-2 grid grid-cols-3 gap-2">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-stone-200 dark:border-slate-800 px-3 py-2 grid grid-cols-4 gap-1.5">
     <button data-main="path" type="button" class="main-nav-btn py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
       <span>🧭</span><span>Leerpad</span>
     </button>
@@ -833,7 +883,30 @@
     <button data-main="words" type="button" class="main-nav-btn py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
       <span>✨</span><span>Woorden</span>
     </button>
+    <button data-main="course" type="button" class="main-nav-btn py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+      <span>🎓</span><span>Cursus</span>
+    </button>
   </nav>
+
+  <!-- ==================== MODAL: CURSUSLES ==================== -->
+  <div id="modal-course" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="course-title">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full shadow-2xl border border-stone-200 dark:border-slate-700 flex flex-col" style="max-height:88vh;max-height:88dvh">
+      <div class="p-4 pb-3 space-y-3 border-b border-stone-200 dark:border-slate-700">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p id="course-sub" class="text-[11px] font-extrabold uppercase tracking-wider text-goldWarm"></p>
+            <h2 id="course-title" class="text-lg font-extrabold"></h2>
+          </div>
+          <button id="btn-close-course" type="button" class="shrink-0 w-11 h-11 rounded-xl bg-stone-100 dark:bg-slate-800 font-bold" aria-label="Sluiten">✕</button>
+        </div>
+        <div class="w-full h-1.5 bg-stone-200 dark:bg-slate-800 rounded-full overflow-hidden"><div id="course-quizbar" class="h-full bg-emeraldDeep dark:bg-emerald-500 transition-all duration-300" style="width:0%"></div></div>
+      </div>
+      <div id="course-body" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-4 pt-3 border-t border-stone-200 dark:border-slate-700">
+        <button id="course-action" type="button" class="w-full py-3.5 rounded-2xl bg-emeraldDeep hover:bg-emeraldHover text-white font-extrabold text-sm transition"></button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL: VERS OP HET LEERPAD ==================== -->
   <div id="modal-node" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
@@ -1843,7 +1916,7 @@ Van|de djinns|en de mensen`,
             const dutch = row ? row[i] : COMMON_NL[t];
             out.push({
               v: unit.num ? v.verse_number : (phraseOf[i] || 1), a: w.text_uthmani, t,
-              m: dutch || ((w.translation && w.translation.text) || '').trim(), en: !dutch, u: w.audio_url
+              m: dutch || ((w.translation && w.translation.text) || '').trim(), en: !dutch, u: w.audio_url, loc: `${unit.num || 2}:${v.verse_number}:${i + 1}`
             });
           });
         });
@@ -1886,7 +1959,7 @@ Van|de djinns|en de mensen`,
         src.forEach((w) => {
           const k = w.t || w.a;
           let e = map.get(k);
-          if (!e) { e = { k, a: w.a, t: w.t, u: w.u, en: w.en, m: [], vs: [], n: 0 }; map.set(k, e); }
+          if (!e) { e = { k, a: w.a, t: w.t, u: w.u, loc: w.loc, en: w.en, m: [], vs: [], n: 0 }; map.set(k, e); }
           e.n++;
           if (!e.m.some((x) => x.toLowerCase() === w.m.toLowerCase())) e.m.push(w.m);
           if (!e.vs.includes(w.v)) e.vs.push(w.v);
@@ -1914,10 +1987,11 @@ Van|de djinns|en de mensen`,
           const where = `${unit.unitLabel.toLowerCase()} ${e.vs.slice(0, 5).join(', ')}${e.vs.length > 5 ? '…' : ''}${e.n > 1 ? ` • ${e.n}x` : ''}`;
           row.innerHTML = `
             <button type="button" class="wl-play shrink-0 w-11 h-11 rounded-xl bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300" aria-label="Luister naar ${esc(e.t)}">🔊</button>
-            <button type="button" class="wl-text flex-1 min-w-0 text-left">
+            <div class="flex-1 min-w-0"><button type="button" class="wl-text w-full text-left">
               <span class="block text-sm font-extrabold break-words ${wl.hide ? 'wl-hidden' : ''}">${esc(e.m.slice(0, 3).join(' / '))}${e.en ? ' <span class="text-[9px] font-bold px-1 rounded bg-stone-200 dark:bg-slate-700">EN</span>' : ''}</span>
               <span class="block text-xs text-inkMuted dark:text-slate-400 break-words">${esc(e.t)} • ${esc(where)}</span>
             </button>
+            <a href="https://corpus.quran.com/wordmorphology.jsp?location=(${e.loc})" target="_blank" rel="noopener" class="inline-block py-1 text-[11px] font-bold underline text-inkMuted dark:text-slate-400" aria-label="Grammatica van ${esc(e.t)} (Engels)">Grammatica ↗</a></div>
             <span class="arabic-text text-2xl text-emeraldDeep dark:text-emerald-300 font-bold shrink-0" style="line-height:1.7" lang="ar">${esc(e.a)}</span>
             <button type="button" class="wl-know shrink-0 w-11 h-11 rounded-xl border-2 font-extrabold ${isKnown ? 'bg-goldWarm border-goldWarm text-amber-950' : 'border-stone-300 dark:border-slate-600 text-transparent'}" aria-pressed="${isKnown}" aria-label="Ik ken ${esc(e.t)}">✓</button>`;
           row.querySelector('.wl-play').onclick = () => {
@@ -2260,6 +2334,7 @@ Van|de djinns|en de mensen`,
         // Alleen echte woorden tellen mee voor het meelopen; losse pauzetekens niet
         if (state.activeSeg) listenAr.innerHTML = v.arabic.split(/\s+/).filter(Boolean).map((w) => (isArabicWord(w) ? `<span class="ar-word">${esc(w)}</span>` : `<span>${esc(w)}</span>`)).join(' ');
         else listenAr.textContent = v.arabic;
+        renderTajweedText();
         document.getElementById('listen-phonetic').textContent = v.phonetic;
         document.getElementById('listen-translation').textContent = `“${v.translation}”`;
         document.getElementById('listen-tajweed-wrap').classList.toggle('hidden', !v.tajweed);
@@ -2932,6 +3007,523 @@ Van|de djinns|en de mensen`,
       }
 
       /* =====================================================================
+         8b. CURSUS (WOORDEN, TAJWEED, GRAMMATICA) & TAJWEED-KLEUREN
+         Lesteksten zijn zelf geschreven; opbouw geïnspireerd op de bronnen onderaan de Cursus-tab.
+         ===================================================================== */
+      const COURSE_WORDS = [
+        { p: 1, t: "Aanwijzen en verwijzen", d: "dit, dat, degene die: de woordjes waarmee een vers ergens naar wijst", c: 3.5, w: [["هَـٰذَا","hādhā","dit, deze (mannelijk)",190,"2:25:20"],["هَـٰذِهِ","hādhihi","dit, deze (vrouwelijk)",46,"2:35:14"],["ذَٰلِكَ","dhālika","dat, die (mannelijk)",280,"2:2:1"],["تِلْكَ","til'ka","dat, die (vrouwelijk)",28,"2:111:11"],["هَـٰٓؤُلَآءِ","hāulāi","dezen, deze mensen",41,"2:31:12"],["أُو۟لَـٰٓئِكَ","ulāika","zij, diegenen",204,"2:5:1"],["ٱلَّذِى","alladhī","degene die (mannelijk)",283,"2:17:3"],["ٱلَّتِى","allatī","degene die (vrouwelijk)",57,"2:24:8"],["ٱلَّذِينَ","alladhīna","degenen die",974,"1:7:2"],["مَن","man","wie, degene die",627,"2:8:3"]] },
+        { p: 1, t: "Ontkennen en uitzonderen", d: "niet, geen, behalve: zo ontkent of beperkt de Koran iets", c: 9.5, w: [["لَا","lā","niet, geen",1626,"2:2:3"],["مَا","mā","niet (of: wat)",1656,"2:17:8"],["لَمْ","lam","niet (over het verleden)",210,"2:6:8"],["لَن","lan","nooit, zeker niet",81,"2:55:4"],["۞ لَّيْسَ","laysa","is niet",47,"2:177:1"],["غَيْرِ","ghayri","anders dan, zonder",69,"1:7:5"],["إِلَّآ","illā","behalve",662,"2:9:7"],["بَل","bal","nee, integendeel",127,"2:88:4"],["كَلَّا ۚ","kallā","nee, zeker niet!",33,"19:79:1"],["دُونِ","dūni","buiten, naast",83,"2:23:16"]] },
+        { p: 1, t: "Vragen stellen", d: "De Koran stelt veel vragen om je te laten nadenken", c: 9.8, w: [["هَلْ","hal","vraagwoord: is het zo dat...?",66,"2:210:1"],["مَاذَآ","mādhā","wat?",22,"2:26:24"],["كَيْفَ","kayfa","hoe?",62,"2:28:1"],["أَيْنَ","ayna","waar?",14,"2:148:7"],["أَنَّىٰ","annā","hoe kan het dat?",32,"2:223:6"],["مَتَىٰ","matā","wanneer?",9,"2:214:23"],["أَيَّانَ","ayyāna","wanneer (de Laatste Dag)?",6,"7:187:4"],["كَمْ","kam","hoeveel?",12,"2:211:4"],["لِمَ","lima","waarom?",15,"3:65:3"],["أَىُّ","ayyu","welke?",5,"6:19:2"]] },
+        { p: 1, t: "Plaats en richting", d: "in, van, naar, op: voorzetsels maken het volgende woord meestal een -i", c: 16.8, w: [["فِى","fī","in",1218,"2:10:1"],["مِن","min","van, uit",2366,"2:4:8"],["إِلَىٰ","ilā","naar, tot",432,"2:14:9"],["عَلَىٰ","ʿalā","op, over",710,"2:5:2"],["عَن","ʿan","van (weg), over",223,"2:48:6"],["مَعَ","maʿa","met, samen met",58,"2:43:6"],["بَيْنَ","bayna","tussen",70,"2:66:4"],["عِندَ","ʿinda","bij",98,"2:54:19"],["بَعْدَ","baʿda","na",136,"2:120:19"],["قَبْلَ","qabla","voor, eerder",115,"4:159:8"],["فَوْقَ","fawqa","boven",13,"3:55:16"],["تَحْتَ","taḥta","onder",4,"20:6:11"]] },
+        { p: 1, t: "Nadruk en voorwaarde", d: "voorwaar, als, wanneer: ze zetten de toon van een zin", c: 21.1, w: [["إِنَّ","inna","voorwaar",761,"2:6:1"],["أَنَّ","anna","dat",142,"2:25:6"],["أَن","an","dat, om te",519,"2:26:5"],["إِن","in","als, indien",603,"2:23:18"],["لَوْ","law","als (maar het is niet zo)",185,"2:96:11"],["إِذَآ","idhā","wanneer",411,"2:156:2"],["إِذْ","idh","toen",225,"2:131:1"],["قَدْ","qad","al, werkelijk",120,"2:60:14"],["لَقَدْ","laqad","voorzeker",176,"3:164:1"],["إِنَّمَا","innamā","slechts, alleen",113,"2:11:9"],["لَعَلَّكُمْ","laʿallakum","opdat jullie",59,"2:21:10"]] },
+        { p: 1, t: "Verbinden", d: "en, of, daarna: hiermee hangen zinnen aan elkaar", c: 22.9, w: [["ثُمَّ","thumma","daarna",337,"2:28:7"],["أَوْ","aw","of",264,"2:19:1"],["أَمْ","am","of (in een vraag)",110,"2:6:7"],["حَتَّىٰ","ḥattā","totdat",142,"2:55:7"],["وَلَـٰكِن","walākin","maar",110,"2:12:5"],["كَمَآ","kamā","zoals",59,"2:13:5"],["كَذَٰلِكَ","kadhālika","zo, op die manier",121,"2:73:4"],["فَلَمَّآ","falammā","toen",132,"2:17:6"],["أَمَّا","ammā","wat betreft",58,"6:143:14"],["لَوْلَا","lawlā","ware het niet, waarom niet",62,"2:118:5"]] },
+        { p: 1, t: "Hij, jij, wij", d: "Persoonlijke voornaamwoorden, los en vast aan 'voor' (la-)", c: 25.9, w: [["هُوَ","huwa","hij",436,"2:29:1"],["هِىَ ۚ","hiya","zij (enkelvoud)",57,"2:68:8"],["هُمْ","hum","zij (meervoud)",316,"2:4:11"],["أَنتَ","anta","jij",69,"2:32:10"],["أَنتُمْ","antum","jullie",116,"2:85:2"],["أَنَا۠","anā","ik",49,"2:258:21"],["نَحْنُ","naḥnu","wij",80,"2:11:10"],["لَهُۥ","lahu","voor hem",298,"2:102:62"],["لَهُمْ","lahum","voor hen",366,"2:11:3"],["لَكَ ۖ","laka","voor jou",69,"2:30:22"],["لَّكُمْ ۖ","lakum","voor jullie",311,"2:22:17"],["لَنَآ","lanā","voor ons",83,"2:32:5"],["لِى","lī","voor mij",59,"2:152:4"]] },
+        { p: 2, t: "Namen van Allah", d: "Veel verzen eindigen met een of twee van deze Namen", c: 29.8, w: [["ٱللَّهُ","l-lahu","Allah",2357,"2:7:2"],["رَبِّ","rabbi","Heer",127,"1:2:3"],["ٱلرَّحْمَـٰنِ","l-raḥmāni","de Erbarmer",39,"1:1:3"],["ٱلرَّحِيمِ","l-raḥīmi","de Meest Barmhartige",93,"1:1:4"],["غَفُورٌۭ","ghafūrun","Vergevensgezind",62,"2:173:24"],["ٱلْعَزِيزُ","l-ʿazīzu","de Almachtige",69,"2:129:15"],["ٱلْحَكِيمُ","l-ḥakīmu","de Alwijze",68,"2:32:12"],["ٱلْعَلِيمُ","l-ʿalīmu","de Alwetende",127,"2:32:11"],["ٱلسَّمِيعُ","l-samīʿu","de Alhorende",38,"2:127:13"],["بَصِيرٌۢ","baṣīrun","Alziend",31,"2:96:23"],["قَدِيرٌۭ","qadīrun","Almachtig, tot alles in staat",37,"2:20:25"],["خَبِيرٌۭ","khabīrun","van alles op de hoogte",29,"2:234:25"]] },
+        { p: 2, t: "Eigenschappen", d: "Bijvoeglijke woorden staan in het Arabisch achter het naamwoord", c: 30.5, w: [["عَظِيمٌۭ","ʿaẓīmun","geweldig",71,"2:7:12"],["كَبِيرٌۭ ۖ","kabīrun","groot",25,"2:217:10"],["كَثِيرًۭا","kathīran","veel",49,"2:26:31"],["قَلِيلًۭا","qalīlan","weinig",63,"2:41:16"],["مُّبِينٌ","mubīnun","duidelijk",97,"2:168:16"],["أَلِيمٌۢ","alīmun","pijnlijk",66,"2:10:9"],["خَيْرٌۭ","khayrun","goed, beter",115,"2:54:17"],["كَرِيمٌۭ","karīmun","edel, vrijgevig",20,"8:4:11"],["شَدِيدٌۭ ۗ","shadīdun","streng, hevig",19,"3:4:14"],["قَرِيبٌ ۖ","qarībun","dichtbij",14,"2:186:6"]] },
+        { p: 2, t: "Profeten en bekende namen", d: "Zoals deze app ze schrijft: Moesa, 'Isa, Ibraahiem", c: 31, w: [["مُوسَىٰٓ","mūsā","Moesa (Mozes)",105,"2:51:3"],["عِيسَى","ʿīsā","'Isa (Jezus)",12,"2:87:10"],["إِبْرَٰهِـۧمَ","ib'rāhīma","Ibraahiem (Abraham)",58,"2:124:3"],["نُوحٍۢ","nūḥin","Noeh (Noach)",36,"4:163:7"],["يُوسُفُ","yūsufu","Joesoef (Jozef)",21,"12:4:3"],["ءَادَمَ","ādama","Adam",15,"2:31:2"],["دَاوُۥدَ","dāwūda","Daawoed (David)",13,"4:163:24"],["سُلَيْمَـٰنَ ۖ","sulaymāna","Soelaimaan (Salomo)",10,"2:102:7"],["هَـٰرُونَ","hārūna","Haaroen (Aäron)",11,"2:248:20"],["لُوطٍۢ","lūṭin","Loet (Lot)",19,"11:70:18"],["مَرْيَمَ","maryama","Marjam (Maria)",28,"2:87:12"]] },
+        { p: 2, t: "Hemel en aarde", d: "Tekenen van Allah om je heen", c: 32.2, w: [["ٱلسَّمَآءِ","l-samāi","de hemel",108,"2:19:4"],["ٱلسَّمَـٰوَٰتِ","l-samāwāti","de hemelen",175,"2:33:15"],["ٱلْأَرْضِ","l-arḍi","de aarde",413,"2:11:7"],["ٱلَّيْلَ","al-layla","de nacht",55,"3:27:2"],["ٱلنَّهَارَ","l-nahāra","de dag",25,"3:27:6"],["ٱلشَّمْسَ","l-shamsa","de zon",19,"6:78:3"],["ٱلْقَمَرَ","l-qamara","de maan",18,"6:77:3"],["ٱلْجِبَالَ","l-jibāla","de bergen",19,"7:74:16"],["ٱلْبَحْرِ","l-baḥri","de zee",21,"2:164:13"],["مَآءًۭ","māan","water",40,"2:22:11"],["ٱلْأَنْهَـٰرُ ۖ","l-anhāru","de rivieren",40,"2:25:12"]] },
+        { p: 2, t: "Geloof en leiding", d: "De kernbegrippen van de Koran", c: 33.2, w: [["ٱلْكِتَـٰبَ ۚ","l-kitāba","het Boek",163,"2:44:8"],["هُدًۭى","hudan","leiding",49,"2:2:6"],["ٱلْحَقُّ","l-ḥaqu","de waarheid",144,"2:26:17"],["ٱلدِّينِ","l-dīni","de godsdienst, het Oordeel",40,"1:4:3"],["ٱلصَّلَوٰةَ","l-ṣalata","het gebed",57,"2:3:5"],["ٱلزَّكَوٰةَ","l-zakata","de zakaat",24,"2:43:4"],["رَحْمَةً ۚ","raḥmatan","barmhartigheid",29,"3:8:12"],["ءَايَـٰتٍۭ","āyātin","tekenen, verzen",23,"2:99:4"],["رَسُولٌۢ","rasūlun","boodschapper",37,"2:87:19"],["ٱلْمُؤْمِنِينَ","l-mu'minīna","de gelovigen",133,"2:223:16"],["ٱلْمُتَّقِينَ","l-mutaqīna","de godvrezenden",43,"2:180:16"],["ٱلْكَـٰفِرِينَ","l-kāfirīna","de ongelovigen",69,"2:34:13"]] },
+        { p: 2, t: "De Laatste Dag", d: "Waar de Koran steeds aan herinnert", c: 34.4, w: [["يَوْمَ","yawma","dag",180,"2:113:26"],["يَوْمَئِذٍ","yawma-idhin","op die Dag",63,"3:167:20"],["ٱلْقِيَـٰمَةِ","l-qiyāmati","de Opstanding",70,"2:85:40"],["ٱلْـَٔاخِرَةِ","l-ākhirati","het Hiernamaals",55,"2:102:64"],["ٱلسَّاعَةِ","l-sāʿati","het Uur",23,"7:187:3"],["ٱلدُّنْيَا ۖ","l-dun'yā","deze wereld",115,"2:85:38"],["ٱلْجَنَّةِ ۖ","l-janati","het Paradijs",45,"2:82:7"],["جَنَّـٰتٍۢ","jannātin","Tuinen",46,"2:25:8"],["ٱلنَّارِ ۖ","l-nāri","het Vuur",80,"2:39:7"],["جَهَنَّمَ ۚ","jahannama","de Hel",54,"3:12:7"],["عَذَابٌ","ʿadhābun","bestraffing",156,"2:7:11"],["أَجْرٌ","ajrun","beloning",33,"3:172:14"]] },
+        { p: 2, t: "Mensen en familie", d: "Over wie de verzen gaan", c: 35.1, w: [["ٱلنَّاسِ","l-nāsi","de mensen",182,"2:8:2"],["ٱلْإِنسَـٰنَ","l-insāna","de mens",54,"10:12:3"],["قَوْمِ","qawmi","volk",77,"7:69:17"],["نَّفْسٍۢ","nafsin","ziel, persoon",46,"2:48:7"],["بَنِىٓ","banī","kinderen van",31,"2:83:4"],["ٱبْنَ","ib'na","zoon van",10,"2:87:11"],["وَٱلْيَتَـٰمَىٰ","wal-yatāmā","en de wezen",7,"2:83:14"],["وَٱلْمَسَـٰكِينَ","wal-masākīna","en de behoeftigen",8,"2:177:26"],["قُلُوبِهِمْ","qulūbihim","hun harten",42,"2:7:4"],["أَصْحَـٰبُ","aṣḥābu","metgezellen, bewoners",51,"2:39:6"]] },
+        { p: 3, t: "Wat er gebeurde", d: "Werkwoorden in de verleden tijd", c: 38.1, w: [["قَالَ","qāla","hij zei",528,"2:30:2"],["قَالُوٓا۟","qālū","zij zeiden",311,"2:11:8"],["كَانَ","kāna","was, is",407,"2:75:6"],["كَانُوا۟","kānū","zij waren",229,"2:10:11"],["ءَامَنُوا۟","āmanū","zij geloofden",253,"2:9:4"],["كَفَرُوا۟","kafarū","zij waren ongelovig",189,"2:6:3"],["جَآءَ","jāa","kwam",87,"4:43:27"],["خَلَقَ","khalaqa","schiep",58,"2:29:3"],["جَعَلَ","jaʿala","maakte",73,"2:22:2"],["أَنزَلَ","anzala","zond neer",47,"2:90:8"],["أَرْسَلْنَا","arsalnā","Wij zonden",48,"2:151:2"],["شَآءَ","shāa","wilde",56,"2:20:15"],["عَمِلُوا۟ ۚ","ʿamilū","zij deden",73,"6:132:4"]] },
+        { p: 3, t: "Wat er gebeurt", d: "Werkwoorden in de tegenwoordige tijd beginnen met ya-, ta-, na- of a-", c: 39.1, w: [["يَعْلَمُ","yaʿlamu","hij weet",62,"2:77:5"],["يَعْلَمُونَ","yaʿlamūna","zij weten",81,"2:13:19"],["تَعْلَمُونَ","taʿlamūna","jullie weten",55,"2:22:23"],["يَشَآءُ","yashāu","hij wil",108,"2:90:18"],["يُؤْمِنُونَ","yu'minūna","zij geloven",86,"2:3:2"],["يَعْمَلُونَ","yaʿmalūna","zij doen",56,"2:96:25"],["تَعْمَلُونَ","taʿmalūna","jullie doen",83,"2:74:37"],["يَقُولُ","yaqūlu","hij zegt",35,"2:8:4"],["يَقُولُونَ","yaqūlūna","zij zeggen",51,"2:79:7"],["يُرِيدُ","yurīdu","hij wil, bedoelt",38,"2:185:28"],["يَهْدِى","yahdī","hij leidt",42,"2:142:16"],["يَدْعُونَ","yadʿūna","zij roepen aan",23,"2:221:26"],["يُحِبُّ","yuḥibbu","hij houdt van",39,"2:190:12"]] },
+        { p: 3, t: "Opdrachten", d: "Zo spreekt de Koran je rechtstreeks aan", c: 39.9, w: [["قُلْ","qul","zeg!",293,"2:80:8"],["ٱتَّقُوا۟","ittaqū","vreest (Allah)!",69,"2:278:4"],["ٱعْبُدُوا۟","uʿ'budū","aanbidt!",17,"2:21:3"],["ٱدْعُ","ud'ʿu","roep op!",6,"2:68:2"],["ٱقْرَأْ","iq'ra","lees, draag voor!",3,"17:14:1"],["وَأَقِيمُوا۟","wa-aqīmū","en onderhoudt (het gebed)!",13,"2:43:1"],["وَءَاتُوا۟","waātū","en geeft!",11,"2:43:3"],["كُلُوا۟","kulū","eet!",15,"2:57:8"],["ٱنظُرْ","unẓur","kijk!",10,"4:50:1"],["فَٱصْبِرْ ۖ","fa-iṣ'bir","wees geduldig!",19,"11:49:16"],["ٱذْكُرُوا۟","udh'kurū","gedenkt!",22,"2:40:3"],["يَـٰٓأَيُّهَا","yāayyuhā","o (jullie)",142,"2:21:1"]] }
+      ];
+      const COURSE_TAJWEED = [
+        { t: 'Zon- en maanletters', d: 'Wanneer je de l van al- hoort, en wanneer niet',
+          x: ['Het lidwoord <b>al-</b> (de, het) schrijf je altijd met een lām (ل). Of je die l ook hoort, hangt af van de letter erna.',
+              '<b>Maanletter</b> erna: je zegt de l gewoon. Zoals in al-qamar, de maan.',
+              '<b>Zonletter</b> erna: de l valt weg en de volgende letter wordt dubbel. Zoals in ash-shams, de zon.',
+              'Tip: zonletters maak je met het puntje van je tong, op bijna dezelfde plek als de l. Daarom smelten ze samen.'],
+          l: [['Zonletters', 'ت ث د ذ ر ز س ش ص ض ط ظ ل ن'], ['Maanletters', 'ا ب ج ح خ ع غ ف ق ك م ه و ي']],
+          e: [['91:1', 'laam_shamsiyah', 'wash-shamsi: je hoort geen l'], ['91:2', '', 'wal-qamari: de l klinkt gewoon'], ['114:1', 'laam_shamsiyah', 'rabbin-nās: de l gaat op in de n']],
+          q: [['Hoe spreek je al- + shams uit?', ['ash-shams', 'al-shams', 'a-shams'], 'De sh is een zonletter: de l verdwijnt en de sh wordt dubbel.'],
+              ['Welke letter is een maanletter?', ['ق (qāf)', 'ن (nūn)', 'س (sīn)', 'ر (rā)'], 'Denk aan al-qamar, de maan.'],
+              ['Wat gebeurt er bij een zonletter?', ['De l valt weg en de letter wordt dubbel', 'De l wordt langer', 'Je stopt even'], 'De l smelt samen met de volgende letter.'],
+              ['Hoe klinkt al- in al-kitāb?', ['al-kitāb', 'ak-kitāb'], 'De k is een maanletter, dus de l blijft.']] },
+        { t: 'Qalqala: de nagalm', d: 'Vijf letters die kort terugkaatsen',
+          x: ['Vijf letters krijgen een korte echo als ze <b>geen klinker</b> hebben. Dat heet <b>qalqala</b>.',
+              'Midden in een woord is de echo licht. Stop je op zo\'n letter, dan klinkt hij sterker.',
+              'Maak er geen echte klinker van: het is een tikje, geen extra lettergreep.'],
+          l: [['Ezelsbruggetje: quṭbu jad', 'ق ط ب ج د']],
+          e: [['112:1', 'qalaqah', 'Stop op aḥad: de d kaatst na'], ['113:1', 'qalaqah', 'Stop op al-falaq: de q kaatst na'], ['111:1', 'qalaqah', 'Stop op wa-tabb: dubbele b, sterke echo']],
+          q: [['Welke letter heeft qalqala?', ['د (dāl)', 'ل (lām)', 'م (mīm)', 'س (sīn)'], 'De vijf zijn ق ط ب ج د.'],
+              ['Wanneer hoor je qalqala?', ['Als de letter geen klinker heeft', 'Altijd', 'Alleen aan het begin van een vers'], 'Met een klinker klinkt de letter gewoon.'],
+              ['Waar is de echo het sterkst?', ['Als je op de letter stopt', 'Midden in een woord'], 'Bij stoppen valt alle nadruk op die laatste letter.'],
+              ['Hoeveel qalqala-letters zijn er?', ['5', '3', '7', '14'], 'ق ط ب ج د']] },
+        { t: 'Ghunna: door je neus', d: 'De dubbele n en m houd je twee tellen vast',
+          x: ['Zie je een <b>nūn of mīm met shadda</b> (نّ of مّ)? Houd de klank dan ongeveer <b>twee tellen</b> vast, door je neus.',
+              'Test: knijp je neus dicht. Stopt het geluid, dan doe je het goed.',
+              'Je komt dit heel vaak tegen, bijvoorbeeld in inna en an-nās.'],
+          l: [['Letters met ghunna', 'نّ مّ']],
+          e: [['108:1', 'ghunnah', 'inn-nā: houd de n vast'], ['114:1', 'ghunnah', 'an-nās: houd de n vast'], ['114:6', 'ghunnah', 'al-jinna en an-nās: twee keer ghunna']],
+          q: [['Hoe lang houd je een ghunna aan?', ['Ongeveer 2 tellen', 'Ongeveer 6 tellen', 'Niet, je zegt hem kort'], 'Een ghunna duurt ongeveer twee tellen.'],
+              ['Waar komt de klank vandaan?', ['Uit je neus', 'Uit je keel', 'Van je lippen'], 'Met een dichtgeknepen neus stopt de klank.'],
+              ['Welke letters krijgen altijd ghunna met shadda?', ['ن en م', 'ل en ر', 'ق en د'], 'Nūn en mīm zijn de twee neusletters.']] },
+        { t: 'Nūn zonder klinker: duidelijk', d: 'Izhār, voor de zes keelletters',
+          x: ['Een <b>nūn zonder klinker</b> (نْ) en <b>tanwīn</b> (-un, -an, -in) klinken precies hetzelfde: als een n. Voor beide gelden vier regels. Dit is de eerste.',
+              'Volgt er een <b>keelletter</b>? Dan zeg je de n kort en duidelijk, zonder hem aan te houden. Dat heet <b>izhār</b>.'],
+          l: [['Zes keelletters', 'ء ه ع ح غ خ']],
+          e: [['1:7', '', 'an-ʿamta: de n is duidelijk, want er volgt een ʿayn'], ['106:4', '', 'min khawf: de n is duidelijk, want er volgt een khā']],
+          q: [['Wat is izhār?', ['De n duidelijk uitspreken', 'De n laten versmelten', 'De n in een m veranderen'], 'Izhār betekent: duidelijk maken.'],
+              ['Welke letter vraagt om izhār?', ['ع (ʿayn)', 'ب (bā)', 'ل (lām)', 'ي (yā)'], 'De ʿayn is een keelletter.'],
+              ['Wat is tanwīn?', ['Een n-klank aan het eind: -un, -an, -in', 'Een lange klinker', 'Een pauzeteken'], 'Je schrijft geen nūn, maar je hoort hem wel.']] },
+        { t: 'Nūn smelt samen', d: 'Idghām, voor zes letters',
+          x: ['Volgt er na نْ of tanwīn een van de letters hieronder? Dan versmelt de n met die letter. Dat heet <b>idghām</b>.',
+              'Bij <b>ي ن م و</b> houd je de klank twee tellen aan door je neus.',
+              'Bij <b>ل en ر</b> verdwijnt de n helemaal, zonder neusklank.',
+              'Dit geldt alleen als de n en de volgende letter in <b>twee verschillende woorden</b> staan. In dunyā blijft de n dus duidelijk.'],
+          l: [['Met neusklank', 'ي ن م و'], ['Zonder neusklank', 'ل ر']],
+          e: [['99:7', 'idgham_ghunnah', 'man yaʿmal klinkt als may-yaʿmal'], ['104:1', 'idgham_wo_ghunnah', 'waylun li klinkt als waylul-li'], ['112:4', 'idgham_wo_ghunnah', 'yakun lahu klinkt als yakul-lahu']],
+          q: [['Hoe klinkt man yaʿmal?', ['may-yaʿmal', 'man-yaʿmal', 'mam-yaʿmal'], 'De n versmelt met de y, met neusklank.'],
+              ['Bij welke letters is er geen neusklank?', ['ل en ر', 'م en ن', 'و en ي'], 'Bij lām en rā verdwijnt de n helemaal.'],
+              ['Waarom geen idghām in dunyā?', ['De n en y staan in één woord', 'De y is een keelletter', 'De n heeft een klinker'], 'Idghām werkt alleen tussen twee woorden.']] },
+        { t: 'Nūn verborgen of omgezet', d: 'Ikhfā en iqlāb',
+          x: ['<b>Iqlāb</b>: volgt er een <b>b</b>, dan verandert de n in een zachte m, twee tellen door je neus. In de Koran staat er vaak een klein mīmpje boven (ۢ).',
+              '<b>Ikhfā</b>: bij de vijftien letters die overblijven verberg je de n. Je tong raakt je gehemelte niet, maar je hoort wel twee tellen een neusklank.'],
+          l: [['Iqlāb', 'ب'], ['Ikhfā', 'ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك']],
+          e: [['104:4', 'iqlab', 'la-yunbadhanna klinkt als la-yumbadhanna'], ['105:4', 'ikhafa', 'min sijjīl: de n is verborgen'], ['97:4', 'ikhafa', 'min kulli: de n is verborgen']],
+          q: [['Wat gebeurt er met de n voor een b?', ['Hij wordt een zachte m', 'Hij verdwijnt', 'Hij wordt een l'], 'Dat heet iqlāb: omzetten.'],
+              ['Bij hoeveel letters geldt ikhfā?', ['15', '6', '1', '5'], '28 letters: 6 izhār, 6 idghām, 1 iqlāb en 15 ikhfā.'],
+              ['Hoe klinkt de n in min sijjīl?', ['Verborgen, als neusklank', 'Kort en duidelijk', 'Als een m'], 'De sīn is een ikhfā-letter.']] },
+        { t: 'Mīm zonder klinker', d: 'Drie korte regels voor مْ',
+          x: ['Volgt er een <b>b</b>? Houd de m dan zacht aan, twee tellen, met je lippen licht op elkaar.',
+              'Volgt er nog een <b>m</b>? Dan worden ze samen één lange m van twee tellen.',
+              'Bij <b>alle andere letters</b> zeg je de m kort en duidelijk. Let extra op bij و en ف, want die maak je ook met je lippen.'],
+          l: [['Zacht aanhouden', 'ب'], ['Samen één m', 'م'], ['Duidelijk', 'alle andere']],
+          e: [['105:4', 'ikhafa_shafawi', 'tarmīhim bi: zachte m'], ['106:4', 'idgham_shafawi', 'aṭʿamahum min: één lange m'], ['109:6', '', 'lakum dīnukum: gewone, duidelijke m']],
+          q: [['Hoe zeg je de m in tarmīhim bi-ḥijāra?', ['Zacht, twee tellen aangehouden', 'Kort en duidelijk', 'Als een n'], 'Na de m volgt een b.'],
+              ['Wat doe je bij m + m?', ['Je maakt er één lange m van', 'Je stopt ertussen', 'Je laat er één weg'], 'Samen duren ze twee tellen.'],
+              ['Hoe klinkt de m in lakum dīnukum?', ['Kort en duidelijk', 'Lang door de neus'], 'De d is een van de andere letters.']] },
+        { t: 'Madd: twee tellen', d: 'De gewone lange klinker',
+          x: ['Er zijn drie lange klinkers: <b>ā, ī en ū</b>. Je houdt ze twee tellen aan. Een korte a, i of u duurt één tel.',
+              'Soms staat de lange ā niet als letter in de tekst, maar als klein streepje boven de letter (ٰ).',
+              'Dit is belangrijk: te lang of te kort kan de betekenis van een woord veranderen.'],
+          l: [['Letters voor lange klinkers', 'ا و ي']],
+          e: [['109:1', 'madda_normal', 'al-kāfirūn: lange ā van twee tellen'], ['91:1', 'madda_normal', 'ḍuḥāhā: lange ā']],
+          q: [['Hoe lang duurt een gewone madd?', ['2 tellen', '1 tel', '6 tellen'], 'Een korte klinker is één tel, een gewone lange twee.'],
+              ['Welke letters maken lange klinkers?', ['ا و ي', 'ق ط ب', 'ل ر ن'], 'Alif, wāw en yā.'],
+              ['Wat betekent het streepje in ـٰ?', ['Een lange ā', 'Een dubbele letter', 'Een pauze'], 'Het is een kleine alif.']] },
+        { t: 'Madd: langer dan twee', d: 'Hamza, shadda en stoppen',
+          x: ['Na een lange klinker kan iets komen dat hem langer maakt.',
+              '<b>Hamza (ء) erna</b>: 4 of 5 tellen. Vaak staat er een golfje boven (ٓ). Staat de hamza in het volgende woord, dan mag het in sommige manieren van reciteren korter.',
+              '<b>Shadda erna</b>, in hetzelfde woord: altijd 6 tellen.',
+              '<b>Stoppen</b> aan het eind van een vers, zoals bij -īn en -ūn: 2, 4 of 6 tellen. Kies één lengte en houd die vol.'],
+          l: [],
+          e: [['110:1', 'madda_obligatory', 'jāʾa: 4 of 5 tellen, door de hamza'], ['1:7', 'madda_necessary', 'aḍ-ḍāllīn: 6 tellen op de ā, door de shadda'], ['1:4', 'madda_permissible', 'ad-dīn: bij stoppen 2, 4 of 6 tellen']],
+          q: [['Hoe lang is de ā in aḍ-ḍāllīn?', ['6 tellen', '2 tellen', '3 tellen'], 'Er volgt een shadda in hetzelfde woord.'],
+              ['Waarom is de ā in jāʾa langer?', ['Er volgt een hamza', 'Het is het eind van het vers', 'Er staat een shadda'], 'Een hamza rekt de klinker tot 4 of 5 tellen.'],
+              ['Je stopt op al-ʿālamīn. Hoe lang mag de ī?', ['2, 4 of 6 tellen', 'Altijd 1 tel', 'Alleen 5 tellen'], 'Kies één lengte en gebruik die steeds.']] },
+        { t: 'Zware en lichte letters', d: 'Volle klank achter in je mond',
+          x: ['Zeven letters klinken altijd <b>zwaar</b>: je tilt de achterkant van je tong op. De a gaat dan richting een o.',
+              'De meeste andere letters zijn <b>licht</b>. Let op het verschil tussen س en ص, of tussen ت en ط.',
+              'De l in <b>Allah</b> is zwaar na een a of u (huwa-llāhu) en licht na een i (bismi-llāhi).'],
+          l: [['Altijd zwaar', 'خ ص ض غ ط ق ظ']],
+          e: [['112:2', '', 'aṣ-ṣamad: zware ṣ, en zware l in Allāhu'], ['1:1', '', 'bismi-llāhi: lichte l, want er gaat een i aan vooraf'], ['1:6', '', 'aṣ-ṣirāṭa: zware ṣ en ṭ']],
+          q: [['Welke letter is zwaar?', ['ص', 'س', 'ت', 'ك'], 'Ṣād is zwaar, sīn is de lichte tegenhanger.'],
+              ['Hoe klinkt de l in bismi-llāhi?', ['Licht', 'Zwaar'], 'Er staat een i voor.'],
+              ['Hoe klinkt de l in huwa-llāhu?', ['Zwaar', 'Licht'], 'Er staat een a voor.']] },
+        { t: 'Stoppen en doorgaan', d: 'Pauzetekens en de stille hamza',
+          x: ['Stop je op een woord, dan laat je de <b>laatste korte klinker weg</b>: aḥadun wordt aḥad.',
+              'Eindigt een woord op <b>ة</b>, dan hoor je bij stoppen een h: al-qāriʿatu wordt al-qāriʿah.',
+              'Een alif met het tekentje ٱ spreek je alleen uit als je ermee <b>begint</b>. Lees je door, dan sla je hem over.'],
+          l: [['Hier moet je stoppen', 'ۘ'], ['Hier liever niet stoppen', 'ۙ'], ['Mag allebei', 'ۚ'], ['Doorlezen is beter', 'ۖ'], ['Stoppen is beter', 'ۗ'], ['Stop op een van de twee', 'ۛ ۛ']],
+          e: [['112:1', '', 'Stop: aḥad. Lees je door, dan is het aḥadun'], ['101:1', '', 'Stop: al-qāriʿah'], ['2:2', '', 'Twee keer ۛ: stop op een van de twee plekken']],
+          q: [['Je stopt op aḥadun. Wat zeg je?', ['aḥad', 'aḥadun', 'aḥadu'], 'De laatste klank valt weg.'],
+              ['Hoe klinkt ة als je stopt?', ['Als h', 'Als t', 'Als n'], 'Al-qāriʿatu wordt al-qāriʿah.'],
+              ['Wat betekent ۗ?', ['Stoppen is beter', 'Stoppen mag niet', 'Doorlezen is beter'], 'Je mag doorlezen, maar stoppen is beter.'],
+              ['Wat betekent ۘ?', ['Hier moet je stoppen', 'Hier liever niet stoppen'], 'Doorlezen zou de betekenis kunnen veranderen.']] }
+      ];
+
+      const COURSE_GRAMMAR = [
+        { t: 'Drie soorten woorden', d: 'Naam, werkwoord en klein woordje',
+          x: ['Elk woord in de Koran hoort bij een van drie groepen.', '<b>Ism</b> (naam): mensen, dingen en eigenschappen.', '<b>Fiʿl</b> (werkwoord): wat er gebeurt.', '<b>Ḥarf</b> (klein woordje): in, van, en, niet. Deze zijn klein in aantal, maar je ziet ze overal.'],
+          w: [["ٱلْإِنسَـٰنَ","l-insāna","de mens: naam","96:2:2"], ["خَلَقَ","khalaqa","schiep: werkwoord","96:2:1"], ["مِنْ","min","uit: klein woordje","96:2:3"]],
+          q: [['Wat voor woord is min (uit, van)?', ['Klein woordje (ḥarf)', 'Naam (ism)', 'Werkwoord (fiʿl)'], 'Het verbindt andere woorden.'], ['Wat voor woord is khalaqa (hij schiep)?', ['Werkwoord (fiʿl)', 'Naam (ism)', 'Klein woordje (ḥarf)'], 'Er gebeurt iets.'], ['In welke groep valt een eigenschap, zoals groot?', ['Naam (ism)', 'Werkwoord (fiʿl)', 'Klein woordje (ḥarf)'], 'Eigenschappen horen in het Arabisch bij de namen.']] },
+        { t: 'De of een', d: 'al- vooraan, of -un achteraan',
+          x: ['<b>al-</b> vooraan betekent <b>de of het</b>: iets bekends.', 'Een <b>n-klank achteraan</b> (-un, -an, -in) betekent meestal <b>een</b>: iets onbekends.', 'Ze gaan nooit samen. Het is of al-, of de n-klank.', 'Namen van mensen kunnen ook zo\'n n-klank krijgen, zonder dat het een betekent.'],
+          w: [["رَسُولٌۭ","rasūlun","een boodschapper","98:2:1"], ["ٱلْكِتَـٰبُ","l-kitābu","het Boek","2:2:2"], ["نَارًۭا","nāran","een Vuur","111:3:2"], ["ٱلنَّارِ ۖ","l-nāri","het Vuur","2:39:7"]],
+          q: [['Wat betekent al-kitābu?', ['het Boek', 'een boek', 'mijn boek'], 'al- betekent de of het.'], ['Wat betekent rasūlun?', ['een boodschapper', 'de boodschapper'], 'De -un geeft aan: een.'], ['Welke vorm kan niet?', ['al-kitābun', 'al-kitābu', 'kitābun'], 'al- en de n-klank gaan nooit samen.']] },
+        { t: 'Waarom Allāhu, Allāha, Allāhi?', d: 'De laatste klinker vertelt de rol',
+          x: ['De laatste klinker van een naam verandert met zijn rol in de zin.', '<b>-u</b>: wie het doet, of over wie het gaat.', '<b>-a</b>: wie of wat het ondergaat. Ook na inna (voorwaar).', '<b>-i</b>: na een voorzetsel zoals in, van en op, of bij bezit.'],
+          w: [["ٱللَّهُ","al-lahu","Allah, over wie het gaat: -u","112:2:1"], ["ٱللَّهَ","l-laha","Allah, na 'dienen': -a","98:5:5"], ["ٱللَّهِ","l-lahi","van Allah, bezit: -i","110:2:6"]],
+          q: [['Welke klinker krijgt een naam na min (van)?', ['-i', '-u', '-a'], 'Na een voorzetsel komt -i.'], ['Inna betekent voorwaar. Wat volgt er?', ['inna llāha', 'inna llāhu', 'inna llāhi'], 'Na inna komt -a.'], ['Wie doet het? Welke klinker hoort daarbij?', ['-u', '-a', '-i'], 'De -u is voor het onderwerp.']] },
+        { t: 'Mijn, jouw, zijn', d: 'Kleine stukjes achter het woord',
+          x: ['In het Arabisch plak je mijn, jouw en zijn <b>achter</b> het woord.', '-hu zijn • -hā haar • -hum hun • -ka jouw • -kum jullie • -nā ons • -ī mijn', 'Achter een werkwoord of voorzetsel betekenen ze hem, haar, hen, jou enzovoort.'],
+          w: [["رَبُّكَ","rabbuka","jouw Heer","89:22:2"], ["رَبِّهِ","rabbihi","zijn Heer","92:20:4"], ["رَبِّهِمْ","rabbihim","hun Heer","98:8:3"], ["رَبُّكُمُ","rabbukumu","jullie Heer","79:24:3"], ["رَبَّنَا","rabbanā","onze Heer","2:127:8"], ["رَبِّىٓ","rabbī","mijn Heer","89:15:10"]],
+          q: [['Wat betekent rabbuka?', ['jouw Heer', 'onze Heer', 'zijn Heer'], '-ka is jouw.'], ['Hoe zeg je onze Heer?', ['rabbanā', 'rabbuhum', 'rabbī'], '-nā is ons.'], ['Wat betekent -hum?', ['hun of hen', 'jullie', 'haar'], 'Zoals in rabbihim: hun Heer.'], ['Wat betekent -kum?', ['jullie', 'hun', 'mijn'], 'Zoals in rabbukum: jullie Heer.']] },
+        { t: 'De Heer van de mensen', d: 'Bezit zonder het woordje van',
+          x: ['Voor bezit zet je twee namen <b>achter elkaar</b>. Een woord voor van is niet nodig.', 'Het eerste woord krijgt <b>geen al-</b> en geen n-klank, maar betekent toch: de.', 'Het tweede woord eindigt meestal op <b>-i</b>.', 'Voorbeeld: rabbi + l-nāsi = de Heer van de mensen.'],
+          w: [["بِرَبِّ","birabbi","bij de Heer van...","114:1:3"], ["ٱلنَّاسِ","l-nāsi","...de mensen","114:1:4"], ["يَوْمِ","yawmi","de Dag van...","1:4:2"], ["ٱلدِّينِ","l-dīni","...het Oordeel","1:4:3"]],
+          q: [['Wat betekent yawmi l-dīni?', ['de Dag van het Oordeel', 'een dag en een oordeel', 'het oordeel over een dag'], 'Twee namen achter elkaar: bezit.'], ['Welk woord krijgt nooit al- bij bezit?', ['Het eerste', 'Het tweede'], 'Het eerste woord blijft kaal.'], ['Waarop eindigt het tweede woord meestal?', ['-i', '-u', '-a'], 'Zoals in rabbi l-nāsi.']] },
+        { t: 'Wat er is gebeurd', d: 'Verleden tijd: kijk naar het einde',
+          x: ['In de verleden tijd zie je aan het <b>einde</b> wie het deed.', '-a hij • -at zij • -ta jij • -tu ik • -nā wij • -ū zij (meervoud) • -tum jullie', 'Leer de vorm met hij als eerste. Die staat in woordenboeken en is de kortste.'],
+          w: [["خَلَقَ","khalaqa","hij schiep","96:2:1"], ["خَلَقْتُ","khalaqtu","Ik schiep","51:56:2"], ["خَلَقْنَا","khalaqnā","Wij schiepen","95:4:2"], ["ءَامَنُوا۟","āmanū","zij geloofden","103:3:3"], ["أَنْعَمْتَ","anʿamta","Jij gaf gunsten","1:7:3"]],
+          q: [['Wat betekent khalaqnā?', ['Wij schiepen', 'Hij schiep', 'Zij schiepen'], '-nā is wij.'], ['Welk einde hoort bij ik?', ['-tu', '-ta', '-ū'], 'Zoals in khalaqtu.'], ['Wat betekent āmanū?', ['zij geloofden', 'jij geloofde', 'wij geloofden'], '-ū is zij, meervoud.']] },
+        { t: 'Wat er gebeurt', d: 'Tegenwoordige tijd: kijk naar het begin',
+          x: ['In de tegenwoordige tijd zie je aan het <b>begin</b> wie het doet.', 'ya- hij • ta- jij of zij • a- ik • na- wij', 'Komt er <b>-ūna</b> achter? Dan zijn het er meer: yaʿbudūna, zij aanbidden.', 'Met <b>sa-</b> of <b>sawfa</b> ervoor gaat het over de toekomst.'],
+          w: [["أَعْبُدُ","aʿbudu","ik aanbid","109:2:2"], ["تَعْبُدُونَ","taʿbudūna","jullie aanbidden","109:2:4"], ["نَعْبُدُ","naʿbudu","wij aanbidden","1:5:2"], ["يَدْخُلُونَ","yadkhulūna","zij treden binnen","110:2:3"], ["سَيَصْلَىٰ","sayaṣlā","hij zal branden","111:3:1"]],
+          q: [['Wat betekent naʿbudu?', ['wij aanbidden', 'ik aanbid', 'zij aanbidden'], 'na- is wij.'], ['Welk begin hoort bij ik?', ['a-', 'ya-', 'na-'], 'Zoals in aʿbudu.'], ['Wat doet sa- voor een werkwoord?', ['Het wordt toekomst', 'Het wordt ontkennend', 'Het wordt een vraag'], 'Sayaṣlā: hij zal branden.']] },
+        { t: 'Eén, twee of veel', d: 'Meervoud op drie manieren',
+          x: ['<b>-ūna of -īna</b>: groepen mensen, zoals al-kāfirūna.', '<b>-āt</b>: vaak vrouwelijke woorden, zoals aṣ-ṣāliḥāt (goede daden).', '<b>Gebroken meervoud</b>: het woord verandert vanbinnen, zoals boek: kitāb wordt kutub. Deze leer je los uit je hoofd.', 'Voor precies twee is er een eigen einde: -āni of -ayni.'],
+          w: [["ٱلْكَـٰفِرُونَ","l-kāfirūna","de ongelovigen","109:1:3"], ["ٱلصَّـٰلِحَـٰتِ","l-ṣāliḥāti","de goede daden","103:3:5"], ["كُتُبٌۭ","kutubun","boeken, voorschriften","98:3:2"], ["عَيْنَيْنِ","ʿaynayni","twee ogen","90:8:4"]],
+          q: [['Wat is het meervoud van kitāb (boek)?', ['kutub', 'kitābūna', 'kitābāt'], 'Een gebroken meervoud.'], ['Wat zegt -ayni in ʿaynayni?', ['Het zijn er precies twee', 'Het zijn er veel', 'Het is er één'], 'Twee ogen.'], ['Waar wijst -ūna meestal op?', ['Een groep mensen', 'Eén vrouw', 'Precies twee'], 'Zoals al-kāfirūna.']] },
+        { t: 'Woordfamilies', d: 'Drie letters, één idee',
+          x: ['Bijna elk Arabisch woord is gebouwd op een <b>wortel van drie letters</b>. Woorden met dezelfde wortel horen bij elkaar.', 'Neem <b>ʿ-l-m</b>: weten. Daaruit komen kennis, Alwetend, onderwijzen en werelden.', 'Ken je de wortel, dan kun je een nieuw woord vaak raden.', 'In de woordenlijst van elke soera brengt de link <b>Grammatica</b> je naar de wortel van een woord.'],
+          w: [["يَعْلَمْ","yaʿlam","hij weet (niet)","96:5:5"], ["عَلَّمَ","ʿallama","hij onderwees","96:4:2"], ["عَلِيمٌۭ","ʿalīmun","Alwetend","2:29:19"], ["عِلْمَ","ʿil'ma","kennis","102:5:4"]],
+          q: [['Uit hoeveel letters bestaat een wortel meestal?', ['3', '2', '5'], 'Zoals ʿ-l-m of k-t-b.'], ['Welk woord hoort bij de wortel ʿ-l-m?', ['ʿalīm (Alwetend)', 'raḥīm (Barmhartig)', 'kabīr (groot)'], 'Je ziet de ʿ, l en m terug.'], ['Kitāb betekent boek. Wat betekent de wortel k-t-b?', ['schrijven', 'lopen', 'horen'], 'Een boek is iets geschrevens.']] },
+        { t: 'Werkwoorden uitbreiden', d: 'Extra letters, extra betekenis',
+          x: ['Met een paar extra letters krijgt een werkwoord een nieuwe betekenis. Drie patronen zie je vaak.', '<b>Middelste letter dubbel</b>: iets laten gebeuren, of grondig. ʿalima (weten) wordt ʿallama (onderwijzen).', '<b>a- ervoor</b>: iets laten gebeuren. nazala (neerdalen) wordt anzala (neerzenden).', '<b>ista- ervoor</b>: om iets vragen. ghafara (vergeven) wordt istaghfara (om vergeving vragen).'],
+          w: [["عَلَّمَ","ʿallama","onderwees: middelste letter dubbel","96:4:2"], ["أَنزَلْنَـٰهُ","anzalnāhu","Wij zonden hem neer: a- ervoor","97:1:2"], ["وَٱسْتَغْفِرْهُ ۚ","wa-is'taghfir'hu","en vraag Hem om vergeving: ista- ervoor","110:3:4"], ["نَسْتَعِينُ","nastaʿīnu","wij vragen om hulp: sta- erin","1:5:4"]],
+          q: [['Wat voegt ista- vaak toe?', ['Om iets vragen', 'Niet meer doen', 'Samen doen'], 'Istaghfara: om vergeving vragen.'], ['Nazala is neerdalen. Wat is anzala?', ['neerzenden', 'opstijgen', 'blijven staan'], 'a- ervoor: iets laten gebeuren.'], ['ʿAlima is weten. Wat is ʿallama?', ['onderwijzen', 'vergeten', 'vragen'], 'Iemand laten weten.']] }
+      ];
+
+      const COURSE = {
+        words: { label: 'Woorden', icon: '🔤', lessons: COURSE_WORDS, intro: 'Eerst de woordjes die je het vaakst tegenkomt.' },
+        tajweed: { label: 'Tajweed', icon: '🎨', lessons: COURSE_TAJWEED, intro: 'Leer de regels voor een mooie en juiste uitspraak.' },
+        grammar: { label: 'Grammatica', icon: '🧱', lessons: COURSE_GRAMMAR, intro: 'Begrijp hoe een Arabische zin in elkaar zit.' }
+      };
+      const COURSE_PARTS = { 1: 'Deel 1 • De kleine woorden', 2: 'Deel 2 • Namen en begrippen', 3: 'Deel 3 • Werkwoorden' };
+      const PASS = 80;
+      const course = { track: 'words', idx: 0, view: 'learn', qs: [], qi: 0, good: 0, answered: false };
+      const courseScore = (tr, i) => (progress.course && progress.course[`${tr}-${i}`]) || 0;
+
+      const TJ_RULES = {
+        ghunnah: ['Ghunna (2 tellen door je neus)', 2, 'g'],
+        idgham_ghunnah: ['Versmelten met neusklank', 4, 'i'],
+        idgham_wo_ghunnah: ['Versmelten zonder neusklank', 4, 'w'],
+        idgham_mutajanisayn: ['Letters versmelten', 4, 'w'],
+        idgham_mutaqaribayn: ['Letters versmelten', 4, 'w'],
+        idgham_shafawi: ['Mīm + mīm: één lange m', 6, 'i'],
+        ikhafa: ['Ikhfā: verborgen n', 5, 'k'],
+        ikhafa_shafawi: ['Zachte m voor een b', 6, 'k'],
+        iqlab: ['Iqlāb: n wordt m', 5, 'q'],
+        qalaqah: ['Qalqala: nagalm', 1, 'l'],
+        madda_normal: ['Madd: 2 tellen', 7, 'm'],
+        madda_permissible: ['Madd: 2, 4 of 6 tellen bij stoppen', 8, 'n'],
+        madda_obligatory: ['Madd: 4 of 5 tellen', 8, 'o'],
+        madda_necessary: ['Madd: 6 tellen', 8, 'p'],
+        ham_wasl: ['Stil als je doorleest', 10, 's'],
+        laam_shamsiyah: ['Stille l voor een zonletter', 0, 's'],
+        slnt: ['Stille letter', null, 's']
+      };
+      const tajweedCache = {};
+      function fetchTajweed(ch) {
+        if (!tajweedCache[ch]) {
+          tajweedCache[ch] = fetch(`https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=${ch}`)
+            .then((r) => { if (!r.ok) throw new Error('http'); return r.json(); })
+            .then((j) => {
+              const out = {};
+              j.verses.forEach((v) => { out[v.verse_key.split(':')[1]] = tajweedWords(v.text_uthmani_tajweed); });
+              tajweedCache[ch].ready = out;
+              return out;
+            })
+            .catch((e) => { delete tajweedCache[ch]; throw e; });
+        }
+        return tajweedCache[ch];
+      }
+      // Tekst van quran.com -> woorden -> letters (met hun tekens erbij) en de regel per letter
+      function tajweedWords(html) {
+        const words = [[]];
+        let cls = '';
+        html.replace(/<span[^>]*>.*?<\/span>/g, '').replace(/\u200c/g, '').replace(/<tajweed class="?(\w+)"?>|<\/tajweed>|([^<]+)/g, (m, c, txt) => {
+          if (!txt) { cls = c || ''; return ''; }
+          for (const ch of txt) {
+            const w = words[words.length - 1];
+            if (/\s/.test(ch)) { if (w.length) words.push([]); }
+            else if (/\p{M}/u.test(ch) && w.length) {
+              const last = w[w.length - 1];
+              last.s += ch;
+              if (ch === '\u0670' && cls && !last.c) last.c = cls;
+            } else w.push({ s: ch, c: cls });
+          }
+          return '';
+        });
+        return words.filter((w) => w.length);
+      }
+      function tajweedWordHtml(word, only) {
+        let out = '', run = '', cur = null;
+        const flush = () => { if (run) out += cur ? `<span class="tj-${TJ_RULES[cur][2]}">${esc(run)}</span>` : esc(run); run = ''; };
+        word.forEach((l) => {
+          const c = TJ_RULES[l.c] && (only === undefined || only === l.c) ? l.c : null;
+          if (c !== cur) { flush(); cur = c; }
+          run += l.s;
+        });
+        flush();
+        return out;
+      }
+      function verseLocation(mod, v) { return mod.isSpecial ? { ch: 2, n: 255 } : { ch: mod.number, n: v.numberInSurah }; }
+
+      function renderTajweedText() {
+        const mod = state.currentModule, v = mod.verses[state.activeIndex];
+        const on = !!progress.tajweedColors, loc = verseLocation(mod, v);
+        const el = document.getElementById('listen-arabic'), legend = document.getElementById('tajweed-legend');
+        const btn = document.getElementById('btn-tajweed');
+        btn.setAttribute('aria-pressed', String(on));
+        btn.className = `px-3 py-2 rounded-xl text-xs font-bold border transition ${on ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-parchment dark:bg-slate-800 border-stone-200 dark:border-slate-700'}`;
+        document.getElementById('link-corpus').href = `https://corpus.quran.com/wordbyword.jsp?chapter=${loc.ch}&verse=${loc.n}`;
+        legend.classList.add('hidden');
+        el.classList.toggle('tj-on', false);
+        if (!on) return;
+        const ready = tajweedCache[loc.ch] && tajweedCache[loc.ch].ready;
+        if (!ready) {
+          fetchTajweed(loc.ch).then(() => { if (state.currentModule === mod && state.activeIndex === mod.verses.indexOf(v) && progress.tajweedColors) renderTajweedText(); })
+            .catch(() => showToast('Kon de Tajweed-kleuren niet laden.', 'error'));
+          return;
+        }
+        let words = ready[loc.n];
+        if (!words) return;
+        const count = (t) => t.split(/\s+/).filter((w) => w && isArabicWord(w)).length;
+        if (mod.isSpecial) {
+          const from = mod.verses.slice(0, state.activeIndex).reduce((s, x) => s + count(x.arabic), 0);
+          words = words.slice(from, from + count(v.arabic));
+        }
+        const text = (w) => w.map((l) => l.s).join('');
+        // Meelopen met de recitatie kan alleen als beide teksten evenveel woorden hebben
+        const sync = state.activeSeg && words.filter((w) => isArabicWord(text(w))).length === count(v.arabic);
+        el.classList.add('tj-on');
+        el.innerHTML = words.map((w) => `<span${sync && isArabicWord(text(w)) ? ' class="ar-word"' : ''}>${tajweedWordHtml(w)}</span>`).join(' ');
+        state.hlIdx = -1;
+        const used = [...new Set(words.flat().map((l) => l.c).filter((c) => TJ_RULES[c]))];
+        const seen = new Set();
+        legend.innerHTML = '';
+        used.forEach((c) => {
+          const [name, lesson, col] = TJ_RULES[c];
+          if (seen.has(name)) return;
+          seen.add(name);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center gap-1.5';
+          b.innerHTML = `<span class="tj-${col}" aria-hidden="true">●</span>${esc(name)}`;
+          if (lesson !== null) b.onclick = () => openCourse('tajweed', lesson); else b.disabled = true;
+          legend.appendChild(b);
+        });
+        legend.classList.toggle('hidden', !used.length);
+      }
+
+      function globalAyahOf(ch, n) {
+        if (allSurahsMeta.length < 114) return null;
+        return allSurahsMeta.filter((m) => m.number < ch).reduce((s, m) => s + m.numberOfAyahs, 0) + n;
+      }
+      function playWordAt(loc) {
+        const p = loc.split(':').map((x) => x.padStart(3, '0'));
+        pausePlayback();
+        wordAudio.src = `https://audio.qurancdn.com/wbw/${p.join('_')}.mp3`;
+        wordAudio.play().catch((err) => { if (err.name !== 'AbortError') showToast('Kon dit woord niet afspelen.', 'error'); });
+      }
+
+      function renderCourse() {
+        const tr = COURSE[course.track], ls = tr.lessons;
+        document.querySelectorAll('.course-tab').forEach((b) => {
+          const act = b.dataset.track === course.track;
+          b.className = `course-tab px-2 py-2.5 rounded-xl text-xs font-extrabold border transition ${act ? 'bg-emeraldDeep text-white border-emeraldDeep' : 'bg-parchment dark:bg-slate-800 border-stone-200 dark:border-slate-700'}`;
+          b.setAttribute('aria-pressed', String(act));
+        });
+        const done = ls.filter((_, i) => courseScore(course.track, i) >= PASS).length;
+        const next = ls.findIndex((_, i) => courseScore(course.track, i) < PASS);
+        document.getElementById('course-intro').textContent = tr.intro;
+        document.getElementById('course-progress-text').textContent = `${done} van ${ls.length} lessen klaar`;
+        document.getElementById('course-bar').style.width = `${Math.round((done / ls.length) * 100)}%`;
+        const list = document.getElementById('course-list');
+        list.innerHTML = '';
+        let part = null;
+        ls.forEach((l, i) => {
+          if (l.p && l.p !== part) {
+            part = l.p;
+            const h = document.createElement('h3');
+            h.className = 'text-xs font-extrabold uppercase tracking-wider text-inkMuted dark:text-slate-400 pt-2 px-1';
+            h.textContent = COURSE_PARTS[part];
+            list.appendChild(h);
+          }
+          const ok = courseScore(course.track, i) >= PASS;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border-2 bg-white dark:bg-slate-900 transition active:scale-[0.99] ${i === next ? 'border-goldWarm' : 'border-stone-200/70 dark:border-slate-800'}`;
+          b.innerHTML = `
+            <span class="shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-extrabold ${ok ? 'bg-goldWarm text-amber-950' : 'bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300'}">${ok ? '✓' : i + 1}</span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-sm font-extrabold">${esc(l.t)}</span>
+              <span class="block text-xs text-inkMuted dark:text-slate-400">${esc(l.d)}</span>
+              ${l.c ? `<span class="block text-[11px] font-bold text-emeraldDeep dark:text-emerald-400 mt-0.5">${l.w.length} woorden • t/m deze les ±${Math.round(l.c)}% van de Korantekst</span>` : ''}
+            </span>
+            ${i === next ? '<span class="shrink-0 text-[10px] font-extrabold uppercase px-2 py-1 rounded-lg bg-goldSoft dark:bg-amber-900/30 text-amber-900 dark:text-amber-300">Volgende</span>' : ''}`;
+          b.onclick = () => openCourse(course.track, i);
+          list.appendChild(b);
+        });
+      }
+
+      function openCourse(track, i) {
+        pausePlayback();
+        Object.assign(course, { track, idx: i, view: 'learn' });
+        openModal('modal-course');
+        renderCourseLesson();
+      }
+      function closeCourse() {
+        wordAudio.pause(); pausePlayback();
+        closeModal('modal-course');
+        if (state.mainTab === 'course') renderCourse();
+      }
+
+      function courseWordRow(r, i, track) {
+        const [a, t, nl, a4, a5] = r, loc = track === 'words' ? a5 : a4, known = !!progress.vocab[t];
+        const row = document.createElement('div');
+        row.className = `flex items-center gap-2 p-2.5 rounded-2xl border ${known && track === 'words' ? 'bg-goldSoft dark:bg-amber-900/20 border-goldWarm/40' : 'bg-white dark:bg-slate-800 border-stone-200 dark:border-slate-700'}`;
+        const vs = loc.split(':');
+        row.innerHTML = `
+          <button type="button" class="shrink-0 w-11 h-11 rounded-xl bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300" aria-label="Luister naar ${esc(t)}">🔊</button>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-extrabold break-words">${esc(nl)}</p>
+            <p class="text-xs text-inkMuted dark:text-slate-400 break-words">${esc(t)} • ${track === 'words' ? `${a4}x, o.a. ` : ''}${vs[0]}:${vs[1]}</p>
+          </div>
+          <span class="arabic-text text-2xl text-emeraldDeep dark:text-emerald-300 font-bold shrink-0" style="line-height:1.7" lang="ar">${esc(a)}</span>`;
+        row.querySelector('button').onclick = () => playWordAt(loc);
+        return row;
+      }
+
+      function tajweedExample(e) {
+        const [ref, rule, nl] = e, [ch, n] = ref.split(':').map(Number);
+        const box = document.createElement('div');
+        box.className = 'p-3.5 rounded-2xl border bg-white dark:bg-slate-800 border-stone-200 dark:border-slate-700 space-y-2';
+        box.innerHTML = `
+          <p class="arabic-text tj-on text-2xl font-bold text-center" lang="ar">…</p>
+          <div class="flex items-center gap-2">
+            <button type="button" class="shrink-0 w-11 h-11 rounded-xl bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300" aria-label="Luister naar vers ${ref}">🔊</button>
+            <p class="text-xs font-semibold flex-1">${esc(nl)} <span class="text-inkMuted dark:text-slate-400">(${ref})</span></p>
+          </div>`;
+        const p = box.querySelector('p');
+        fetchTajweed(ch).then((vs) => { p.innerHTML = vs[n].map((w) => tajweedWordHtml(w, rule)).join(' '); })
+          .catch(() => { p.className = 'text-xs text-center'; p.textContent = 'Kon het vers niet laden. Controleer je internetverbinding.'; });
+        box.querySelector('button').onclick = () => {
+          const g = globalAyahOf(ch, n);
+          if (g) playOneShotAyah(g); else showToast('Kon audio niet afspelen.', 'error');
+        };
+        return box;
+      }
+
+      function renderCourseLesson() {
+        const l = COURSE[course.track].lessons[course.idx];
+        document.getElementById('course-title').textContent = l.t;
+        document.getElementById('course-sub').textContent = `${COURSE[course.track].label} • les ${course.idx + 1}`;
+        const body = document.getElementById('course-body'), btn = document.getElementById('course-action');
+        body.innerHTML = '';
+        body.scrollTop = 0;
+        document.getElementById('course-quizbar').style.width = course.view === 'quiz' ? `${Math.round((course.qi / course.qs.length) * 100)}%` : course.view === 'result' ? '100%' : '0%';
+        btn.disabled = false;
+        btn.classList.remove('opacity-40');
+
+        if (course.view === 'learn') {
+          const paras = l.x || [`${l.d}.`, 'Luister naar elk woord en zeg het na. Daarna volgt een korte test.'];
+          const intro = document.createElement('div');
+          intro.className = 'space-y-2 text-sm leading-relaxed';
+          intro.innerHTML = paras.map((p) => `<p>${p}</p>`).join('');
+          body.appendChild(intro);
+          if (l.l && l.l.length) {
+            const t = document.createElement('div');
+            t.className = 'space-y-2';
+            t.innerHTML = l.l.map(([k, v]) => `<div class="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-parchment dark:bg-slate-800"><span class="text-xs font-bold shrink-0 max-w-[45%]">${esc(k)}</span><span class="arabic-text text-xl font-bold text-emeraldDeep dark:text-emerald-300" style="line-height:1.8" lang="ar">${/[\u0621-\u064A]/.test(v) ? esc(v) : v.split(' ').map((c) => `ـ${esc(c)}`).join(' ')}</span></div>`).join('');
+            body.appendChild(t);
+          }
+          const h = document.createElement('h3');
+          h.className = 'text-xs font-extrabold uppercase tracking-wider text-goldWarm pt-1';
+          h.textContent = course.track === 'words' ? 'De woorden' : 'Voorbeelden uit de Koran';
+          body.appendChild(h);
+          (l.w || []).forEach((r, i) => body.appendChild(courseWordRow(r, i, course.track)));
+          (l.e || []).forEach((e) => body.appendChild(tajweedExample(e)));
+          btn.textContent = 'Test jezelf →';
+          btn.onclick = startCourseQuiz;
+          return;
+        }
+
+        if (course.view === 'quiz') {
+          const q = course.qs[course.qi];
+          const wrap = document.createElement('div');
+          wrap.className = 'space-y-3';
+          wrap.innerHTML = `<p class="text-xs font-bold text-inkMuted dark:text-slate-400">Vraag ${course.qi + 1} van ${course.qs.length}</p>
+            <p class="${q.big ? 'arabic-text text-4xl font-bold text-center text-emeraldDeep dark:text-emerald-300' : 'text-lg font-extrabold'}">${esc(q.q)}</p>
+            ${q.sub ? `<p class="text-sm text-center text-inkMuted dark:text-slate-400">${esc(q.sub)}</p>` : ''}
+            <div class="space-y-2" id="course-opts"></div><p id="course-exp" class="hidden text-sm font-semibold rounded-2xl p-3.5" role="status"></p>`;
+          body.appendChild(wrap);
+          course.answered = false;
+          btn.disabled = true;
+          btn.classList.add('opacity-40');
+          btn.textContent = course.qi + 1 < course.qs.length ? 'Volgende' : 'Bekijk resultaat';
+          btn.onclick = () => { course.qi++; if (course.qi >= course.qs.length) finishCourseQuiz(); renderCourseLesson(); };
+          const box = wrap.querySelector('#course-opts');
+          q.opts.forEach((o) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.ok = o === q.ans ? '1' : '';
+            b.className = `w-full p-3.5 rounded-2xl border-2 font-bold bg-white dark:bg-slate-800 border-stone-200 dark:border-slate-700 ${q.arOpts ? 'arabic-text text-2xl text-center' : 'text-sm text-left'}`;
+            b.textContent = o;
+            b.onclick = () => {
+              if (course.answered) return;
+              course.answered = true;
+              const ok = o === q.ans;
+              if (ok) course.good++;
+              if (ok && q.word && !progress.vocab[q.word]) {
+                const first = !(q.word in progress.vocab);
+                progress.vocab[q.word] = true;
+                if (first) recordDailyWord(); else saveProgress();
+              }
+              box.querySelectorAll('button').forEach((x) => {
+                if (x.dataset.ok) x.classList.add('!border-emerald-600', '!bg-emerald-50', 'dark:!bg-emerald-950');
+                else if (x === b) x.classList.add('!border-red-500', '!bg-red-50', 'dark:!bg-red-950');
+              });
+              const ex = wrap.querySelector('#course-exp');
+              ex.className = `text-sm font-semibold rounded-2xl p-3.5 ${ok ? 'bg-emeraldSoft dark:bg-emerald-950 text-emeraldDeep dark:text-emerald-300' : 'bg-goldSoft dark:bg-amber-900/30 text-amber-900 dark:text-amber-200'}`;
+              ex.textContent = `${ok ? 'Goed!' : `Het goede antwoord is: ${q.ans}.`} ${q.exp || ''}`;
+              btn.disabled = false;
+              btn.classList.remove('opacity-40');
+              if (q.loc) playWordAt(q.loc);
+            };
+            box.appendChild(b);
+          });
+          return;
+        }
+
+        const pct = Math.round((course.good / course.qs.length) * 100), ok = pct >= PASS;
+        const last = course.idx + 1 >= COURSE[course.track].lessons.length;
+        body.innerHTML = `<div class="text-center py-6 space-y-3"><p class="text-5xl">${ok ? '🎉' : '💪'}</p>
+          <p class="text-xl font-extrabold">${course.good} van ${course.qs.length} goed</p>
+          <p class="text-sm text-inkMuted dark:text-slate-400">${ok ? 'Deze les is klaar.' : `Bij ${PASS}% goed is de les klaar. Lees de uitleg nog eens en probeer het opnieuw.`}</p></div>`;
+        if (ok && !last) { btn.textContent = 'Volgende les →'; btn.onclick = () => openCourse(course.track, course.idx + 1); }
+        else if (ok) { btn.textContent = 'Terug naar de cursus'; btn.onclick = closeCourse; }
+        else { btn.textContent = 'Uitleg opnieuw bekijken'; btn.onclick = () => { course.view = 'learn'; renderCourseLesson(); }; }
+      }
+
+      const shuffled = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+      function startCourseQuiz() {
+        const l = COURSE[course.track].lessons[course.idx];
+        pausePlayback();
+        if (course.track === 'words') {
+          course.qs = shuffled(l.w).slice(0, 8).map((w, i) => {
+            const others = shuffled(l.w.filter((x) => x[2] !== w[2])).slice(0, 3);
+            return i % 2
+              ? { q: `Welk woord betekent: ${w[2]}?`, opts: shuffled([w, ...others].map((x) => x[0])), ans: w[0], arOpts: true, exp: `Je zegt: ${w[1]}.`, word: w[1], loc: w[4] }
+              : { q: w[0], sub: w[1], big: true, opts: shuffled([w, ...others].map((x) => x[2])), ans: w[2], word: w[1], loc: w[4] };
+          });
+        } else {
+          course.qs = shuffled(l.q).map(([q, opts, exp]) => ({ q, ans: opts[0], opts: shuffled(opts), exp }));
+        }
+        Object.assign(course, { view: 'quiz', qi: 0, good: 0 });
+        renderCourseLesson();
+      }
+
+      function finishCourseQuiz() {
+        course.view = 'result';
+        const key = `${course.track}-${course.idx}`, pct = Math.round((course.good / course.qs.length) * 100);
+        const before = courseScore(course.track, course.idx);
+        progress.course = { ...(progress.course || {}), [key]: Math.max(before, pct) };
+        if (pct >= PASS && before < PASS) { addXP(20, 'Cursusles klaar!'); confetti(); } else saveProgress();
+      }
+
+      document.querySelectorAll('.course-tab').forEach((b) => { b.onclick = () => { course.track = b.dataset.track; renderCourse(); }; });
+      document.getElementById('btn-close-course').onclick = closeCourse;
+      document.getElementById('modal-course').addEventListener('click', (e) => { if (e.target.id === 'modal-course') closeCourse(); });
+      document.getElementById('btn-tajweed').onclick = () => { progress.tajweedColors = !progress.tajweedColors; saveProgress(); pausePlayback(); renderSurahModule(); };
+
+      /* =====================================================================
          9. NAVIGATIE, BIBLIOTHEEK, WHATSAPP & BACK-UP EVENTS
          ===================================================================== */
       function switchMainTab(tab) {
@@ -2943,10 +3535,12 @@ Van|de djinns|en de mensen`,
         document.getElementById('module-words').classList.toggle('hidden', tab !== 'words');
         document.querySelectorAll('.main-nav-btn').forEach((b) => {
           const act = b.dataset.main === tab;
-          b.className = `main-nav-btn px-3.5 py-2 md:py-1.5 rounded-xl md:rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${act ? 'bg-emeraldDeep text-white shadow-sm' : 'text-inkMuted dark:text-slate-300 hover:bg-stone-200/60 dark:hover:bg-slate-800'}`;
+          b.className = `main-nav-btn px-1 md:px-3.5 py-1.5 rounded-xl md:rounded-lg text-xs font-extrabold transition flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-1.5 ${act ? 'bg-emeraldDeep text-white shadow-sm' : 'text-inkMuted dark:text-slate-300 hover:bg-stone-200/60 dark:hover:bg-slate-800'}`;
         });
         if (tab === 'words') renderWordsModule();
         if (tab === 'path') renderPath();
+        document.getElementById('module-course').classList.toggle('hidden', tab !== 'course');
+        if (tab === 'course') renderCourse();
       }
 
       // Leerpad & les-knoppen
